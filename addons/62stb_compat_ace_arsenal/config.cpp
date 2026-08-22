@@ -38,21 +38,3 @@ class Extended_PreInit_EventHandlers
       init = "call compile preprocessFileLineNumbers '\z\62stb\addons\62stb_compat_ace_arsenal\functions\XEH_preInit.sqf'";
    };
 };
-
-class RscStandardDisplay;
-class RscDisplayMain: RscStandardDisplay
-{
-   class controls
-   {
-      class GroupTutorials
-      {
-         class Controls
-         {
-            class ace_arsenal_mission
-            {
-               onbuttonclick = "call STB_fnc_openSelectedArsenalMission;";
-            };
-         };
-      };
-   };
-};
