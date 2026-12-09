@@ -11,7 +11,9 @@ family for now.
 
 ## Content
 
-- `62stb_armor`: 62nd armor/headgear classes and texture assets.
+- `62stb_faction`: FactionForge 62nd faction (28 infantry, 36 vehicle/static entries, 33 groups and flag), local loadout/randomization/identity/pylon scripts and standardized vehicle service names. Preserves `FF_62ND` gameplay classes and exported gear/vehicle dependencies, including `afl_statusmonitor`; no `STB_main` dependency. Naming map and original export data: `docs/reference/faction/`. Built and strictly checked; in-game acceptance pending.
+
+- Personal equipment is removed pending rebuild as `62stb_equipment`; old configs are in `docs/reference/personal_equipment`.
 - `62stb_aircraft`: 62nd aircraft classes, aircraft textures, weapons,
   magazines, ammo config includes, and HMD/HUD includes.
 - `62stb_supplies`: supply pod classes and Pelican supply drop module entries.
@@ -20,24 +22,29 @@ family for now.
 
 ## Compatibility
 
+- `62stb_compat_tcp_m41_aa`: adds `STB_2Rnd_102mm_Mag_HEAA` and `STB_M_102mm_HEAA` as subclasses of TCP HEAT, plus a separate editor magazine holder. Adds the new round to the M41 magazine well alongside unchanged HEAP/HEAT, with aircraft-only IR tracking and direct flight. Enables IR locking on both M41 variants. Inherits TCP HEAT damage/propulsion, mass and capacity. Requires only TCP HEAT and M41 patches. Strict HEMTT checks and full build passed; packaged separate HEAA classes and magazine-well entry verified on 2026-12-09. In-game validation remains pending.
+
+- `62stb_compat_tcp_supply_pods`: visual-only TCP model/texture replacement for all seven STB supply pods. Requires STB supplies and TCP; keeps OPTRE inheritance, inventories, and drop-module entries. Wraps the original OPTRE manual-load and supply-drop functions to apply STB_pelicanPodOffset[] = {0,0,-1.5} in Pelican-local meters; only marked pods are adjusted. Remove this addon to restore OPTRE visuals.
+
+- `62stb_compat_foundries_supply_pods`: applies the same offset after the UNSC Foundries `Splits` Pelican menu loader. Requires the TCP pod adapter and `Splits_Functions`; skipped when dependencies are absent. The offset helper records one `STB supply pods: adjusted ...` RPT entry per load for in-game verification.
+
 - `62stb_compat_ace_arsenal`: ACE Arsenal main-menu mission redirect.
 - `62stb_compat_tcp_arsenal`: TCP menu hook that reuses the arsenal redirect.
 - `62stb_compat_tcp_vehicles`: TCP vehicle compatibility, including removal of
   TFAR intercoms from Warthog variants.
-- `62stb_compat_tcp_weapons`: TCP weapon/magazine-well compatibility only.
-- `62stb_compat_lambs_rpg`: LAMBS RPG-style AI launcher behavior for TCP
-  M41 and DMNS M96 launchers.
+- `62stb_compat_tcp_ace_explosives`: TCP explosive placement and triggers through ACE, plus carry-weight overrides: M168 5 kg, M243 1 kg, M250 1.5 kg, M725 2 kg, Type-14 0.75 kg. All are gameplay estimates informed by the user's TCP model-size comparison. Rationale and validation are in project-context.md.
+- `62stb_compat_tcp_ace_huntir`: ACE HuntIR compatibility for TCP magazine wells.
 
 ## Balance
 
 - `62stb_balance_ammo`: ammunition balance patches.
-- `62stb_balance_vehicles`: broad vehicle armor and vehicle handling balance patches.
+- Vehicle balance is removed pending a detailed vanilla-aligned OPTRE rebuild.
 - `62stb_balance_weapons`: weapon-side balance patches, including M247H carry
   weight balance.
 - `62stb_balance_statics`: static turret durability/placeable turret patches.
 - `62stb_balance_player`: player stamina/fatigue balance patches.
 
-## Unchanged AFL Components
+## AFL Components (retained; warning cleanup applied)
 
 - `afl_main`
 - `afl_misc`
@@ -45,7 +52,9 @@ family for now.
 - `afl_missions`
 - `afl_statusmonitor`
 
-## Refactor Notes
+## Historical Refactor Notes
+
+The following records earlier renames. Armor and vehicle balance were subsequently removed, and TCP weapon compatibility was split; the inventory above describes the current layout.
 
 Former addon folders were renamed into the `62stb_*` layout. The empty
 `a_vehicle_balance` PBO was removed. The former `m247h_weight_balance` PBO was

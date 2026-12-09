@@ -1,22 +1,18 @@
 class CfgPatches
 {
-   class STB_compat_tcp_weapons
+   class STB_compat_tcp_ace_explosives
    {
       units[] = {};
       weapons[] = {};
       requiredVersion = 2.18;
       requiredAddons[] =
       {
-         "STB_main",
-         "TCP_Weapons_Launchers_M319",
-         "TCP_Weapons_Ammo_40_HE",
          "TCP_Weapons_Explosives_M168",
          "TCP_Weapons_Explosives_M243",
          "TCP_Weapons_Explosives_M250",
          "TCP_Weapons_Explosives_M725",
          "TCP_Weapons_Explosives_T14",
-         "ace_explosives",
-         "ace_huntir"
+         "ace_explosives"
       };
       author = "62nd STB";
    };
@@ -125,8 +121,11 @@ class CfgAmmo
 
 class CfgMagazines
 {
+   // Carry weights: Arma mass units are approximately 22.0462 per kg.
+   // Gameplay estimates based on TCP model sizes; see docs/project-context.md.
    class TCP_M168_Remote_Mag
    {
+      mass = 110.23; // 5 kg: structural demolition charge
       ammo = "STB_TCP_M168_ACE_Remote_Ammo";
       useAction = 0;
       ace_explosives_placeable = 1;
@@ -151,6 +150,7 @@ class CfgMagazines
 
    class TCP_M243_Remote_Mag
    {
+      mass = 22.05; // 1 kg: compact demolition charge estimate
       ammo = "STB_TCP_M243_ACE_Remote_Ammo";
       useAction = 0;
       ace_explosives_placeable = 1;
@@ -175,6 +175,7 @@ class CfgMagazines
 
    class TCP_M250_Remote_Mag
    {
+      mass = 33.07; // 1.5 kg: anti-personnel mine estimate
       ammo = "STB_TCP_M250_ACE_Range_Ammo";
       useAction = 0;
       ace_explosives_placeable = 1;
@@ -192,6 +193,7 @@ class CfgMagazines
 
    class TCP_M725_Remote_Mag
    {
+      mass = 44.09; // 2 kg: Lotus anti-tank mine estimate
       ammo = "STB_TCP_M725_ACE_Range_Ammo";
       useAction = 0;
       ace_explosives_placeable = 1;
@@ -210,6 +212,7 @@ class CfgMagazines
 
    class TCP_T14_Remote_Mag
    {
+      mass = 16.53; // 0.75 kg: small TCP Type-14 model estimate
       ammo = "STB_TCP_T14_ACE_Range_Ammo";
       useAction = 0;
       ace_explosives_placeable = 1;
@@ -227,18 +230,7 @@ class CfgMagazines
    };
 };
 
-class CfgMagazineWells
-{
-   class TCP_40_1
-   {
-      STB_compat_tcp_weapons[] =
-      {
-         "ACE_HuntIR_M203"
-      };
-   };
-};
 
-class CBA_Extended_EventHandlers;
 
 class CfgVehicles
 {
