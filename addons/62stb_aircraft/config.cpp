@@ -2,14 +2,14 @@
 #include "config_weapons.hpp"
 #include "config_magazines.hpp"
 #include "config_ammo.hpp"
-#include "HMD.hpp"
+#include "hmd.hpp"
 
 // A majority of the code in this file was created my Waylen, and is used with permission. Originally this code was found in the SFT mod.
 
 class CfgPatches {
   class STB_aircraft {
     units[] = {
-      "62nd_MH144_S_Falcon", "62nd_AH144_Falcon", "62nd_UH144_M_Falcon", "62nd_AV14_Hornet"
+      "62nd_MH144_S_Falcon", "62nd_AH144_Falcon", "62nd_AV14_Hornet"
     };
     weapons[] = {
       "STB_Falcon_Anvil1_Launcher",
@@ -43,16 +43,16 @@ class CfgVehicles
   class OPTRE_UNSC_falcon_armed_S;
   class OPTRE_UNSC_MH_144S_Falcon : OPTRE_UNSC_falcon_armed_S
   {
-    class Turrets;
-    class LeftDoorGun;
-    class RightDoorGun;
-    class CargoTurret_01;
-    class CargoTurret_02;
-    class CargoTurret_03;
-    class CargoTurret_04;
-    class CargoTurret_05;
-    class CargoTurret_06;
-    class CargoTurret_07;
+
+
+
+
+
+
+
+
+
+
     class UserActions;
     class ViewPilot;
   };
@@ -107,8 +107,8 @@ class CfgVehicles
   class OPTRE_UNSC_falcon_armed : OPTRE_UNSC_MH_144_Falcon
   {
     class Turrets;
-    class LeftDoorGun;
-    class RightDoorGun;
+
+
     class CargoTurret_01;
     class CargoTurret_02;
     class CargoTurret_03;
@@ -118,7 +118,7 @@ class CfgVehicles
     class CargoTurret_07;
     class CargoTurret_08;
     class CargoTurret_09;
-    class RotorLibHelicopterProperties;
+
     class Components
     {
       class TransportPylonsComponent
@@ -142,8 +142,8 @@ class CfgVehicles
       class Gatling;
       class Gatling_flash;
     };
-    class WingPylonLeft;
-    class WingPylonRight;
+
+
     class UserActions;
     class ViewPilot;
   };
@@ -280,10 +280,10 @@ class CfgVehicles
   class OPTRE_Hornet_base;
   class OPTRE_UNSC_hornet_CAP: OPTRE_Hornet_base
   {
-    class Components;
+
     class UserActions;
-    class TransportPylonsComponent;
-    class ViewPilot;
+
+
   };
   class 62nd_AV14_Hornet: OPTRE_UNSC_hornet_CAP
   {

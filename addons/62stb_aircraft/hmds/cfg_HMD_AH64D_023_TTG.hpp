@@ -24,7 +24,7 @@
 		{								
 			type="text";
 			source="WPDist";
-			sourceScale="1/(6*1.852/3.6)";
+			sourceScale=1/(6*1.852/3.6);
 			align="right";
 			scale=1;
 			pos[]=	{{0.13,0.79},1};
@@ -65,7 +65,7 @@
 			{
 				type="text";
 				source="WPDist";
-				sourceScale="1/(10*1.852/3.6)";
+				sourceScale=1/(10*1.852/3.6);
 				align="right";
 				scale=1;
 				pos[]=	{{0.13,0.79},1};
@@ -86,7 +86,7 @@
 			{
 				type="text";
 				source="WPDist";
-				sourceScale="1/(20*1.852/3.6)";
+				sourceScale=1/(20*1.852/3.6);
 				align="right";
 				scale=1;
 				pos[]=	{{0.13,0.79},1};
@@ -107,7 +107,7 @@
 			{
 				type="text";
 				source="WPDist";
-				sourceScale="1/(30*1.852/3.6)";
+				sourceScale=1/(30*1.852/3.6);
 				align="right";
 				scale=1;
 				pos[]=	{{0.13,0.79},1};
@@ -128,7 +128,7 @@
 			{
 				type="text";
 				source="WPDist";
-				sourceScale="1/(40*1.852/3.6)";
+				sourceScale=1/(40*1.852/3.6);
 				align="right";
 				scale=1;
 				pos[]=	{{0.13,0.79},1};
@@ -149,7 +149,7 @@
 			{
 				type="text";
 				source="WPDist";
-				sourceScale="1/(50*1.852/3.6)";
+				sourceScale=1/(50*1.852/3.6);
 				align="right";
 				scale=1;
 				pos[]=	{{0.13,0.79},1};
@@ -170,7 +170,7 @@
 			{
 				type="text";
 				source="WPDist";
-				sourceScale="1/(60*1.852/3.6)";
+				sourceScale=1/(60*1.852/3.6);
 				align="right";
 				scale=1;
 				pos[]=	{{0.13,0.79},1};
@@ -191,7 +191,7 @@
 			{
 				type="text";
 				source="WPDist";
-				sourceScale="1/(70*1.852/3.6)";
+				sourceScale=1/(70*1.852/3.6);
 				align="right";
 				scale=1;
 				pos[]=	{{0.13,0.79},1};
@@ -212,7 +212,7 @@
 			{
 				type="text";
 				source="WPDist";
-				sourceScale="1/(80*1.852/3.6)";
+				sourceScale=1/(80*1.852/3.6);
 				align="right";
 				scale=1;
 				pos[]=	{{0.13,0.79},1};
@@ -233,7 +233,7 @@
 			{
 				type="text";
 				source="WPDist";
-				sourceScale="1/(90*1.852/3.6)";
+				sourceScale=1/(90*1.852/3.6);
 				align="right";
 				scale=1;
 				pos[]=	{{0.13,0.79},1};
@@ -254,7 +254,7 @@
 			{
 				type="text";
 				source="WPDist";
-				sourceScale="1/(100*1.852/3.6)";
+				sourceScale=1/(100*1.852/3.6);
 				align="right";
 				scale=1;
 				pos[]=	{{0.13,0.79},1};
@@ -275,7 +275,7 @@
 			{
 				type="text";
 				source="WPDist";
-				sourceScale="1/(110*1.852/3.6)";
+				sourceScale=1/(110*1.852/3.6);
 				align="right";
 				scale=1;
 				pos[]=	{{0.13,0.79},1};
@@ -296,7 +296,7 @@
 			{
 				type="text";
 				source="WPDist";
-				sourceScale="1/(120*1.852/3.6)";
+				sourceScale=1/(120*1.852/3.6);
 				align="right";
 				scale=1;
 				pos[]=	{{0.13,0.79},1};
@@ -317,7 +317,7 @@
 			{
 				type="text";
 				source="WPDist";
-				sourceScale="1/(130*1.852/3.6)";
+				sourceScale=1/(130*1.852/3.6);
 				align="right";
 				scale=1;
 				pos[]=	{{0.13,0.79},1};
@@ -338,7 +338,7 @@
 			{
 				type="text";
 				source="WPDist";
-				sourceScale="1/(140*1.852/3.6)";
+				sourceScale=1/(140*1.852/3.6);
 				align="right";
 				scale=1;
 				pos[]=	{{0.13,0.79},1};
@@ -359,7 +359,7 @@
 			{
 				type="text";
 				source="WPDist";
-				sourceScale="1/(150*1.852/3.6)";
+				sourceScale=1/(150*1.852/3.6);
 				align="right";
 				scale=1;
 				pos[]=	{{0.13,0.79},1};
@@ -380,7 +380,7 @@
 			{
 				type="text";
 				source="WPDist";
-				sourceScale="1/(160*1.852/3.6)";
+				sourceScale=1/(160*1.852/3.6);
 				align="right";
 				scale=1;
 				pos[]=	{{0.13,0.79},1};
@@ -401,7 +401,7 @@
 			{
 				type="text";
 				source="WPDist";
-				sourceScale="1/(170*1.852/3.6)";
+				sourceScale=1/(170*1.852/3.6);
 				align="right";
 				scale=1;
 				pos[]=	{{0.13,0.79},1};
@@ -422,7 +422,7 @@
 			{
 				type="text";
 				source="WPDist";
-				sourceScale="1/(180*1.852/3.6)";
+				sourceScale=1/(180*1.852/3.6);
 				align="right";
 				scale=1;
 				pos[]=	{{0.13,0.79},1};
@@ -443,7 +443,7 @@
 			{
 				type="text";
 				source="WPDist";
-				sourceScale="1/(190*1.852/3.6)";
+				sourceScale=1/(190*1.852/3.6);
 				align="right";
 				scale=1;
 				pos[]=	{{0.13,0.79},1};
@@ -464,7 +464,7 @@
 			{
 				type="text";
 				source="WPDist";
-				sourceScale="1/(200*1.852/3.6)";
+				sourceScale=1/(200*1.852/3.6);
 				align="right";
 				scale=1;
 				pos[]=	{{0.13,0.79},1};
@@ -485,7 +485,7 @@
 			{
 				type="text";
 				source="WPDist";
-				sourceScale="1/(210*1.852/3.6)";
+				sourceScale=1/(210*1.852/3.6);
 				align="right";
 				scale=1;
 				pos[]=	{{0.13,0.79},1};
@@ -506,7 +506,7 @@
 			{
 				type="text";
 				source="WPDist";
-				sourceScale="1/(220*1.852/3.6)";
+				sourceScale=1/(220*1.852/3.6);
 				align="right";
 				scale=1;
 				pos[]=	{{0.13,0.79},1};
@@ -527,7 +527,7 @@
 			{
 				type="text";
 				source="WPDist";
-				sourceScale="1/(230*1.852/3.6)";
+				sourceScale=1/(230*1.852/3.6);
 				align="right";
 				scale=1;
 				pos[]=	{{0.13,0.79},1};
@@ -548,7 +548,7 @@
 			{
 				type="text";
 				source="WPDist";
-				sourceScale="1/(240*1.852/3.6)";
+				sourceScale=1/(240*1.852/3.6);
 				align="right";
 				scale=1;
 				pos[]=	{{0.13,0.79},1};
@@ -569,7 +569,7 @@
 			{
 				type="text";
 				source="WPDist";
-				sourceScale="1/(250*1.852/3.6)";
+				sourceScale=1/(250*1.852/3.6);
 				align="right";
 				scale=1;
 				pos[]=	{{0.13,0.79},1};
@@ -590,7 +590,7 @@
 			{
 				type="text";
 				source="WPDist";
-				sourceScale="1/(260*1.852/3.6)";
+				sourceScale=1/(260*1.852/3.6);
 				align="right";
 				scale=1;
 				pos[]=	{{0.13,0.79},1};
@@ -611,7 +611,7 @@
 			{
 				type="text";
 				source="WPDist";
-				sourceScale="1/(270*1.852/3.6)";
+				sourceScale=1/(270*1.852/3.6);
 				align="right";
 				scale=1;
 				pos[]=	{{0.13,0.79},1};
@@ -632,7 +632,7 @@
 			{
 				type="text";
 				source="WPDist";
-				sourceScale="1/(280*1.852/3.6)";
+				sourceScale=1/(280*1.852/3.6);
 				align="right";
 				scale=1;
 				pos[]=	{{0.13,0.79},1};
@@ -653,7 +653,7 @@
 			{
 				type="text";
 				source="WPDist";
-				sourceScale="1/(290*1.852/3.6)";
+				sourceScale=1/(290*1.852/3.6);
 				align="right";
 				scale=1;
 				pos[]=	{{0.13,0.79},1};
@@ -674,7 +674,7 @@
 			{
 				type="text";
 				source="WPDist";
-				sourceScale="1/(300*1.852/3.6)";
+				sourceScale=1/(300*1.852/3.6);
 				align="right";
 				scale=1;
 				pos[]=	{{0.13,0.79},1};

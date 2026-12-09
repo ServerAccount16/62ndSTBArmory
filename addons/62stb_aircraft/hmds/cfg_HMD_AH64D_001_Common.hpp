@@ -46,7 +46,7 @@ class Kimi_HMD_Common
 			width=7;
 			points[]=
 			{
-				{{"0.5","0.128 + 0.03"},1},
+				{{0.5,0.128 + 0.03},1},
 				{{0.5,0.128},1}
 			};
 		};
@@ -69,10 +69,10 @@ class Kimi_HMD_Common
 				top=	0.20;
 				center=	0.50;
 				bottom=	0.80;
-				lineXleft=		"0.03 + 0.085";
-				lineYright=		"0.02 + 0.085";
-				lineXleftMajor=	"0.04 + 0.085";
-				lineYrightMajor="0.02 + 0.085";
+				lineXleft=		0.03 + 0.085;
+				lineYright=		0.02 + 0.085;
+				lineXleftMajor=	0.04 + 0.085;
+				lineYrightMajor=0.02 + 0.085;
 				majorLineEach=3;
 				numberEach=3;
 				step=1;
@@ -80,9 +80,9 @@ class Kimi_HMD_Common
 				stepSize="0.03";
 				align="center";
 				scale=1;
-				pos[]=	{ "0.1975 + 0.000", "0.060 + 0.000"};
-				right[]={ "0.1975 + 0.040", "0.060 + 0.000"};
-				down[]=	{ "0.1975 + 0.000", "0.060 + 0.040"};
+				pos[]=	{ 0.1975 + 0.000, 0.060 + 0.000};
+				right[]={ 0.1975 + 0.040, 0.060 + 0.000};
+				down[]=	{ 0.1975 + 0.000, 0.060 + 0.040};
 			};
 		};
 		class HeadingScale_RIGHT
@@ -104,10 +104,10 @@ class Kimi_HMD_Common
 				top=	0.20;
 				center=	0.50;
 				bottom=	0.80;
-				lineXleft=		"0.03 + 0.085";
-				lineYright=		"0.02 + 0.085";
-				lineXleftMajor=	"0.04 + 0.085";
-				lineYrightMajor="0.02 + 0.085";
+				lineXleft=		0.03 + 0.085;
+				lineYright=		0.02 + 0.085;
+				lineXleftMajor=	0.04 + 0.085;
+				lineYrightMajor=0.02 + 0.085;
 				majorLineEach=3;
 				numberEach=3;
 				step=1;
@@ -115,15 +115,15 @@ class Kimi_HMD_Common
 				stepSize="0.03";
 				align="center";
 				scale=1;
-				pos[]=	{ "0.1975 + 0.000", "0.060 + 0.000"};
-				right[]={ "0.1975 + 0.040", "0.060 + 0.000"};
-				down[]=	{ "0.1975 + 0.000", "0.060 + 0.040"};
+				pos[]=	{ 0.1975 + 0.000, 0.060 + 0.000};
+				right[]={ 0.1975 + 0.040, 0.060 + 0.000};
+				down[]=	{ 0.1975 + 0.000, 0.060 + 0.040};
 			};
 		};
 		class HeadingScale_BOTTOM
 		{
-			clipTL[]={0.45			,"0.02 + 0.085"	};
-			clipBR[]={"0.45 + 0.10"	,1				};
+			clipTL[]={0.45			,0.02 + 0.085	};
+			clipBR[]={0.45 + 0.10	,1				};
 			class Heading_group
 			{
 				type="scale";
@@ -139,10 +139,10 @@ class Kimi_HMD_Common
 				top=	0.20;
 				center=	0.50;
 				bottom=	0.80;
-				lineXleft=		"0.03 + 0.085";
-				lineYright=		"0.02 + 0.085";
-				lineXleftMajor=	"0.04 + 0.085";
-				lineYrightMajor="0.02 + 0.085";
+				lineXleft=		0.03 + 0.085;
+				lineYright=		0.02 + 0.085;
+				lineXleftMajor=	0.04 + 0.085;
+				lineYrightMajor=0.02 + 0.085;
 				majorLineEach=3;
 				numberEach=3;
 				step=1;
@@ -150,9 +150,9 @@ class Kimi_HMD_Common
 				stepSize="0.03";
 				align="center";
 				scale=1;
-				pos[]=	{ "0.1975 + 0.000", "0.060 + 0.000"};
-				right[]={ "0.1975 + 0.040", "0.060 + 0.000"};
-				down[]=	{ "0.1975 + 0.000", "0.060 + 0.040"};
+				pos[]=	{ 0.1975 + 0.000, 0.060 + 0.000};
+				right[]={ 0.1975 + 0.040, 0.060 + 0.000};
+				down[]=	{ 0.1975 + 0.000, 0.060 + 0.040};
 			};
 		};
 		class WYPT_indexer

@@ -42,7 +42,7 @@ private _patientItems = [
     ["ACE_salineIV", 2]
 ];
 
-if (_simType == -1) exitWith {nil};
+// Preset selection is handled by the caller; this function only spawns the patient.
 
 // Delete patient if exists
 if (!isNil "_patient") then

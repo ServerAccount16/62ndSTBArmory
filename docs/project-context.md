@@ -17,7 +17,7 @@ Last updated: 2026-12-09. This repository is being reworked incrementally, with 
 - Workshop: F:\SteamLibrary\steamapps\common\Arma 3\!Workshop
 - Game logs: C:\Users\ryan\AppData\Local\Arma 3\*.rpt
 - See pbo-structure.md for the 23 current addon folders (18 STB, five AFL).
-- The M41 HEAA addition, FactionForge integration, revised explosive masses and supporting TCP compatibility split are grouped in the commit titled "Add M41 HEAA, integrate 62nd faction, and revise explosive masses". Earlier cleanup and supply-pod changes remain outside that commit. Preserve remaining working-tree changes, including the user-side foldedMods.txt edit.
+- The M41 HEAA addition, FactionForge integration, revised explosive masses and supporting TCP compatibility split are grouped in the commit titled "Add M41 HEAA, integrate 62nd faction, and revise explosive masses". Supply-pod adapters, documented cleanup/removals, historical equipment references and project conventions are grouped in the following commit titled "Add TCP supply pod adapters and complete Armory cleanup". The separate Arsenal mission.sqm and foldedMods.txt edits remain uncommitted; preserve them.
 - Git may report sandbox ownership mismatch. Use a per-command safe.directory override for this checkout, rather than changing global Git settings.
 
 ## Completed cleanup

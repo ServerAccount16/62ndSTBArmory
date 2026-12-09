@@ -64,8 +64,8 @@ private _id = [_veh, "Dammaged", {
 		};
 
 		[{
-			params ["_unit", "_thisID", "_mkrVarName"];
-			deleteVehicle _unit select 0;
+			params ["_unit", "_thisID", "_mkrVarName", "_entity"];
+			deleteVehicle _unit;
 			_entity setVariable [_mkrVarName, nil, true];
 			_unit removeEventHandler ["Dammaged", _thisID];
 		}, [_unit, _thisID, _mkrVarName, _entity], 5] call CFUNC(waitAndExecute);

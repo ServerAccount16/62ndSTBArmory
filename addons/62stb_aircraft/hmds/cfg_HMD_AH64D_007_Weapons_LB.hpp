@@ -189,9 +189,9 @@ class Kimi_HMD_Weapons_LB
 			sourceScale=1;
 			align="right";
 			scale=1;
-			pos[]=	{{"0.03+0.7",0.86},1};
-			right[]={{"0.07+0.7",0.86},1};
-			down[]=	{{"0.03+0.7",0.90},1};
+			pos[]=	{{0.03+0.7,0.86},1};
+			right[]={{0.07+0.7,0.86},1};
+			down[]=	{{0.03+0.7,0.90},1};
 		};
 		class Ammo_Count_LB
 		{
@@ -204,9 +204,9 @@ class Kimi_HMD_Weapons_LB
 				sourceScale=1;
 				align="right";
 				scale=1;
-				pos[]=	{{"0.03+0.7",0.89},1};
-				right[]={{"0.07+0.7",0.89},1};
-				down[]=	{{"0.03+0.7",0.93},1};
+				pos[]=	{{0.03+0.7,0.89},1};
+				right[]={{0.07+0.7,0.89},1};
+				down[]=	{{0.03+0.7,0.93},1};
 			};
 		};
 		class Range_Number_LB

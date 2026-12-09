@@ -97,11 +97,11 @@ class MFD
 						width=3;
 						points[]=
 						{
-							{{ "0.010 + 0.000", "0.50 - 0.025 - 0.300"	},1 },
-							{{ "0.010 + 0.092", "0.50 - 0.025 - 0.300"	},1 },
-							{{ "0.010 + 0.092", "0.50 + 0.025 - 0.300"	},1 },
-							{{ "0.010 + 0.000", "0.50 + 0.025 - 0.300"	},1 },
-							{{ "0.010 + 0.000", "0.50 - 0.025 - 0.300"	},1 }
+							{{ 0.010 + 0.000, 0.50 - 0.025 - 0.300	},1 },
+							{{ 0.010 + 0.092, 0.50 - 0.025 - 0.300	},1 },
+							{{ 0.010 + 0.092, 0.50 + 0.025 - 0.300	},1 },
+							{{ 0.010 + 0.000, 0.50 + 0.025 - 0.300	},1 },
+							{{ 0.010 + 0.000, 0.50 - 0.025 - 0.300	},1 }
 						};
 					};
 				};
@@ -392,19 +392,19 @@ class MFD
 						{
 							{{0.5,0.5},1},
 							{"Speed_Z_Hover",1,"GforceZ_Hover",1,"GforceX_Hover",1},
-							{"Speed_Z_Hover",1,"GforceZ_Hover",1,"GforceX_Hover",1,{"0 * 0.075","-0.02 * 0.075"},1},
-							{"Speed_Z_Hover",1,"GforceZ_Hover",1,"GforceX_Hover",1,{"0.0099999998 * 0.075","-0.01732 * 0.075"},1},
-							{"Speed_Z_Hover",1,"GforceZ_Hover",1,"GforceX_Hover",1,{"0.01732 * 0.075","-0.0099999998 * 0.075"},1},
-							{"Speed_Z_Hover",1,"GforceZ_Hover",1,"GforceX_Hover",1,{"0.02 * 0.075","0 * 0.075"},1},
-							{"Speed_Z_Hover",1,"GforceZ_Hover",1,"GforceX_Hover",1,{"0.01732 * 0.075","0.0099999998 * 0.075"},1},
-							{"Speed_Z_Hover",1,"GforceZ_Hover",1,"GforceX_Hover",1,{"0.0099999998 * 0.075","0.01732 * 0.075"},1},
-							{"Speed_Z_Hover",1,"GforceZ_Hover",1,"GforceX_Hover",1,{"0 * 0.075","0.02 * 0.075"},1},
-							{"Speed_Z_Hover",1,"GforceZ_Hover",1,"GforceX_Hover",1,{"-0.0099999998 * 0.075","0.01732 * 0.075"},1},
-							{"Speed_Z_Hover",1,"GforceZ_Hover",1,"GforceX_Hover",1,{"-0.01732 * 0.075","0.0099999998 * 0.075"},1},
-							{"Speed_Z_Hover",1,"GforceZ_Hover",1,"GforceX_Hover",1,{"-0.02 * 0.075","0 * 0.075"},1},
-							{"Speed_Z_Hover",1,"GforceZ_Hover",1,"GforceX_Hover",1,{"-0.01732 * 0.075","-0.0099999998 * 0.075"},1},
-							{"Speed_Z_Hover",1,"GforceZ_Hover",1,"GforceX_Hover",1,{"-0.0099999998 * 0.075","-0.01732 * 0.075"},1},
-							{"Speed_Z_Hover",1,"GforceZ_Hover",1,"GforceX_Hover",1,{"0 * 0.075","-0.02 * 0.075"},1}
+							{"Speed_Z_Hover",1,"GforceZ_Hover",1,"GforceX_Hover",1,{0 * 0.075,-0.02 * 0.075},1},
+							{"Speed_Z_Hover",1,"GforceZ_Hover",1,"GforceX_Hover",1,{0.0099999998 * 0.075,-0.01732 * 0.075},1},
+							{"Speed_Z_Hover",1,"GforceZ_Hover",1,"GforceX_Hover",1,{0.01732 * 0.075,-0.0099999998 * 0.075},1},
+							{"Speed_Z_Hover",1,"GforceZ_Hover",1,"GforceX_Hover",1,{0.02 * 0.075,0 * 0.075},1},
+							{"Speed_Z_Hover",1,"GforceZ_Hover",1,"GforceX_Hover",1,{0.01732 * 0.075,0.0099999998 * 0.075},1},
+							{"Speed_Z_Hover",1,"GforceZ_Hover",1,"GforceX_Hover",1,{0.0099999998 * 0.075,0.01732 * 0.075},1},
+							{"Speed_Z_Hover",1,"GforceZ_Hover",1,"GforceX_Hover",1,{0 * 0.075,0.02 * 0.075},1},
+							{"Speed_Z_Hover",1,"GforceZ_Hover",1,"GforceX_Hover",1,{-0.0099999998 * 0.075,0.01732 * 0.075},1},
+							{"Speed_Z_Hover",1,"GforceZ_Hover",1,"GforceX_Hover",1,{-0.01732 * 0.075,0.0099999998 * 0.075},1},
+							{"Speed_Z_Hover",1,"GforceZ_Hover",1,"GforceX_Hover",1,{-0.02 * 0.075,0 * 0.075},1},
+							{"Speed_Z_Hover",1,"GforceZ_Hover",1,"GforceX_Hover",1,{-0.01732 * 0.075,-0.0099999998 * 0.075},1},
+							{"Speed_Z_Hover",1,"GforceZ_Hover",1,"GforceX_Hover",1,{-0.0099999998 * 0.075,-0.01732 * 0.075},1},
+							{"Speed_Z_Hover",1,"GforceZ_Hover",1,"GforceX_Hover",1,{0 * 0.075,-0.02 * 0.075},1}
 						};
 					};
 					class Acceleration_ball
@@ -413,19 +413,19 @@ class MFD
 						width = 3.0;
 						points[]=
 						{
-							{"Speed_Z_Hover",1,"GforceZ_Hover",1,"GforceX_Hover",1,{"0 * 0.50","-0.02 * 0.50"},1},
-							{"Speed_Z_Hover",1,"GforceZ_Hover",1,"GforceX_Hover",1,{"0.0099999998 * 0.50","-0.01732 * 0.50"},1},
-							{"Speed_Z_Hover",1,"GforceZ_Hover",1,"GforceX_Hover",1,{"0.01732 * 0.50","-0.0099999998 * 0.50"},1},
-							{"Speed_Z_Hover",1,"GforceZ_Hover",1,"GforceX_Hover",1,{"0.02 * 0.50","0 * 0.50"},1},
-							{"Speed_Z_Hover",1,"GforceZ_Hover",1,"GforceX_Hover",1,{"0.01732 * 0.50","0.0099999998 * 0.50"},1},
-							{"Speed_Z_Hover",1,"GforceZ_Hover",1,"GforceX_Hover",1,{"0.0099999998 * 0.50","0.01732 * 0.50"},1},
-							{"Speed_Z_Hover",1,"GforceZ_Hover",1,"GforceX_Hover",1,{"0 * 0.50","0.02 * 0.50"},1},
-							{"Speed_Z_Hover",1,"GforceZ_Hover",1,"GforceX_Hover",1,{"-0.0099999998 * 0.50","0.01732 * 0.50"},1},
-							{"Speed_Z_Hover",1,"GforceZ_Hover",1,"GforceX_Hover",1,{"-0.01732 * 0.50","0.0099999998 * 0.50"},1},
-							{"Speed_Z_Hover",1,"GforceZ_Hover",1,"GforceX_Hover",1,{"-0.02 * 0.50","0 * 0.50"},1},
-							{"Speed_Z_Hover",1,"GforceZ_Hover",1,"GforceX_Hover",1,{"-0.01732 * 0.50","-0.0099999998 * 0.50"},1},
-							{"Speed_Z_Hover",1,"GforceZ_Hover",1,"GforceX_Hover",1,{"-0.0099999998 * 0.50","-0.01732 * 0.50"},1},
-							{"Speed_Z_Hover",1,"GforceZ_Hover",1,"GforceX_Hover",1,{"0 * 0.50","-0.02 * 0.50"},1}
+							{"Speed_Z_Hover",1,"GforceZ_Hover",1,"GforceX_Hover",1,{0 * 0.50,-0.02 * 0.50},1},
+							{"Speed_Z_Hover",1,"GforceZ_Hover",1,"GforceX_Hover",1,{0.0099999998 * 0.50,-0.01732 * 0.50},1},
+							{"Speed_Z_Hover",1,"GforceZ_Hover",1,"GforceX_Hover",1,{0.01732 * 0.50,-0.0099999998 * 0.50},1},
+							{"Speed_Z_Hover",1,"GforceZ_Hover",1,"GforceX_Hover",1,{0.02 * 0.50,0 * 0.50},1},
+							{"Speed_Z_Hover",1,"GforceZ_Hover",1,"GforceX_Hover",1,{0.01732 * 0.50,0.0099999998 * 0.50},1},
+							{"Speed_Z_Hover",1,"GforceZ_Hover",1,"GforceX_Hover",1,{0.0099999998 * 0.50,0.01732 * 0.50},1},
+							{"Speed_Z_Hover",1,"GforceZ_Hover",1,"GforceX_Hover",1,{0 * 0.50,0.02 * 0.50},1},
+							{"Speed_Z_Hover",1,"GforceZ_Hover",1,"GforceX_Hover",1,{-0.0099999998 * 0.50,0.01732 * 0.50},1},
+							{"Speed_Z_Hover",1,"GforceZ_Hover",1,"GforceX_Hover",1,{-0.01732 * 0.50,0.0099999998 * 0.50},1},
+							{"Speed_Z_Hover",1,"GforceZ_Hover",1,"GforceX_Hover",1,{-0.02 * 0.50,0 * 0.50},1},
+							{"Speed_Z_Hover",1,"GforceZ_Hover",1,"GforceX_Hover",1,{-0.01732 * 0.50,-0.0099999998 * 0.50},1},
+							{"Speed_Z_Hover",1,"GforceZ_Hover",1,"GforceX_Hover",1,{-0.0099999998 * 0.50,-0.01732 * 0.50},1},
+							{"Speed_Z_Hover",1,"GforceZ_Hover",1,"GforceX_Hover",1,{0 * 0.50,-0.02 * 0.50},1}
 						};
 					};
 				};
@@ -440,15 +440,15 @@ class MFD
 					width=3;
 					points[]=
 					{
-						{{ "0.02 + 0.00", "0.50 - 0.015"	},1 },
-						{{ "0.02 + 0.010", "0.50 - 0.025"	},1 },
-						{{ "0.02 + 0.065", "0.50 - 0.025"	},1 },
-						{{ "0.02 + 0.075", "0.50 - 0.015"	},1 },
-						{{ "0.02 + 0.075", "0.50 + 0.015"	},1 },
-						{{ "0.02 + 0.065", "0.50 + 0.025"	},1 },
-						{{ "0.02 + 0.010", "0.50 + 0.025"	},1 },
-						{{ "0.02 + 0.00", "0.50 + 0.015"	},1 },
-						{{ "0.02 + 0.00", "0.50 - 0.015"	},1 }
+						{{ 0.02 + 0.00, 0.50 - 0.015	},1 },
+						{{ 0.02 + 0.010, 0.50 - 0.025	},1 },
+						{{ 0.02 + 0.065, 0.50 - 0.025	},1 },
+						{{ 0.02 + 0.075, 0.50 - 0.015	},1 },
+						{{ 0.02 + 0.075, 0.50 + 0.015	},1 },
+						{{ 0.02 + 0.065, 0.50 + 0.025	},1 },
+						{{ 0.02 + 0.010, 0.50 + 0.025	},1 },
+						{{ 0.02 + 0.00, 0.50 + 0.015	},1 },
+						{{ 0.02 + 0.00, 0.50 - 0.015	},1 }
 					};
 				};
 			};
@@ -471,19 +471,19 @@ class MFD
 							points[]=
 							{
 								{{ 0.500, 0.500},1},
-								{"Speed_Z_Transition",1,"Speed_X_Transition",1,{"0 * 0.075","-0.02 * 0.075"},1},
-								{"Speed_Z_Transition",1,"Speed_X_Transition",1,{"0.0099999998 * 0.075","-0.01732 * 0.075"},1},
-								{"Speed_Z_Transition",1,"Speed_X_Transition",1,{"0.01732 * 0.075","-0.0099999998 * 0.075"},1},
-								{"Speed_Z_Transition",1,"Speed_X_Transition",1,{"0.02 * 0.075","0 * 0.075"},1},
-								{"Speed_Z_Transition",1,"Speed_X_Transition",1,{"0.01732 * 0.075","0.0099999998 * 0.075"},1},
-								{"Speed_Z_Transition",1,"Speed_X_Transition",1,{"0.0099999998 * 0.075","0.01732 * 0.075"},1},
-								{"Speed_Z_Transition",1,"Speed_X_Transition",1,{"0 * 0.075","0.02 * 0.075"},1},
-								{"Speed_Z_Transition",1,"Speed_X_Transition",1,{"-0.0099999998 * 0.075","0.01732 * 0.075"},1},
-								{"Speed_Z_Transition",1,"Speed_X_Transition",1,{"-0.01732 * 0.075","0.0099999998 * 0.075"},1},
-								{"Speed_Z_Transition",1,"Speed_X_Transition",1,{"-0.02 * 0.075","0 * 0.075"},1},
-								{"Speed_Z_Transition",1,"Speed_X_Transition",1,{"-0.01732 * 0.075","-0.0099999998 * 0.075"},1},
-								{"Speed_Z_Transition",1,"Speed_X_Transition",1,{"-0.0099999998 * 0.075","-0.01732 * 0.075"},1},
-								{"Speed_Z_Transition",1,"Speed_X_Transition",1,{"0 * 0.075","-0.02 * 0.075"},1}
+								{"Speed_Z_Transition",1,"Speed_X_Transition",1,{0 * 0.075,-0.02 * 0.075},1},
+								{"Speed_Z_Transition",1,"Speed_X_Transition",1,{0.0099999998 * 0.075,-0.01732 * 0.075},1},
+								{"Speed_Z_Transition",1,"Speed_X_Transition",1,{0.01732 * 0.075,-0.0099999998 * 0.075},1},
+								{"Speed_Z_Transition",1,"Speed_X_Transition",1,{0.02 * 0.075,0 * 0.075},1},
+								{"Speed_Z_Transition",1,"Speed_X_Transition",1,{0.01732 * 0.075,0.0099999998 * 0.075},1},
+								{"Speed_Z_Transition",1,"Speed_X_Transition",1,{0.0099999998 * 0.075,0.01732 * 0.075},1},
+								{"Speed_Z_Transition",1,"Speed_X_Transition",1,{0 * 0.075,0.02 * 0.075},1},
+								{"Speed_Z_Transition",1,"Speed_X_Transition",1,{-0.0099999998 * 0.075,0.01732 * 0.075},1},
+								{"Speed_Z_Transition",1,"Speed_X_Transition",1,{-0.01732 * 0.075,0.0099999998 * 0.075},1},
+								{"Speed_Z_Transition",1,"Speed_X_Transition",1,{-0.02 * 0.075,0 * 0.075},1},
+								{"Speed_Z_Transition",1,"Speed_X_Transition",1,{-0.01732 * 0.075,-0.0099999998 * 0.075},1},
+								{"Speed_Z_Transition",1,"Speed_X_Transition",1,{-0.0099999998 * 0.075,-0.01732 * 0.075},1},
+								{"Speed_Z_Transition",1,"Speed_X_Transition",1,{0 * 0.075,-0.02 * 0.075},1}
 							};
 						};
 					};
@@ -497,19 +497,19 @@ class MFD
 							width = 3.0;
 							points[]=
 							{
-								{"Speed_Z_Transition",1,"Speed_X_Transition",1,"GforceZ_Transition",1,"GforceX_Transition",1,{"0 * 0.50","-0.02 * 0.50"},1},
-								{"Speed_Z_Transition",1,"Speed_X_Transition",1,"GforceZ_Transition",1,"GforceX_Transition",1,{"0.0099999998 * 0.50","-0.01732 * 0.50"},1},
-								{"Speed_Z_Transition",1,"Speed_X_Transition",1,"GforceZ_Transition",1,"GforceX_Transition",1,{"0.01732 * 0.50","-0.0099999998 * 0.50"},1},
-								{"Speed_Z_Transition",1,"Speed_X_Transition",1,"GforceZ_Transition",1,"GforceX_Transition",1,{"0.02 * 0.50","0 * 0.50"},1},
-								{"Speed_Z_Transition",1,"Speed_X_Transition",1,"GforceZ_Transition",1,"GforceX_Transition",1,{"0.01732 * 0.50","0.0099999998 * 0.50"},1},
-								{"Speed_Z_Transition",1,"Speed_X_Transition",1,"GforceZ_Transition",1,"GforceX_Transition",1,{"0.0099999998 * 0.50","0.01732 * 0.50"},1},
-								{"Speed_Z_Transition",1,"Speed_X_Transition",1,"GforceZ_Transition",1,"GforceX_Transition",1,{"0 * 0.50","0.02 * 0.50"},1},
-								{"Speed_Z_Transition",1,"Speed_X_Transition",1,"GforceZ_Transition",1,"GforceX_Transition",1,{"-0.0099999998 * 0.50","0.01732 * 0.50"},1},
-								{"Speed_Z_Transition",1,"Speed_X_Transition",1,"GforceZ_Transition",1,"GforceX_Transition",1,{"-0.01732 * 0.50","0.0099999998 * 0.50"},1},
-								{"Speed_Z_Transition",1,"Speed_X_Transition",1,"GforceZ_Transition",1,"GforceX_Transition",1,{"-0.02 * 0.50","0 * 0.50"},1},
-								{"Speed_Z_Transition",1,"Speed_X_Transition",1,"GforceZ_Transition",1,"GforceX_Transition",1,{"-0.01732 * 0.50","-0.0099999998 * 0.50"},1},
-								{"Speed_Z_Transition",1,"Speed_X_Transition",1,"GforceZ_Transition",1,"GforceX_Transition",1,{"-0.0099999998 * 0.50","-0.01732 * 0.50"},1},
-								{"Speed_Z_Transition",1,"Speed_X_Transition",1,"GforceZ_Transition",1,"GforceX_Transition",1,{"0 * 0.50","-0.02 * 0.50"},1}
+								{"Speed_Z_Transition",1,"Speed_X_Transition",1,"GforceZ_Transition",1,"GforceX_Transition",1,{0 * 0.50,-0.02 * 0.50},1},
+								{"Speed_Z_Transition",1,"Speed_X_Transition",1,"GforceZ_Transition",1,"GforceX_Transition",1,{0.0099999998 * 0.50,-0.01732 * 0.50},1},
+								{"Speed_Z_Transition",1,"Speed_X_Transition",1,"GforceZ_Transition",1,"GforceX_Transition",1,{0.01732 * 0.50,-0.0099999998 * 0.50},1},
+								{"Speed_Z_Transition",1,"Speed_X_Transition",1,"GforceZ_Transition",1,"GforceX_Transition",1,{0.02 * 0.50,0 * 0.50},1},
+								{"Speed_Z_Transition",1,"Speed_X_Transition",1,"GforceZ_Transition",1,"GforceX_Transition",1,{0.01732 * 0.50,0.0099999998 * 0.50},1},
+								{"Speed_Z_Transition",1,"Speed_X_Transition",1,"GforceZ_Transition",1,"GforceX_Transition",1,{0.0099999998 * 0.50,0.01732 * 0.50},1},
+								{"Speed_Z_Transition",1,"Speed_X_Transition",1,"GforceZ_Transition",1,"GforceX_Transition",1,{0 * 0.50,0.02 * 0.50},1},
+								{"Speed_Z_Transition",1,"Speed_X_Transition",1,"GforceZ_Transition",1,"GforceX_Transition",1,{-0.0099999998 * 0.50,0.01732 * 0.50},1},
+								{"Speed_Z_Transition",1,"Speed_X_Transition",1,"GforceZ_Transition",1,"GforceX_Transition",1,{-0.01732 * 0.50,0.0099999998 * 0.50},1},
+								{"Speed_Z_Transition",1,"Speed_X_Transition",1,"GforceZ_Transition",1,"GforceX_Transition",1,{-0.02 * 0.50,0 * 0.50},1},
+								{"Speed_Z_Transition",1,"Speed_X_Transition",1,"GforceZ_Transition",1,"GforceX_Transition",1,{-0.01732 * 0.50,-0.0099999998 * 0.50},1},
+								{"Speed_Z_Transition",1,"Speed_X_Transition",1,"GforceZ_Transition",1,"GforceX_Transition",1,{-0.0099999998 * 0.50,-0.01732 * 0.50},1},
+								{"Speed_Z_Transition",1,"Speed_X_Transition",1,"GforceZ_Transition",1,"GforceX_Transition",1,{0 * 0.50,-0.02 * 0.50},1}
 							};
 						};
 					};
