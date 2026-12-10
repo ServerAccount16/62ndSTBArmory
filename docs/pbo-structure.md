@@ -11,6 +11,8 @@ family for now.
 
 ## Content
 
+- `62stb_foundries_pelican_liveries`: detachable Foundries D77-TC garage paints (Police, Search and Rescue, Standard), with 45 local textures and nine materials. Extends the existing Pelican's texture sources; no separate vehicle classes or spawn-weight changes. Requires only `Splits_Vehicles_Air_Pelican`, with no Armory coupling. Strict HEMTT checks and 24-PBO build passed on 2026-12-10. User confirmed garage entries but reported black surfaces; RPT showed missing material maps. Corrected RVMAT paths; user confirmed proper in-game appearance on 2026-12-10. Standalone extraction instructions are in the addon's README.
+
 - `62stb_faction`: FactionForge 62nd faction (28 infantry, 36 vehicle/static entries, 33 groups and flag), local loadout/randomization/identity/pylon scripts and standardized vehicle service names. Preserves `FF_62ND` gameplay classes and exported gear/vehicle dependencies, including `afl_statusmonitor`; no `STB_main` dependency. Naming map and original export data: `docs/reference/faction/`. Built and strictly checked; in-game acceptance pending.
 
 - Personal equipment is removed pending rebuild as `62stb_equipment`; old configs are in `docs/reference/personal_equipment`.

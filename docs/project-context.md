@@ -1,6 +1,6 @@
 # Project context
 
-Last updated: 2026-12-09. This repository is being reworked incrementally, with a new chat expected per task. Read AGENTS.md and inspect current files/status before editing; these notes are a handoff, not authorization to begin deferred work.
+Last updated: 2026-12-10. This repository is being reworked incrementally, with a new chat expected per task. Read AGENTS.md and inspect current files/status before editing; these notes are a handoff, not authorization to begin deferred work.
 
 ## Working preferences
 
@@ -16,7 +16,7 @@ Last updated: 2026-12-09. This repository is being reworked incrementally, with 
 - Git origin: https://github.com/ServerAccount16/62ndSTBArmory.git
 - Workshop: F:\SteamLibrary\steamapps\common\Arma 3\!Workshop
 - Game logs: C:\Users\ryan\AppData\Local\Arma 3\*.rpt
-- See pbo-structure.md for the 23 current addon folders (18 STB, five AFL).
+- See pbo-structure.md for the 24 current addon folders (19 STB, five AFL).
 - The M41 HEAA addition, FactionForge integration, revised explosive masses and supporting TCP compatibility split are grouped in the commit titled "Add M41 HEAA, integrate 62nd faction, and revise explosive masses". Supply-pod adapters, documented cleanup/removals, historical equipment references and project conventions are grouped in the following commit titled "Add TCP supply pod adapters and complete Armory cleanup". The separate Arsenal mission.sqm and foldedMods.txt edits remain uncommitted; preserve them.
 - Git may report sandbox ownership mismatch. Use a per-command safe.directory override for this checkout, rather than changing global Git settings.
 
@@ -53,6 +53,18 @@ The seven STB_62nd_SupplyPod_* classes retain OPTRE inheritance, inventories, ca
 - Preserved exported dependencies, including `afl_statusmonitor` used by the loadouts. No added `STB_main` dependency. Extracting this faction requires its listed gear/vehicle addons. Do not load the original standalone FactionForge PBO alongside the aux version.
 - Updated the CfgFunctions path to the addon prefix, corrected EventHandlers casing, raised requiredVersion to 2.10 for the exported EntityCreated handler, and applied equivalent array-comparison lint fixes. No balance changes.
 - `hemtt check --error-on-all` and full `hemtt build` passed; 23 PBOs now exist in `.hemttout/build`. Packaged faction config and all nine scripts verified. HEMTT still reports failed GitHub update lookup and missing Arma 3 Tools; neither prevented this build. The build also includes the previously pending M41 AA and explosive carry-weight changes. Faction appearance, AI loadouts/randomization, pylons and multiplayer behavior still require in-game acceptance.
+
+## Foundries Pelican liveries: implemented 2026-12-10
+
+- Added `62stb_foundries_pelican_liveries`, a single detachable PBO with only `Splits_Vehicles_Air_Pelican` as its explicit dependency. No Armory, TCP, AFL, or supply-pod dependency. No new vehicles or gameplay changes.
+- User-supplied Police v2, Search And Rescue, and Standard v2 archives become **Police**, **Search and Rescue**, and **Standard** entries in `Splits_Pelican_base.textureSources`, inherited by the existing Foundries `Splits_UNSC_D77_TC_Pelican`. Existing spawn texture weights are preserved. Six original paint entries gain explicit stock material paths to restore their finish when switching back.
+- Includes 45 PAA maps converted with Bohemia ImageToPAA and nine local RVMATs; selection order is body, wings/gear, weaponry. Uses supplied CO/NOHQ/AS/SMDI/TI maps. EM maps are not enabled: Standard's EM contains full painted hull detail, so using it for emission would illuminate the hull. No Foundries assets are copied into this addon.
+- Strict HEMTT check passed (35 configs including materials, 68 SQF files). Full HEMTT build passed (24 PBOs). Packaged config, prefix, checksum, map/material inventory checked. HEMTT's GitHub/wiki lookup and Arma 3 Tools detection warnings remain environmental; ImageToPAA was invoked directly from the installed Tools folder.
+- Standalone test mod assembled at `.hemttout/standalone/Foundries Pelican Liveries`, containing this PBO only. Do not load it alongside the Armory copy. Separate-source build/packaging instructions and in-game checklist are in the addon's README. Not signed or published.
+- First user in-game test: all three entries appear in the garage, but surfaces render black. RPT `Arma3_x64_2026-12-10_13-30-56.rpt` confirms the Armory PBO loaded and reports 36 failed NOHQ/AS/SMDI/TI loads from the nine custom materials, with no corresponding CO failures. Removed leading backslashes from RVMAT texture paths to match working Foundries materials; config-level paths are unchanged. User confirmed on 2026-12-10 that the corrected liveries render properly; switching, damage transitions, persistence, and multiplayer/JIP acceptance remain pending.
+- Correction validation: strict HEMTT check and full 24-PBO build passed; extracted and derapified all nine rebuilt materials and verified all 36 corrected map references. Updated the standalone PBO as well. Build still reports the known GitHub update lookup and Arma 3 Tools detection messages.
+
+- Standalone delivery: user-confirmed corrected PBO copied to `exports/Foundries Pelican Liveries/62STB_62stb_foundries_pelican_liveries.pbo` and SHA-256 matched against the tested build. Requires Foundries and its dependencies, not Armory.
 
 ## Build and testing
 
