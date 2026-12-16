@@ -1,6 +1,6 @@
 # Project context
 
-Last updated: 2026-12-10. This repository is being reworked incrementally, with a new chat expected per task. Read AGENTS.md and inspect current files/status before editing; these notes are a handoff, not authorization to begin deferred work.
+Last updated: 2026-12-16. This repository is being reworked incrementally, with a new chat expected per task. Read AGENTS.md and inspect current files/status before editing; these notes are a handoff, not authorization to begin deferred work.
 
 ## Working preferences
 
@@ -50,7 +50,8 @@ The seven STB_62nd_SupplyPod_* classes retain OPTRE inheritance, inventories, ca
 
 - Added `addons/62stb_faction`, built as `62STB_62stb_faction.pbo`, prefix `z\62stb\addons\62stb_faction`. Imported the user's `C:\Users\ryan\Documents\Arma 3\FactionForge\FF_62ND` export dated 15:34:43. Preserved patch `ff_62nd_faction`, faction `FF_62ND`, gameplay classnames, 28 infantry classes, 36 vehicle/static entries, 33 groups, flag, equipment, textures, pylons, and nine runtime scripts.
 - Standardized all vehicle/static display names; retained mod-specific variants, corrected rocket/AA Warthog and Shortsword labels, added popular names and clear role qualifiers. Invented M901 'Mule' for the maintenance cart and UH-144M for the medical Falcon. Full mapping and naming rationale: `docs/reference/faction/integration.md`. Original editable `.ffdata`, gear report and export README are retained there as reference material.
-- Preserved exported dependencies, including `afl_statusmonitor` used by the loadouts. No added `STB_main` dependency. Extracting this faction requires its listed gear/vehicle addons. Do not load the original standalone FactionForge PBO alongside the aux version.
+- On 2026-12-16 removed Advanced Remote Control (ARC) from the faction dependency list and both battery loadout definitions. The archived FactionForge export still references ARC. Omit those entries on any reimport. Strict HEMTT checks and a full local build passed. In-game validation without ARC remains pending.
+- Preserved other exported dependencies, including `afl_statusmonitor` used by the loadouts. No added `STB_main` dependency. Extracting this faction requires its listed gear/vehicle addons. Do not load the original standalone FactionForge PBO alongside the aux version.
 - Updated the CfgFunctions path to the addon prefix, corrected EventHandlers casing, raised requiredVersion to 2.10 for the exported EntityCreated handler, and applied equivalent array-comparison lint fixes. No balance changes.
 - `hemtt check --error-on-all` and full `hemtt build` passed; 23 PBOs now exist in `.hemttout/build`. Packaged faction config and all nine scripts verified. HEMTT still reports failed GitHub update lookup and missing Arma 3 Tools; neither prevented this build. The build also includes the previously pending M41 AA and explosive carry-weight changes. Faction appearance, AI loadouts/randomization, pylons and multiplayer behavior still require in-game acceptance.
 
