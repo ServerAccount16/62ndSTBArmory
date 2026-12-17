@@ -78,7 +78,11 @@ _display setVariable ["STB_Visr_namesUntil",0];
         private _ammo = [_pos,_dy-76+_shift,90,24,"",_rgba,17] call _make;
         _ammo ctrlSetFade 1;
         _ammo ctrlCommit 0;
-        _liveControls pushBack [_slot,_tagCtrl,_valueCtrl,_chevron,_bar,_ammo];
+        // Fade a second text layer independently of telemetry and ready-check updates.
+        private _lit = [_pos,_dy-37+_shift,84,26,"",[1,1,1,1],22] call _make;
+        _lit ctrlSetFade 1;
+        _lit ctrlCommit 0;
+        _liveControls pushBack [_slot,_tagCtrl,_valueCtrl,_chevron,_bar,_ammo,_lit];
         // The temporary list sits above the chevrons, grouped by fireteam.
         private _left = if (_assistant) then {-167} else {[-360,26] select (_slot >= 4)};
         private _top = -191 + 24 * (_slot mod 4);

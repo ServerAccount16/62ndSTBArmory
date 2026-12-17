@@ -65,3 +65,14 @@ Choose Display → Simulated preview first. All readings below are artificial.
 The independent overlay uses a 1920×1080 reference anchored at bottom center. Adjust scale and vertical offset in Addon Options. Record the resolution, UI size, values and an uncropped screenshot for fit adjustments. Search the RPT for `62nd VISR:`. No automatic brightness compensation is implemented.
 
 The generator in tools/visr uses Pillow and HEMTT to regenerate local masks. The checked-in PAAs are sufficient for a normal HEMTT build.
+
+## TRE radio callsigns
+
+Enable **Allow radio speaker names** on the server and **Show radio speaker names** on each listening client under TRE in CBA Addon Options. Both default off. Use live telemetry with two or more players and working TRE TeamSpeak audio.
+
+1. Receive a long call from a visible squadmate. Only their short ID should brighten over 0.18 s, hold steadily, then fade back over 0.30 s. Check a quick re-key and a simultaneous ready check. Watch for a flash of TRE's box at key-up.
+2. Try direct speech, another net, muted traffic and a disabled name setting. Expect no highlight. Verify normal telemetry without TRE.
+3. Receive two listed speakers on separate radios. Both visible IDs should light. If either is outside the view, keep the TRE box and highlight the visible match. Test assistant lead with someone in slots 1–4. Duplicate full names should leave the box visible without guessing.
+4. During a call, switch VISR off, change view, or remove the helmet. TRE's box should return when the callsign disappears. Check a seat change and unconscious tint.
+
+TRE 1.1.1.4 exposes the filtered names through its structured text control. If the box stays visible for a single valid match, inspect ctrlText on tre_sys_core_talkerControl in uiNamespace during reception. Check the channel separator, spaces and multiline representation against fn_radio.sqf after TRE updates.

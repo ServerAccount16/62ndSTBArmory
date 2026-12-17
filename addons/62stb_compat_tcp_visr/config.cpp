@@ -37,6 +37,7 @@ class CfgFunctions {
             class tag {};
             class live {};
             class update {};
+            class radio {};
             class showRoster {};
             class layout {};
             class pulse {};

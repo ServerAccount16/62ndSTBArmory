@@ -2,6 +2,12 @@
 
 Last updated: 2026-12-17. This repository is being reworked incrementally, with a new chat expected per task. Read AGENTS.md and inspect current files/status before editing; these notes are a handoff, not authorization to begin deferred work.
 
+## VISR and TRE radio speakers (2026-12-17)
+
+User chose TRE (Workshop 3854366586), a steady callsign highlight and suppression of the separate TRE box while all speakers are represented. Installed TRE 1.1.1.4 sys_core/fnc_speaking.sqf filters received speakers before composing tre_sys_core_talkerControl. The optional client integration reads that control every 50 ms. Both TRE name settings must be enabled. The earlier remote speaking event includes inaudible transmissions. See [multiplayer tests](testing/visr.md). No Workshop files changed.
+
+Strict HEMTT check passed (42 configs, 97 SQF). Isolated VISR check/build passed with GitHub update failure, bundled wiki and missing Arma Tools warnings. Verified PBO checksum, prefix, 24 script hashes, identical build and standalone copies. Only config, init, layout, update and radio changed in the package. Eight offline matching model cases passed. In-game control text, timing and box suppression still need multiplayer testing.
+
 ## Working preferences
 
 - Use HEMTT and one cohesive feature per addon/PBO. Many small, clearly scoped compatibility addons are welcome.

@@ -41,6 +41,9 @@ if (!isNil "_toggle") then {
 }] call CBA_fnc_addEventHandler;
 // Also catch an already enabled visor, respawn, video changes and settings edits.
 [STB_Visr_fnc_sync, 0.25] call CBA_fnc_addPerFrameHandler;
+if (isClass (configFile >> "CfgPatches" >> "tre_sys_core")) then {
+    [STB_Visr_fnc_radio,0.05] call CBA_fnc_addPerFrameHandler;
+};
 ["62nd STB - VISR","STB_Visr_replay","Replay simulated ready check",
     {call STB_Visr_fnc_pulse; false}, "", [0,[false,false,false]], false
 ] call CBA_fnc_addKeybind;
