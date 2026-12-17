@@ -20,10 +20,10 @@ if (!hasInterface) exitWith {};
 
 [
     "62nd STB - TACPAD", "STB_TacpadLayer",
-    ["Compare TACPAD tracking", "Compare responsive tracking with the previous speed limits."],
+    ["Cycle TACPAD attachment", "Compare three frame heights, bare raised map and outward hinge test."],
     {
-        STB_TACPAD_legacy = !(missionNamespace getVariable ["STB_TACPAD_legacy", false]);
-        systemChat (["TACPAD: responsive tracking", "TACPAD: Fit 7 tracking"] select STB_TACPAD_legacy);
+        STB_TACPAD_mode = ((missionNamespace getVariable ["STB_TACPAD_mode",0]) + 1) mod 5;
+        systemChat (["TACPAD 1/5: mounted", "TACPAD 2/5: low", "TACPAD 3/5: high", "TACPAD 4/5: bare reference", "TACPAD 5/5: outward hinge"] select STB_TACPAD_mode);
         true
     },
     "",

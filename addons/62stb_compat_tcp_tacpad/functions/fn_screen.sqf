@@ -1,138 +1,117 @@
-// This handler only lives during a locally requested wrist check.
+// Native attachment experiment. The per-frame handler manages the gesture,
+// texture refresh and diagnostics. Only setup and mode changes touch the pose.
 params ["_args", "_id"];
-_args params ["_unit", "_gesture", "_vest", "_deadline", "_track", "_next", "_nextLog"];
-disableSerialization;
-private _watch = uiNamespace getVariable ["STB_TACPAD_watch", displayNull];
-private _clearWatch = {
-    if (!isNull _watch) then {
-        ("STB_TACPAD_watchLayer" call BIS_fnc_rscLayer) cutText ["","PLAIN"];
-    };
-};
-private _phase = if (isNull _unit) then {1} else {_unit getUnitMovesInfo 5};
-private _playing = !isNull _unit && {toLower (gestureState _unit) == _gesture};
-private _inspection = _gesture == "stb_tacpadslow";
-if (!_playing && {time < _deadline} && {isNull _watch}) exitWith {};
-if (!_playing || {_phase > ([0.665,0.888] select _inspection)} || {isNull _unit} || {!alive _unit}
-    || {player != _unit} || {vest _unit != _vest} || {!isNull objectParent _unit}
-    || {!("tcp_tacpad" in ((assignedItems _unit) apply {toLower _x}))}) exitWith {
-    call _clearWatch;
+_args params ["_unit","_gesture","_vest","_deadline","_plate","_mode","_bind","_next","_logAt"];
+private _stop = {
+    params [["_reason",""]];
+    if (!isNull _plate) then {detach _plate; deleteVehicle _plate;};
     [_id] call CBA_fnc_removePerFrameHandler;
+    if (_reason != "") then {
+        diag_log format ["[STB TACPAD] native failed: %1",_reason];
+        systemChat ("TACPAD: " + _reason);
+    };
 };
-if (_phase < ([0.305,0.112] select _inspection) || {visibleMap} || {cameraView != "INTERNAL"} || {cameraOn != _unit}) exitWith {
-    call _clearWatch;
-    _args set [4,[]];
+if (isNull _unit || {player != _unit} || {!local _unit} || {!alive _unit}
+    || {vest _unit != _vest} || {!isNull objectParent _unit}
+    || {!("tcp_tacpad" in ((assignedItems _unit) apply {toLower _x}))}) exitWith {[] call _stop;};
+if (toLower (gestureState _unit) != _gesture) exitWith {
+    if (_mode != -1 || {time >= _deadline}) then {[] call _stop;};
+};
+private _phase = _unit getUnitMovesInfo 5;
+private _slow = _gesture == "stb_tacpadslow";
+if (_phase > ([0.665,0.888] select _slow)) exitWith {[] call _stop;};
+if (_phase < ([0.305,0.112] select _slow)) exitWith {};
+
+private _spawnPlate = {
+    params ["_model"];
+    createSimpleObject [format ["z\62stb\addons\62stb_compat_tcp_tacpad\screen\%1.p3d",_model],getPosWorld _unit,true]
 };
 
-// Fit 8. Bind a short horizontal line on the settled R3 pad to the forearm.
-// Only its change in projection drives the watch. Absolute world placement
-// varied between holds even with the bezel in the same screen position.
-private _sample = {
-    private _joint = _unit selectionPosition ["leftforearm","HitPoints"];
-    (_unit selectionVectorDirAndUp ["leftforearm","HitPoints"]) params ["_dir","_vertical"];
-    private _side = vectorNormalized (_dir vectorCrossProduct _vertical);
-    if (vectorMagnitude _side < 0.9 || {vectorMagnitude _joint < 0.1}) exitWith {[]};
-    _dir = vectorNormalized _dir;
-    _vertical = _side vectorCrossProduct _dir;
-    private _bind = _track param [0,[]];
-    if (_bind isEqualTo []) then {
-        private _origin = _unit selectionPosition ["spine3","Memory"];
-        (_unit selectionVectorDirAndUp ["spine2","HitPoints"]) params ["_forward","_up"];
-        private _right = _forward vectorCrossProduct _up;
-        if (vectorMagnitude _right > 0.5 && {vectorMagnitude _origin > 0.1}) then {
-            // R3 screen center and half-width in the spine frame, metres.
-            private _center = ((_origin vectorAdd (_right vectorMultiply -0.006)) vectorAdd (_forward vectorMultiply 0.297)) vectorAdd (_up vectorMultiply 0.318);
-            private _edge = ((_right vectorMultiply 0.041) vectorAdd (_forward vectorMultiply 0.007)) vectorAdd (_up vectorMultiply -0.002);
-            if (_center distance _joint < 0.35) then {
-                _bind = [_center vectorDiff _edge,_center vectorAdd _edge] apply {
-                    private _offset = _x vectorDiff _joint;
-                    [_side vectorDotProduct _offset,_dir vectorDotProduct _offset,_vertical vectorDotProduct _offset]
-                };
-            };
-        };
-    };
-    if (_bind isEqualTo []) exitWith {[]};
-    private _ends = _bind apply {
-        private _point = ((_joint vectorAdd (_side vectorMultiply (_x select 0))) vectorAdd (_dir vectorMultiply (_x select 1))) vectorAdd (_vertical vectorMultiply (_x select 2));
-        private _uv = worldToScreen (_unit modelToWorldVisual _point);
-        if (_uv isEqualTo []) then {[]} else {
-            [((_uv select 0)-safeZoneX)/safeZoneW,((_uv select 1)-safeZoneY)/safeZoneH]
-        }
-    };
-    if ([] in _ends) exitWith {[]};
-    _ends params ["_left","_rightEnd"];
-    private _dx = (_rightEnd select 0) - (_left select 0);
-    private _dy = ((_rightEnd select 1) - (_left select 1)) / (getResolution select 4);
-    if (_dx < 0.05 || {_dx > 0.75}) exitWith {[]};
-    [_bind, [((_left select 0)+(_rightEnd select 0))/2,((_left select 1)+(_rightEnd select 1))/2,sqrt (_dx*_dx + _dy*_dy),_dy atan2 _dx]]
+// Discover points on the actual uniform. HitPoints selections alone do not
+// establish that an animated memory point is available for attachTo.
+if (_mode == -1) exitWith {
+    private _names = (_unit selectionNames "Memory") apply {toLower _x};
+    private _points = _names select {(_x find "left") == 0 && {(_x find "hand") >= 0 || {(_x find "forearm") >= 0}}};
+    private _choices = ["leftforearmroll","leftforearm","lefthand","lefthandmiddle1","lefthandindex1"];
+    private _index = _choices findIf {_x in _points && {vectorMagnitude (_unit selectionPosition [_x,"Memory"]) > 0.1}};
+    diag_log format ["[STB TACPAD] native uniform=%1 armPoints=%2 memory=%3",uniform _unit,_points,_names];
+    if (_index < 0) exitWith {["No usable left arm memory point. See RPT."] call _stop;};
+    private _bone = _choices select _index;
+    _plate = ["probe"] call _spawnPlate;
+    if (isNull _plate) exitWith {["Could not create calibration plate."] call _stop;};
+    _plate attachTo [_unit,[0,0,0],_bone,true];
+    _plate setVectorDirAndUp [[0,1,0],[0,0,1]];
+    _args set [4,_plate];
+    _args set [5,-2];
+    _args set [6,[_bone,diag_frameNo]];
 };
+if (isNull _plate || {attachedTo _plate != _unit}) exitWith {["Arm attachment unavailable. See RPT."] call _stop;};
 
-private _legacy = missionNamespace getVariable ["STB_TACPAD_legacy",false];
-private _motion = [0,0,1,0];
-private _sampled = call _sample;
-if (_sampled isNotEqualTo []) then {
-    _sampled params ["_binding","_now"];
-    if (_track isEqualTo []) then {
-        _track = [_binding,_now,_motion];
-        _args set [4,_track];
+// Read the engine's zero-offset frame once after it has propagated. Convert
+// the known R3 hold into this frame, then keep the transform bone-local.
+if (_mode == -2 && {diag_frameNo <= (_bind select 1) + 1}) exitWith {};
+if (_mode == -2) then {
+    private _origin = _unit selectionPosition ["spine3","Memory"];
+    private _axes = _unit selectionVectorDirAndUp ["spine2","HitPoints"];
+    if (vectorMagnitude (_axes select 0) < 0.5) then {_axes = _unit selectionVectorDirAndUp ["spine3","Memory"];};
+    _axes params ["_forward","_up"];
+    private _right = _forward vectorCrossProduct _up;
+    private _rotate = {
+        params ["_xAxis","_yAxis","_zAxis"];
+        ((_right vectorMultiply _xAxis) vectorAdd (_forward vectorMultiply _yAxis)) vectorAdd (_up vectorMultiply _zAxis)
     };
-    private _base = _track select 1;
-    private _last = _track select 2;
-    private _change = [
-        (_now select 0)-(_base select 0), (_now select 1)-(_base select 1),
-        (_now select 2)/(_base select 2), (_now select 3)-(_base select 3)
-    ];
-    // Keep Fit 7 running in parallel so switching modes never resets the bind.
-    private _dt = diag_deltaTime min 0.05;
-    private _alpha = 1 - exp (-40 * _dt);
-    private _rates = [0.8,1.4,2,90];
-    private _previous = _track param [3,_change];
-    private _filtered = [];
-    private _comparison = [];
-    // Smooth only small tremors. At 1080p the maximum positional residual
-    // from the filter is under 2 pixels, even on sudden changes of direction.
-    private _bands = [0.003,0.005,0.015,0.6];
-    {
-        private _limit = (_rates select _forEachIndex) * _dt;
-        private _old = _last select _forEachIndex;
-        _comparison pushBack (_old + (((_x - _old)*_alpha) max (-_limit) min _limit));
-        private _error = _x - (_previous select _forEachIndex);
-        private _gain = _alpha max ((abs _error / (_bands select _forEachIndex)) min 1);
-        _filtered pushBack (_x - _error * (1 - _gain));
-    } forEach _change;
-    _track set [2,_comparison];
-    _track set [3,_filtered];
-    _motion = [_filtered,_comparison] select _legacy;
-};
-_motion params ["_du","_dv","_zoom","_roll"];
-private _fit = missionNamespace getVariable ["STB_TACPAD_watchFit",[0.519,0.662,0.20,1.105]];
-_fit params ["_u","_v","_distance","_scale"];
-if (isNull _watch) then {
-    ("STB_TACPAD_watchLayer" call BIS_fnc_rscLayer) cutRsc ["STB_TacpadWatch","PLAIN",0,false];
-    _watch = uiNamespace getVariable ["STB_TACPAD_watch",displayNull];
-};
-private _glass = _watch displayCtrl 103;
-if (!isNull _glass) then {
-    private _show = _sampled isNotEqualTo [] && {abs _du < 0.42} && {abs _dv < 0.58};
-    _glass ctrlShow _show;
-    if (_show) then {
-        _glass ctrlSetPosition [safeZoneX + safeZoneW * (_u + _du), _distance, safeZoneY + safeZoneH * (_v + _dv)];
-        _glass ctrlSetModelScale (_scale * (_zoom max 0.65 min 1.6));
-        private _c = cos _roll;
-        private _s = sin _roll;
-        private _axes = [[0.004,0.361,0.932],[0.10,-0.928,0.359]] apply {
-            _x params ["_a","_b","_z"];
-            [_a*_c + _z*_s,_b,_z*_c - _a*_s]
-        };
-        _glass ctrlSetModelDirAndUp _axes;
+    private _center = _origin vectorAdd ([-0.006,0.297,0.318] call _rotate);
+    private _normal = vectorNormalized ([0.1753,-0.9127,0.3692] call _rotate);
+    private _top = vectorNormalized (_normal vectorCrossProduct ([0.9837,0.1776,-0.0279] call _rotate));
+    private _offset = _plate vectorWorldToModelVisual ((_unit modelToWorldVisualWorld _center) vectorDiff (_plate modelToWorldVisualWorld [0,0,0]));
+    if (vectorMagnitude _right < 0.5 || {vectorMagnitude _origin < 0.1} || {vectorMagnitude _offset > 0.45}) then {
+        diag_log format ["[STB TACPAD] native bad frame bone=%1 origin=%2 offset=%3",_bind select 0,_origin,_offset];
+        _bind = [];
+    } else {
+        _bind = [_bind select 0,_offset,_plate vectorWorldToModelVisual (_unit vectorModelToWorldVisual _top),_plate vectorWorldToModelVisual (_unit vectorModelToWorldVisual _normal)];
+        _args set [6,_bind];
     };
 };
-
+if (_bind isEqualTo []) exitWith {["Invalid arm transform. See RPT."] call _stop;};
+_bind params ["_bone","_base","_top","_normal"];
+// Native pass 3. The 75 mm map cleared the hinge by roughly 60 pixels.
+// The framed model adds 4.58 mm of rim and two tabs below the active area.
+// Compare a lower, nominal and higher mounting with the original bare map.
+private _requested = missionNamespace getVariable ["STB_TACPAD_mode",0];
+if (_mode != _requested) exitWith {
+    detach _plate;
+    private _models = ["mounted","mounted","mounted","glass","glass"];
+    private _model = _models select _requested;
+    if (_mode < 0 || {(_models select _mode) != _model}) then {
+        deleteVehicle _plate;
+        _plate = [_model] call _spawnPlate;
+        _args set [4,_plate];
+    };
+    if (isNull _plate) exitWith {["Could not create display."] call _stop;};
+    // Last two modes retain the proven raised map and check hinge occlusion
+    // at greater outward clearance. Units are millimetres right/up/outward.
+    private _settings = [[3,66,4],[3,61,4],[3,71,4],[0,75,4],[-4,34,34]] select _requested;
+    _settings params ["_dx","_dy","_dz"];
+    private _across = vectorNormalized (_top vectorCrossProduct _normal);
+    private _offset = ((_base vectorAdd (_across vectorMultiply (_dx/1000))) vectorAdd (_top vectorMultiply (_dy/1000))) vectorAdd (_normal vectorMultiply (_dz/1000));
+    _plate attachTo [_unit,_offset,_bone,true];
+    _plate setVectorDirAndUp [_top,_normal];
+    _args set [5,_requested];
+    _args set [8,0];
+    diag_log format ["[STB TACPAD] native3 mode=%1 bone=%2 offset=%3 top=%4 normal=%5",_requested,_bone,_offset,_top,_normal];
+};
 if (diag_tickTime < _next) exitWith {};
-_args set [5,diag_tickTime + 0.05];
+_args set [7,diag_tickTime + 0.05];
 private _display = findDisplay "stb_tacpad_map";
 if (!isNull _display) then {displayUpdate _display;};
-if (diag_tickTime >= _nextLog && {_inspection || {_phase >= 0.48}}) then {
-    _args set [6,diag_tickTime + ([1,0.10] select _inspection)];
+if (diag_tickTime >= _logAt) then {
+    _args set [8,diag_tickTime + 0.5];
     private _drawn = !isNull _display && {diag_tickTime - ((_display displayCtrl 101) getVariable ["STB_TACPAD_lastDraw",-10]) < 0.5};
-    diag_log format ["[STB TACPAD] fit8 legacy=%1 sample=%2 motion=%3 shown=%4 draw=%5 phase=%6", _legacy, _sampled param [1,[]], _motion, !isNull _glass && {ctrlShown _glass}, _drawn, _phase];
+    private _corners = [[-1,1],[1,1],[1,-1],[-1,-1]] apply {
+        private _uv = worldToScreen (_plate modelToWorldVisual [(_x select 0)*0.04182, (_x select 1)*0.02091, 0]);
+        if (_uv isEqualTo []) then {[]} else {
+            [((_uv select 0)-safeZoneX)/safeZoneW, ((_uv select 1)-safeZoneY)/safeZoneH]
+        }
+    };
+    diag_log format ["[STB TACPAD] native3 mode=%1 view=%2 attached=%3 corners=%4 ui=%5 draw=%6 phase=%7",_mode,cameraView,attachedTo _plate == _unit,_corners,!isNull _display,_drawn,_phase];
 };

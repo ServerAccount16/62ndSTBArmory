@@ -23,7 +23,7 @@ if (toLower (gestureState _unit) in ["stb_tacpadcheck", "stb_tacpadslow"]) exitW
 
 private _action = ["STB_TacpadCheck", "STB_TacpadSlow"] select _slow;
 _unit playActionNow _action;
-[STB_TACPAD_fnc_screen, 0, [_unit, toLower _action, vest _unit, time + 0.5, [], 0, 0]] call CBA_fnc_addPerFrameHandler;
+[STB_TACPAD_fnc_screen, 0, [_unit, toLower _action, vest _unit, time + 0.5, objNull, -1, [], 0, 0]] call CBA_fnc_addPerFrameHandler;
 [_unit, _action, [1.5, 4.5] select _slow] spawn {
     params ["_unit", "_action", "_delay"];
     sleep _delay;

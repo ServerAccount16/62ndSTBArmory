@@ -24,6 +24,8 @@ family for now.
 
 ## Compatibility
 
+- `62stb_compat_tcp_tacpad` restores the [native wrist attachment test](testing/tacpad.md) to the full build. Includes R3 gestures, local test plate, UI-on-texture map and VR scenario. Requires CBA and TCP M43D, CBUU and TACPAD. Optional 1erGTD cTab markers. Raised live map confirmed visible in first person. Native pass 3 remains in the test build. All three raised frames were visible but the user wants the original screen. [TCP follow-up](testing/tacpad-tcp-request.md) drafted.
+
 - `62stb_compat_tcp_visr` provides live TCP VISR group telemetry, short IDs, selectable readouts, temporary name and ammo overlays, and player ready checks. CBA and TCP required. Load on the server for ready checks. Optional ACE interaction and biometrics. No AFL or Armory dependency. Separate simulated preview and opt-in solo AI replies for live checks. Live build passed, pending [in-game tests](testing/visr.md).
 
 - `62stb_compat_tcp_m41_aa`: adds `STB_2Rnd_102mm_Mag_HEAA` and `STB_M_102mm_HEAA` as subclasses of TCP HEAT, plus a separate editor magazine holder. Adds the new round to the M41 magazine well alongside unchanged HEAP/HEAT, with aircraft-only IR tracking and direct flight. Enables IR locking on both M41 variants. Inherits TCP HEAT damage/propulsion, mass and capacity. Requires only TCP HEAT and M41 patches. Strict HEMTT checks and full build passed; packaged separate HEAA classes and magazine-well entry verified on 2026-12-09. In-game validation remains pending.

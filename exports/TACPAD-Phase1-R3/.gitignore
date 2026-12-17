@@ -1,0 +1,7 @@
+*.blend*
+*.log
+*.png
+*.mp4
+*.rtm
+frames/
+diagnostics/

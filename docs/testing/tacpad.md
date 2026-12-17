@@ -1,28 +1,17 @@
-# TACPAD wrist test
+# TACPAD native attachment test
 
-Load CBA_A3, The Cole Protocol and their required mods. In the Arma launcher use Mods → Local mod and select either `.hemttout/standalone/@62nd TACPAD Test` or the full `.hemttout/build` folder. Both include the same PBO. Both builds contain the revision 3 gesture and Phase 2 screen prototype. Restart Arma to reload the PBO. Refresh it from the full build after changes.
+Restart Arma with the full `.hemttout/build` Armory mod and its dependencies. Disable the old standalone TACPAD test to avoid loading duplicate classes.
 
-1. Open Singleplayer → Scenarios → **62nd STB - TACPAD wrist test**. The VR mission equips a disposable unarmed player with the TCP urban slim-sleeve uniform, `TCP_V_M43D_ODST_4_Black_TACPAD` and assigned `TCP_TACPAD`. It begins in first person.
-2. Face level and press **Ctrl+Shift+T** for the three-second check. Use **Ctrl+Alt+T** or the VR scroll menu for nine-second slow playback. The key is under Configure Addons in the controls menu, category **62nd STB - TACPAD**.
-3. Keep the view level for the first pass and check whether all four screen corners are visible at the midpoint. Then look down to compare the angle. Note which edge of the screen the pad approaches, whether the hand clips the chest, and whether you need to look down. Look for the live map and grid/heading strip during the steady hold (seconds 1–8 in inspection mode). Confirm the stock glass returns when the wrist lowers, in third person and if the gesture is interrupted.
-4. Check the visor gap and fingertip height from the side in third person. Repeat crouched if possible. Let the arm return fully between runs. A first-person screenshot near the middle of slow playback is useful for alignment.
+1. Open Singleplayer > Scenarios > **62nd STB - TACPAD wrist test** or equip the TCP M43D ODST 4 Black TACPAD variant with TCP_TACPAD assigned in the GPS slot. Stand or crouch on foot, unarmed. Only the VR test equips the loadout.
+2. Tap **Ctrl+Alt+T** for the nine-second check. Face level, then turn and look down. **Ctrl+Shift+T** runs the short check. The raised housing appears during the hold without a separate opening animation.
+3. **Ctrl+Shift+Y** advances one step. Modes persist for the mission.
+   1. Mounted map at 66 mm. Check for space below the frame and overlap with the hinge.
+   2. Low mount at 61 mm.
+   3. High mount at 71 mm.
+   4. Original bare 75 mm map confirmed in the 13:51:24 screenshot.
+   5. Bare hinge map at 34 mm with 30 mm more outward clearance than the previous hinge test.
+4. Compare first person and a third-person side view. Capture the lower corners and the two mounting tabs if possible. Check movement and cleanup on lowering or interruption. The object is local to the wearer.
 
-The keyboard shortcut also works outside the scenario while unarmed, standing or crouched on foot, with a TCP M43D vest ending in `_TACPAD` and the TACPAD assigned. An ordinary GPS or UGPS variant is excluded. The addon does not replace gear outside the test scenario.
+The script checks the worn model's Memory selections and binds to the first usable left forearm or hand candidate. It measures the native coordinate frame once during the hold. The initial screen center is an estimate. Inspect the RPT for [STB TACPAD] native3 lines (mode numbers 0-4 correspond to labels 1-5) with memory names, chosen bone, offset, attachment status, projected corners, UI state and recent draw flag. Attachment and display creation alone do not prove visibility.
 
-If the scenario is missing, check for `STB_compat_tcp_tacpad` under CfgPatches and verify the required mods. In a disposable Eden preview with matching gear, run `[true] call STB_TACPAD_fnc_check;` locally to bypass the keybind. Search the latest Arma RPT for `[STB TACPAD]` to compare the requested and actual gesture at its midpoint. No multiplayer or armed behavior is certified.
-
-## Phase 2 alignment
-
-Fit 8 keeps the 3D watch and relative forearm binding. The default filter follows large changes immediately and smooths tremor. Begin level at normal zoom because the initial pose sets the reference.
-
-1. Tap **Ctrl+Alt+T**. During seconds 1-8 repeat a quick up/down turn and a left/right reversal. Pause briefly after each. Check for trailing edges, exposed stock graphics and size changes.
-2. Tap **Ctrl+Shift+Y** to compare the Fit 7 speed-limited filter on the same binding. Both modes follow the forearm. Tap again to restore responsive tracking. The setting persists for the mission.
-3. Check the short gesture, interruption, third person and lowering the arm. The display should clear outside the hold.
-
-Slow checks log [STB TACPAD] fit8 at up to 10 Hz. Compare legacy=false with legacy=true. Sample contains projected center, width and roll. Motion contains relative translation, scale and roll after filtering. Invalid projections hide the glass.
-
-Local calibration uses normalized horizontal and vertical position, distance and model scale.
-
-    STB_TACPAD_watchFit = [0.519,0.662,0.20,1.105];
-
-Regenerate the glass with tools/tacpad/build_glass.py after changing dimensions or texture name. Regenerate the slow clip with tools/tacpad/build_inspection.py if the gesture changes.
+Regenerate the plate, glass and housing meshes using tools/tacpad/build_glass.py and the slow animation using tools/tacpad/build_inspection.py. Fit 8 is preserved on codex/tacpad-fit8.
