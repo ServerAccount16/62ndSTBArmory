@@ -178,7 +178,7 @@ The seven STB_62nd_SupplyPod_* classes retain OPTRE inheritance, inventories, ca
 - First user in-game test: all three entries appear in the garage, but surfaces render black. RPT `Arma3_x64_2026-12-10_13-30-56.rpt` confirms the Armory PBO loaded and reports 36 failed NOHQ/AS/SMDI/TI loads from the nine custom materials, with no corresponding CO failures. Removed leading backslashes from RVMAT texture paths to match working Foundries materials; config-level paths are unchanged. User confirmed on 2026-12-10 that the corrected liveries render properly; switching, damage transitions, persistence, and multiplayer/JIP acceptance remain pending.
 - Correction validation: strict HEMTT check and full 24-PBO build passed; extracted and derapified all nine rebuilt materials and verified all 36 corrected map references. Updated the standalone PBO as well. Build still reports the known GitHub update lookup and Arma 3 Tools detection messages.
 
-- Standalone delivery: user-confirmed corrected PBO copied to `exports/Foundries Pelican Liveries/62STB_62stb_foundries_pelican_liveries.pbo` and SHA-256 matched against the tested build. Requires Foundries and its dependencies, not Armory.
+- Standalone export in `exports/Foundries Pelican Liveries/` uses the independent z/fpl namespace and credits Wombat & Weber. All 55 source files matched the extracted local package. The PBO remains local. The separate export still needs in-game verification.
 
 ## Archived experiments (2026-12-17)
 
