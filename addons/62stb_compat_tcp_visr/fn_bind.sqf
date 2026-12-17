@@ -1,7 +1,7 @@
 private _ace = !isNil "ace_interact_menu_fnc_createAction";
 if (_ace) then {
     private _menu = ["STB_Visr","VISR","",{},{
-        STB_Visr_mode != 6 && {!(isNull (uiNamespace getVariable ["STB_Visr_display",displayNull]))}
+        STB_Visr_mode != 0 && {!(isNull (uiNamespace getVariable ["STB_Visr_display",displayNull]))}
     },{},[],[0,0,0],2,[false,true,false,false,false]] call ace_interact_menu_fnc_createAction;
     ["CAManBase",1,["ACE_SelfActions"],_menu,true] call ace_interact_menu_fnc_addActionToClass;
 };

@@ -1,5 +1,5 @@
 disableSerialization;
-params ["_display","_rgba","_role","_demo"];
+params ["_display","_rgba","_role"];
 {ctrlDelete _x} forEach (allControls _display);
 private _assistant = _role == 2;
 private _prompt = _role == 4;
@@ -32,10 +32,8 @@ if (STB_Visr_lines && !_prompt) then {
 private _slots = if (_prompt) then {[2]} else {[[0,1,2,3,4,5,6,7],[4,5,6,7]] select _assistant};
 _display setVariable ["STB_Visr_view",_role];
 _display setVariable ["STB_Visr_ammoOpen",false];
-if (!_demo) then {
-    private _caption = [0,[-134,-24] select _prompt,480,26,"",_rgba,19] call _make;
-    _display setVariable ["STB_Visr_caption",_caption];
-};
+private _caption = [0,[-134,-24] select _prompt,480,26,"",_rgba,19] call _make;
+_display setVariable ["STB_Visr_caption",_caption];
 private _bars = [];
 private _liveControls = [];
 private _names = [];
@@ -45,22 +43,6 @@ _display setVariable ["STB_Visr_namesUntil",0];
     private _pos = (_forEachIndex - ((count _slots)-1)/2) * ([91,160] select _assistant);
     if (count _slots == 8) then {_pos = _pos + ([-16,16] select (_slot >= 4))};
     private _dy = -0.000172 * (_pos^2) - 0.00000000043 * (_pos^4);
-    if (_demo && !_prompt) then {
-        private _color = +_rgba;
-        if (_slot in [5,6]) then {
-            _color = (STB_Visr_warn select [0,3]) + [_alpha];
-            if (_slot == 6) then {_color = (STB_Visr_down select [0,3]) + [_alpha]};
-        };
-        private _name = ["AWB","JRK","KIM","FOX","VEGA","NASH","RAY","MOSS"] select _slot;
-        private _value = switch _role do {
-            case 2: {["4 / 113","1 / 7","3 / 69","5 / 144"] select _forEachIndex};
-            case 3: {str ([82,80,93,102,88,124,54,90] select _slot)};
-            default {str ([5,4,3,2,4,1,3,5] select _slot)};
-        };
-        if (_slot in [0,4]) then {[_pos,_dy-55,32,16,"lead",_color] call _make};
-        [_pos,_dy-37,84,26,_name,_color,22] call _make;
-        [_pos,_dy-17,96,24,_value,_color,20] call _make;
-    };
     private _prefix = if (_prompt) then {"r"} else {["s","a"] select _assistant};
     private _mask = _prefix + str _forEachIndex;
     private _edge = [_pos,_dy+1.25,128,32,_mask,[0,0,0,0]] call _make;
@@ -69,7 +51,7 @@ _display setVariable ["STB_Visr_namesUntil",0];
     _idle set [3,0.56*_alpha];
     private _bar = [_pos,_dy,128,32,_mask,_idle] call _make;
     _bars pushBack [_bar,_slot,_edge,_rim];
-    if (!_demo && !_prompt) then {
+    if (!_prompt) then {
         private _chevron = controlNull;
         private _shift = [0,19] select (STB_Visr_readout == 5);
         if (_slot in [0,4]) then {_chevron = [_pos,_dy-55+_shift,32,16,"lead",_rgba] call _make};
@@ -103,4 +85,3 @@ _display setVariable ["STB_Visr_liveControls",_liveControls];
 _display setVariable ["STB_Visr_names",_names];
 _display setVariable ["STB_Visr_bars",_bars];
 _display setVariable ["STB_Visr_palette",_rgba];
-diag_log format ["62nd VISR: role %1, %2, scale %3, offset %4, demo %5",_role,getResolution,STB_Visr_scale,STB_Visr_offset,_demo];

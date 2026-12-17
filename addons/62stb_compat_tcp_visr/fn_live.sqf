@@ -1,4 +1,4 @@
-/* Returns effective view and fixed seats. Live roles never select demo values. */
+/* Returns effective view and fixed seats. */
 private _group = group player;
 private _members = units _group;
 private _now = diag_tickTime;
@@ -9,7 +9,7 @@ if (_now - (_shared select 0) < 6 && {((_shared select 1) findIf {!isNull _x && 
 };
 STB_Visr_currentOrder = _order;
 private _role = STB_Visr_mode;
-if (_role == 5) then {
+if !(_role in [1,2,3]) then {
     _role = switch (true) do {
         case (player == (_order select 0)): {1};
         case (player == (_order select 4)): {2};

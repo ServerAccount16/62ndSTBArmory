@@ -7,7 +7,7 @@ private _finish = {
     [_handle] call CBA_fnc_removePerFrameHandler;
     STB_Visr_liveAnimator = nil;
 };
-if (isNull _display || {STB_Visr_mode in [0,6]}) exitWith {call _finish};
+if (isNull _display || {STB_Visr_mode == 0}) exitWith {call _finish};
 private _palette = _display getVariable ["STB_Visr_palette",[]];
 if (_palette isEqualTo []) exitWith {call _finish};
 private _bars = _display getVariable "STB_Visr_bars";
@@ -25,19 +25,18 @@ if (STB_Visr_check isEqualTo []) exitWith {
     (_display getVariable "STB_Visr_caption") ctrlSetText "";
     call _finish;
 };
-STB_Visr_check params ["","_end","_caller","_audience","_answers","_seat",["_bots",[]]];
+STB_Visr_check params ["","_end","_caller","_audience","_answers","_seat"];
 private _t = diag_tickTime - STB_Visr_checkStart;
 private _myIndex = _audience find player;
 if (_myIndex < 0) exitWith {STB_Visr_check = []};
 private _mine = _answers select _myIndex;
 private _label = ["SQUAD","FIRETEAM"] select (_seat == 4);
-if (_bots isNotEqualTo []) then {_label = "AI TEST"};
 private _response = ["RESPOND","READY","STAND BY","UNABLE"] select (_mine max 0);
 private _caption = _display getVariable "STB_Visr_caption";
 private _remaining = ceil ((_end-serverTime) max 0);
 private _confirmed = 0;
 private _eligible = {
-    alive _this && {group _this == group player} && {(isPlayer _this) isNotEqualTo (_this in _bots)}
+    alive _this && {group _this == group player} && {isPlayer _this}
 };
 {
     if (_x == 1 && {(_audience select _forEachIndex) call _eligible}) then {_confirmed = _confirmed + 1};

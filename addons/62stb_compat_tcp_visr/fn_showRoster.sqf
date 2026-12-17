@@ -1,6 +1,6 @@
 disableSerialization;
 private _display = uiNamespace getVariable ["STB_Visr_display",displayNull];
-if (isNull _display || {STB_Visr_mode == 6}) exitWith {};
+if (isNull _display) exitWith {};
 private _open = (_display getVariable ["STB_Visr_namesUntil",0]) > 0;
 _display setVariable ["STB_Visr_namesUntil",if (_open) then {0} else {diag_tickTime + 6}];
 {

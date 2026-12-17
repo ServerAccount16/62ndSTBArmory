@@ -2,6 +2,12 @@
 
 Last updated: 2026-12-17. This repository is being reworked incrementally, with a new chat expected per task. Read AGENTS.md and inspect current files/status before editing; these notes are a handoff, not authorization to begin deferred work.
 
+## VISR release cleanup (2026-12-17)
+
+Removed simulated rosters, scripted solo AI replies, replay and boot preview controls, and layout debug logging. Earlier preview and test descriptions below are historical. The server invites living players only. Live AI telemetry, manual views, player checks, TRE integration and normal visor transitions remain. STB_VisrPreview is the existing live display class and layer name.
+
+Strict HEMTT project check passed (42 configs, 96 SQF). Isolated VISR check and build passed with the usual update, wiki and Arma Tools warnings. Verified all 23 packaged SQF files against source, checked for removed controls and scripts, and confirmed matching checksum and identical Armory and standalone PBO copies. [In-game checks](testing/visr.md) for this cleanup remain pending.
+
 ## VISR and TRE radio speakers (2026-12-17)
 
 User chose TRE (Workshop 3854366586), a steady callsign highlight and suppression of the separate TRE box while all speakers are represented. Installed TRE 1.1.1.4 sys_core/fnc_speaking.sqf filters received speakers before composing tre_sys_core_talkerControl. The optional client integration reads that control every 50 ms. Both TRE name settings must be enabled. The earlier remote speaking event includes inaudible transmissions. See [multiplayer tests](testing/visr.md). No Workshop files changed.

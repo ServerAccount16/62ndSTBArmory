@@ -6,7 +6,6 @@ STB_Visr_ammoUntil = 0;
 STB_Visr_detail = false;
 STB_Visr_currentOrder = [];
 call STB_Visr_fnc_bind;
-STB_Visr_started = -1;
 STB_Visr_layer = "STB_VisrPreview" call BIS_fnc_rscLayer;
 STB_Visr_bootLayer = "STB_VisrBoot" call BIS_fnc_rscLayer;
 STB_Visr_bootHandler = -1;
@@ -27,10 +26,6 @@ if (!isNil "_toggle") then {
         [15,[false,false,false]],_hold,_delay,false] call CBA_fnc_addKeybind;
 };
 
-["62nd STB - VISR","STB_Visr_previewBoot","Preview boot sequence",
-    {[true] call STB_Visr_fnc_boot; false}, "", [0,[false,false,false]], false
-] call CBA_fnc_addKeybind;
-
 // TCP fires its event before the equipment checks and the active flag update.
 ["TCP_visrToggle", {
     if ((_this select 0) && {STB_Visr_shutdownHandler >= 0}) then {[] call STB_Visr_fnc_shutdown};
@@ -43,16 +38,4 @@ if (!isNil "_toggle") then {
 [STB_Visr_fnc_sync, 0.25] call CBA_fnc_addPerFrameHandler;
 if (isClass (configFile >> "CfgPatches" >> "tre_sys_core")) then {
     [STB_Visr_fnc_radio,0.05] call CBA_fnc_addPerFrameHandler;
-};
-["62nd STB - VISR","STB_Visr_replay","Replay simulated ready check",
-    {call STB_Visr_fnc_pulse; false}, "", [0,[false,false,false]], false
-] call CBA_fnc_addKeybind;
-
-
-if (!isNil "ace_interact_menu_fnc_createAction") then {
-    private _action = ["STB_Visr_replay","VISR - Test ready check","",
-        {call STB_Visr_fnc_pulse},
-        {STB_Visr_mode == 6 && {STB_Visr_role > 0} && {player getVariable ["TCP_VISR_ACTIVE",false]}}
-    ] call ace_interact_menu_fnc_createAction;
-    ["CAManBase",1,["ACE_SelfActions"],_action,true] call ace_interact_menu_fnc_addActionToClass;
 };

@@ -15,7 +15,6 @@ if (_active && {!STB_Visr_wasActive}) then {
 STB_Visr_wasActive = _active;
 private _show = STB_Visr_mode != 0 && {_active}
     && {!visibleMap || {missionNamespace getVariable ["TCP_VISR_SHOWINMAP",false]}};
-private _demo = STB_Visr_mode == 6;
 if (STB_Visr_check isNotEqualTo []) then {
     STB_Visr_check params ["","_end","_caller","_audience"];
     if (serverTime >= _end || {group player != STB_Visr_checkGroup} || {!(player in _audience)}
@@ -24,16 +23,15 @@ if (STB_Visr_check isNotEqualTo []) then {
     };
     STB_Visr_ammoUntil = 0;
 };
-private _role = STB_Visr_role;
+private _role = 0;
 private _rows = [];
-if (_show && !_demo) then {
+if (_show) then {
     private _state = call STB_Visr_fnc_live;
     _role = _state select 0;
     _rows = _state select 1;
 };
 if (!_show || {_role == 0}) exitWith {
     if (!isNull _display) then {STB_Visr_layer cutText ["","PLAIN",0]};
-    STB_Visr_started = -1;
 };
 if (isNull _display) then {
     STB_Visr_layer cutRsc ["STB_VisrPreview","PLAIN",0,true];
@@ -48,37 +46,33 @@ private _rgba = [
     profileNamespace getVariable ["IGUI_TEXT_RGB_B",1],
     profileNamespace getVariable ["IGUI_TEXT_RGB_A",0.8]
 ];
-private _key = [_class,_demo,_role,STB_Visr_readout,STB_Visr_scale,STB_Visr_offset,STB_Visr_lines,
+private _key = [_class,_role,STB_Visr_readout,STB_Visr_scale,STB_Visr_offset,STB_Visr_lines,
     STB_Visr_warn,STB_Visr_down,_rgba,safeZoneW,safeZoneH,pixelW,pixelH];
 if (_key isNotEqualTo (_display getVariable ["STB_Visr_key",[]])) then {
     _display setVariable ["STB_Visr_key",_key];
-    STB_Visr_started = -1;
-    [_display,_rgba,_role,_demo] call STB_Visr_fnc_layout;
+    [_display,_rgba,_role] call STB_Visr_fnc_layout;
     _display setVariable ["STB_Visr_rows",[]];
-    if (_demo) then {call STB_Visr_fnc_pulse};
 };
-if (!_demo && {_rows isNotEqualTo (_display getVariable ["STB_Visr_rows",[]])}) then {
+if (_rows isNotEqualTo (_display getVariable ["STB_Visr_rows",[]])) then {
     [_display,_rows,_rgba] call STB_Visr_fnc_update;
     _display setVariable ["STB_Visr_rows",_rows];
 };
-if (!_demo) then {
-    private _open = diag_tickTime < STB_Visr_ammoUntil;
-    private _caption = _display getVariable "STB_Visr_caption";
-    if (_open != (_display getVariable ["STB_Visr_ammoOpen",false])) then {
-        _display setVariable ["STB_Visr_ammoOpen",_open];
-        {
-            (_x select 5) ctrlSetFade ([1,0] select _open);
-            (_x select 5) ctrlCommit 0.22;
-        } forEach (_display getVariable "STB_Visr_liveControls");
+private _open = diag_tickTime < STB_Visr_ammoUntil;
+private _caption = _display getVariable "STB_Visr_caption";
+if (_open != (_display getVariable ["STB_Visr_ammoOpen",false])) then {
+    _display setVariable ["STB_Visr_ammoOpen",_open];
+    {
+        (_x select 5) ctrlSetFade ([1,0] select _open);
+        (_x select 5) ctrlCommit 0.22;
+    } forEach (_display getVariable "STB_Visr_liveControls");
+};
+if (STB_Visr_check isNotEqualTo []) then {
+    if (isNil "STB_Visr_liveAnimator") then {
+        STB_Visr_liveAnimator = [STB_Visr_fnc_status,0] call CBA_fnc_addPerFrameHandler;
     };
-    if (STB_Visr_check isNotEqualTo []) then {
-        if (isNil "STB_Visr_liveAnimator") then {
-            STB_Visr_liveAnimator = [STB_Visr_fnc_status,0] call CBA_fnc_addPerFrameHandler;
-        };
-    } else {
-        private _notice = missionNamespace getVariable ["STB_Visr_notice",["",0]];
-        private _title = if (diag_tickTime < (_notice select 1)) then {_notice select 0} else {""};
-        if (_open) then {_title = ["SPARE MAGAZINES","SPARE MAGAZINES / ROUNDS"] select STB_Visr_detail};
-        if (ctrlText _caption != _title) then {_caption ctrlSetText _title};
-    };
+} else {
+    private _notice = missionNamespace getVariable ["STB_Visr_notice",["",0]];
+    private _title = if (diag_tickTime < (_notice select 1)) then {_notice select 0} else {""};
+    if (_open) then {_title = ["SPARE MAGAZINES","SPARE MAGAZINES / ROUNDS"] select STB_Visr_detail};
+    if (ctrlText _caption != _title) then {_caption ctrlSetText _title};
 };

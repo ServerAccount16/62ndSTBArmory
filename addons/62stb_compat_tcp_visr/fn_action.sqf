@@ -2,7 +2,7 @@
 disableSerialization;
 params ["_action",["_execute",false]];
 private _display = uiNamespace getVariable ["STB_Visr_display",displayNull];
-if (isNull _display || {STB_Visr_mode in [0,6]} || {!alive player} ||
+if (isNull _display || {STB_Visr_mode == 0} || {!alive player} ||
     {!(player getVariable ["TCP_VISR_ACTIVE",false])} || {player getVariable ["ACE_isUnconscious",false]}) exitWith {false};
 private _role = _display getVariable ["STB_Visr_view",0];
 private _checking = STB_Visr_check isNotEqualTo [];
@@ -27,7 +27,7 @@ switch (_action) do {
         STB_Visr_nextQuery = 0;
         call STB_Visr_fnc_sync;
     };
-    case "start": {["STB_Visr_request",[player,-1,0,STB_Visr_aiTest]] call CBA_fnc_serverEvent};
+    case "start": {["STB_Visr_request",[player,-1,0]] call CBA_fnc_serverEvent};
     default {
         private _answer = ["","ready","wait","unable"] find _action;
         ["STB_Visr_request",[player,STB_Visr_check select 0,_answer]] call CBA_fnc_serverEvent;

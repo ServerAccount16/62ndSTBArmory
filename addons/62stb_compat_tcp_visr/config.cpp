@@ -16,7 +16,7 @@ class Extended_PreInit_EventHandlers {
 };
 class CfgFunctions {
     class STB_Visr {
-        class Preview {
+        class Telemetry {
             file = "\z\62stb\addons\62stb_compat_tcp_visr";
             class init {postInit = 1;};
             class boot {};
@@ -40,7 +40,6 @@ class CfgFunctions {
             class radio {};
             class showRoster {};
             class layout {};
-            class pulse {};
         };
     };
 };
