@@ -78,7 +78,7 @@ Optional Client AI ready-check test defaults Off. With one human in the group, c
 
 ## VISR live pass 3 (2026-12-17)
 
-User liked pass 2 with roster lookup and requested numbered seats. Live leaders now default to 01â€“08, corpsmen to pulse and automatic riflemen to a temporary ready prompt only. Client Idle readout offers slot, spares, spares / rounds, pulse or callsign only. Two six-second ammo overlays and server-coordinated 20-second player checks with explicit Ready, Stand by and Unable replies via ACE Self Interaction â†’ VISR and unbound CBA keys. Slot 1 initiates for the squad, 5 for 5â€“8. Server must load this build too. Simulated preview stays separate. See [testing](testing/visr.md).
+User liked pass 2 with roster lookup and requested numbered seats. Live leaders now default to 01–08, corpsmen to pulse and automatic riflemen to a temporary ready prompt only. Client Idle readout offers slot, spares, spares / rounds, pulse or callsign only. Two six-second ammo overlays and server-coordinated 20-second player checks with explicit Ready, Stand by and Unable replies via ACE Self Interaction → VISR and unbound CBA keys. Slot 1 initiates for the squad, 5 for 5–8. Server must load this build too. Simulated preview stays separate. See [testing](testing/visr.md).
 
 Strict check (42 configs, 89 SQF), full HEMTT build (28 PBOs), packaged prefix/checksum, 16 script hashes, 16 textures and matching standalone copy verified. Offline model covered scope, receipt, changed answers and expiry. GitHub lookup unavailable, bundled wiki fallback and missing Arma Tools warning. No live pass 3 in-game validation yet, especially ACE controls, multiplayer and JIP.
 
@@ -98,9 +98,23 @@ Strict HEMTT check (42 configs, 85 SQF) and full 28-PBO build passed with bundle
 
 User approved the Revision 5 mockup, requesting a gap without raised inner ends for the assistant lead. Preview 1 implements that change in 62stb_compat_tcp_visr. [Testing and setup](testing/visr.md). Local simulated data only, off by default. TCP UI keybind actually invokes TCP_fnc_visrInitDisplay, which fires TCP_visrToggle before setting TCP_VISR_ACTIVE and TCP_VISR_CLASS. Check both after the event. Profile color plus custom CBA warning colors. Optional ACE self-action and unbound CBA replay. No TCP or AFL changes.
 
-Preview 1 passed strict check and build. User accepted the squad lead layout in standard and low light at 1920Ã—1080 (02:22:33 and 02:22:39 screenshots), requesting stronger ready-check bars.
+Preview 1 passed strict check and build. User accepted the squad lead layout in standard and low light at 1920×1080 (02:22:33 and 02:22:39 screenshots), requesting stronger ready-check bars.
 
 Preview 2 adds a bright rim and dark edge during pulse peaks and simulated acknowledgments. Same two 1.35 s pulses, idle appearance and roster geometry. Strict HEMTT check (42 configs, 78 SQF) and full 28-PBO build passed. GitHub lookup failure, bundled wiki fallback and missing Arma 3 Tools warning. Verified checksum, both changed scripts, 16 textures and matching standalone PBO. Preview 2 visibility pending in-game review. Live roster, synchronization, role assignment, medical and ammunition logic and real ready checks are deferred.
+
+### Earlier design notes
+
+Revision 5 mockup explores two stationary curved fireteam lines with angled ends beneath the individual bars. User likes the Revision 4 gentle ready pulse (two 1.35-second cycles), profile text color and independent amber/red options. Keep the callsigns horizontal. Fireteam lines and alternate resolutions pending review. No changes to gameplay.
+
+Design only. Level callsigns along the curved lower visor with tapered ready-check bars, chevrons on slots 1 and 5, configurable medical colors. Squad lead and corpsman see 1–8, assistant lead 5–8, rifleman prompt only. Proposed ACE self-interaction and optional keybind. Installed TCP functions/VISR/fn_visrToggleActive.sqf emits TCP_visrToggle before validation and setting TCP_VISR_ACTIVE. Verify actual state after the event and on initialization. Health and stamina scripts read profileNamespace IGUI_TEXT_RGB_R/G/B/A. No addon, inventory change, build or in-game validation.
+
+## HEV audio concept (2026-12-17)
+
+Standalone 20-second synthesized cabin demo in exports/HEV-Audio (cabin.py, WAV and OGG). Compressed illustrative timing only. WAV measured -15.2 LUFS and -1.8 dB true peak. OGG decode verified. No listening or in-game validation, addon changes or build. PBO inventory unchanged.
+
+## TRE radio background feasibility (2026-12-17)
+
+Installed TRE 1.1.0.1 (3854366586), tre_sys_core/fnc_radioBackgroundPFH.sqf and initSettings.inc.sqf. The TeamSpeak plugin captures the transmitting player's game mix (250–3800 Hz). The server controls enablement and level (default 0.5). No weapon sample selector found. TCP sounds.pbo contains MA5B, M45, SRS99 and M41 LAAG shots. Test live fire with a distant listener before considering any patch. User tested TRE generally. Halo audio over radio remains unverified. Inspection only, no build or addon inventory change.
 
 ## Completed cleanup
 
