@@ -1,0 +1,6 @@
+author = "62nd STB";
+onLoadName = "62nd STB - TACPAD wrist test";
+onLoadMission = "Use the action menu for normal or slow playback.";
+briefing = 0;
+debriefing = 0;
+enableDebugConsole = 1;
