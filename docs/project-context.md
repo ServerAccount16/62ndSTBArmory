@@ -14,6 +14,10 @@ User chose TRE (Workshop 3854366586), a steady callsign highlight and suppressio
 
 Strict HEMTT check passed (42 configs, 97 SQF). Isolated VISR check/build passed with GitHub update failure, bundled wiki and missing Arma Tools warnings. Verified PBO checksum, prefix, 24 script hashes, identical build and standalone copies. Only config, init, layout, update and radio changed in the package. Eight offline matching model cases passed. In-game control text, timing and box suppression still need multiplayer testing.
 
+## Immersion planning (2026-12-17)
+
+The [ODST immersion roadmap](immersion-roadmap.md) records feature preferences, open questions and existing coverage. Planning only. No addon, build, test or PBO inventory change.
+
 ## Working preferences
 
 - Use HEMTT and one cohesive feature per addon/PBO. Many small, clearly scoped compatibility addons are welcome.
@@ -194,6 +198,8 @@ The seven STB_62nd_SupplyPod_* classes retain OPTRE inheritance, inventories, ca
 - Build logs are in logs/. Extracted dependency references are under .hemttout/ and are disposable, not source-of-truth or committed assets. Inspect current installed PBOs if references may be stale.
 
 ## Deferred work and known follow-ups
+
+- cTab research (2026-12-09; source inspection only): installed `@Ctab Devastator Edition` (Workshop 2189592034) was unpacked with HEMTT into `.hemttout/ctab_research`. `functions/fn_updateLists.sqf` includes own-group members carrying `ItemcTab`, `ItemAndroid`, or `ItemMicroDAGR`; other groups require at least one tablet/Android carrier and get one group marker. `fn_drawBftMarkers.sqf` also rejects individual markers outside the viewer's group. `fn_checkGear.sqf` checks inventory, assigned items and goggles; no ACE MicroDAGR alias or show-all CBA setting was found in this installed edition. Current faction loadouts already include cTab's `ItemMicroDAGR`. Showing all friendly players individually regardless of gear is feasible through a separate compatibility addon adjusting list construction and drawing while preserving cTab side/encryption filtering. No gameplay changes, build, or in-game testing performed for this research. Newer jetelain/cTab documentation describes ACE MicroDAGR support, which must not be assumed present in Devastator Edition. Addon inventory unchanged.
 
 - Aircraft: leave for a separate substantial rework.
 - Personal equipment: rebuild later, using historical configs only as references.

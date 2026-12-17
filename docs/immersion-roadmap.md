@@ -1,0 +1,54 @@
+# 62nd STB | ODST immersion roadmap
+
+Planning notes from 2026-12-17. These are ideas for future sessions. The groupings reflect interest and uncertainty, with no fixed delivery order.
+
+**The equipment should feel alive.** Let the player hear the helmet seal, see a teammate key their radio and notice when a damaged system stops working. Keep the view quiet between events. Give each cue a purpose.
+
+## Strong candidates
+
+| Feature | What the player experiences |
+| --- | --- |
+| Helmet seal | Putting on the helmet produces a mechanical latch and a short hiss as pressure equalizes. Removing it releases the seal. Keep this separate from switching VISR on and off. |
+| VISR shutdown | [Rim sweep prototype](testing/visr.md) built, awaiting in-game review. Manual shutdown has an optional inward sweep and tone. Startup plays once after each helmet equip. |
+| VISR damage | A hit briefly disrupts the display. Explore a persistent degraded mode with only essential information for missions built around damaged equipment. |
+| TRE speaker highlight | Fade the squadmate's short callsign up once when their radio transmission comes through, hold it steady, then fade back. Keep ready-check pulses on the bars. |
+| Silent orders | Send a short Hold, Move, Regroup or Contact cue to the team without breaking radio silence. |
+| Temporary waypoints | A leader can point out a destination in VISR. The marker clears after a short interval or on dismissal. |
+| Flatline alert | Give the squad a distinct, restrained cue for confirmed death. Keep unconsciousness, lost signal and missing pulse data separate. |
+| Helmet black box | Recover mission data from a fallen trooper. A first scenario could use a mission-authored last transmission or final position as a clue. Dog tags already cover identification. |
+
+### Mission idea | The last transmission
+
+A scattered drop leaves the squad with damaged VISR. The last transmission from a missing fireteam cuts off before they give their destination. Recover a helmet recorder, piece together where they went and get the data out. Let mission makers choose which systems fail so the same damage effect can support a whole operation.
+
+## Prototype before committing
+
+- **Helmet acoustics.** Try subtle breathing under exertion and an enclosed sound. Check whether players can still locate gunfire and understand radio traffic over a long patrol. The seal can stand on its own.
+- **Medical telemetry.** Build on the existing pulse readout. Try showing a corpsman a brief ACE summary only while examining a casualty. Decide which findings the medic should know and when they become available.
+- **Automatic polarization.** First check whether Arma can reliably identify a relevant flash and adjust exposure without fighting normal lighting or night vision.
+- **Personalized startup.** Leave open. A standard helmet could load the current wearer's callsign at startup. [Halopedia's ODST armor overview](https://www.halopedia.org/ODST_armor) describes standard gear and specialist variants. It doesn't establish unique armor for every trooper.
+
+## Larger projects for later
+
+- **Orbital insertion.** Shared countdown, cabin audio, atmospheric entry, impact and squad reconnection. The existing HEV audio demo is a starting point. Save the full sequence for a dedicated project.
+- **Pelicans and vehicles.** Revisit cabin and jump lights, passenger readiness, crew announcements and landing cues together. Broad aircraft work stays deferred.
+- **Physical customization.** Personal helmet markings and distinctive gear appearances belong with the future `62stb_equipment` work.
+- **Suit breach warning.** Very low priority. Revisit alongside chemical warfare when a broken seal has a gameplay consequence.
+
+## Mission and campaign tools
+
+- **City terminals.** Create an original municipal AI for the 62nd's setting, inspired by New Mombasa's Superintendent. A terminal might redirect evacuees or point the squad toward a shelter.
+- **Civilian emergency broadcasts.** Pair alerts with terminals, signs and props that help an existing Arma town feel like a Halo colony. Consider how much map dressing a mission maker would need.
+- **Glassing.** Explore improving the effects already available.
+- **Orbital battle ambience.** Reserve for campaigns with a battle overhead.
+
+## Already covered or on hold
+
+| Idea | Reason to leave it alone for now |
+| --- | --- |
+| Weapon uplink and helmet flashlight | Existing equipment covers the flashlight and similar weapon information. |
+| IFF and distress beacon | ACE identification and the current PASS alarm cover the immediate needs. Revisit if a specific gap emerges. |
+| Command messages and electronic warfare | Already available through cTab. The paused TCP wrist display is a separate integration. |
+| Casualty identification | Physical dog tags can already be recovered. |
+| Environmental readouts | Extra HUD clutter without a current gameplay need. |
+| UNSC radio tones | No distinctive sound or useful event identified yet. |
