@@ -1,6 +1,6 @@
 # Project context
 
-Last updated: 2026-12-16. This repository is being reworked incrementally, with a new chat expected per task. Read AGENTS.md and inspect current files/status before editing; these notes are a handoff, not authorization to begin deferred work.
+Last updated: 2026-12-17. This repository is being reworked incrementally, with a new chat expected per task. Read AGENTS.md and inspect current files/status before editing; these notes are a handoff, not authorization to begin deferred work.
 
 ## Working preferences
 
@@ -16,9 +16,41 @@ Last updated: 2026-12-16. This repository is being reworked incrementally, with 
 - Git origin: https://github.com/ServerAccount16/62ndSTBArmory.git
 - Workshop: F:\SteamLibrary\steamapps\common\Arma 3\!Workshop
 - Game logs: C:\Users\ryan\AppData\Local\Arma 3\*.rpt
-- See pbo-structure.md for the 24 current addon folders (19 STB, five AFL).
+- See pbo-structure.md for the 25 current addon folders (20 STB, five AFL).
 - The M41 HEAA addition, FactionForge integration, revised explosive masses and supporting TCP compatibility split are grouped in the commit titled "Add M41 HEAA, integrate 62nd faction, and revise explosive masses". Supply-pod adapters, documented cleanup/removals, historical equipment references and project conventions are grouped in the following commit titled "Add TCP supply pod adapters and complete Armory cleanup". The separate Arsenal mission.sqm and foldedMods.txt edits remain uncommitted; preserve them.
 - Git may report sandbox ownership mismatch. Use a per-command safe.directory override for this checkout, rather than changing global Git settings.
+
+## VISR solo ready-check test (2026-12-17)
+
+The development build included three other local addons. The isolated VISR source build contains 25 PBOs. Dedicated multiplayer testing remains pending.
+
+Optional Client AI ready-check test defaults Off. With one human in the group, choose All ready or Mixed replies and start a normal live check. Server schedules AI responses for the original units and session only. Caller still answers manually. See docs/testing/visr.md. Strict HEMTT check and 28-PBO build passed with known GitHub, wiki and Arma Tools warnings. Verified packaged checksum, 16 scripts and matching standalone PBO. In-game validation pending.
+
+## VISR live pass 3 (2026-12-17)
+
+User liked pass 2 with roster lookup and requested numbered seats. Live leaders now default to 01â€“08, corpsmen to pulse and automatic riflemen to a temporary ready prompt only. Client Idle readout offers slot, spares, spares / rounds, pulse or callsign only. Two six-second ammo overlays and server-coordinated 20-second player checks with explicit Ready, Stand by and Unable replies via ACE Self Interaction â†’ VISR and unbound CBA keys. Slot 1 initiates for the squad, 5 for 5â€“8. Server must load this build too. Simulated preview stays separate. See [testing](testing/visr.md).
+
+Strict check (42 configs, 89 SQF), full HEMTT build (28 PBOs), packaged prefix/checksum, 16 script hashes, 16 textures and matching standalone copy verified. Offline model covered scope, receipt, changed answers and expiry. GitHub lookup unavailable, bundled wiki fallback and missing Arma Tools warning. No live pass 3 in-game validation yet, especially ACE controls, multiplayer and JIP.
+
+## VISR live pass 2 and eight-member Rifle Squad (2026-12-17)
+
+User screenshot confirms the seven live entries at 1080p in pass 1. Pass 2 replaces the upper-right name hint with a six-second VISR overlay grouped by fireteam. Only the standard Rifle Squad (FF_62ND_g44) gains Unit7, a second FF_62ND_u1 rifleman. Retain this on reimport. Strict HEMTT and 28-PBO build passed with the same environmental warnings. Compared unpacked faction config against previous build, verified only Unit7 was added, verified 12 VISR scripts and matching standalone VISR PBO. New layout and eighth member pending in-game test.
+
+## VISR squad telemetry live pass 1 (2026-12-17)
+
+Faction order update. Preserve SL / Combat Life Saver / TL in positions 1 / 2 / 5 for FF_62ND_g44, g73, g76 and each seven-member block of g72 on reimport. Ranks, unit counts, loadouts and offsets per role retained. Motorized Reinforcements remains one 14-member group with an eight-seat VISR limit. Strict check and 28-PBO build passed, all four orders verified in the unpacked faction PBO. Test newly placed Eden groups. In-game results pending.
+
+Existing 62stb_compat_tcp_visr now defaults to Automatic with TCP VISR. Live names, optional personal ID, duplicate suffixes, ACE or keybind full name lookup, role-based 8 seats with optional STB_Visr_slot mission pins. Targeted CBA queries read owner-side primary-muzzle nonempty spare counts and rounds. ACE pulse and unconscious state when available. Simulated preview is separate. No live ready checks or deterioration estimate. See [setup, seat rules and tests](testing/visr.md).
+
+Strict HEMTT check (42 configs, 85 SQF) and full 28-PBO build passed with bundled wiki fallback, failed update check and missing Arma Tools warning. Verified PBO prefix/checksum, 12 scripts, 16 textures and matching standalone copy. Offline model exercised faction Rifle Squad order, departure, pin, duplicate tags and partial ammo. No live in-game or multiplayer validation. Earlier user acceptance was Preview 1 visuals only.
+
+## VISR squad telemetry preview (2026-12-17)
+
+User approved the Revision 5 mockup, requesting a gap without raised inner ends for the assistant lead. Preview 1 implements that change in 62stb_compat_tcp_visr. [Testing and setup](testing/visr.md). Local simulated data only, off by default. TCP UI keybind actually invokes TCP_fnc_visrInitDisplay, which fires TCP_visrToggle before setting TCP_VISR_ACTIVE and TCP_VISR_CLASS. Check both after the event. Profile color plus custom CBA warning colors. Optional ACE self-action and unbound CBA replay. No TCP or AFL changes.
+
+Preview 1 passed strict check and build. User accepted the squad lead layout in standard and low light at 1920Ã—1080 (02:22:33 and 02:22:39 screenshots), requesting stronger ready-check bars.
+
+Preview 2 adds a bright rim and dark edge during pulse peaks and simulated acknowledgments. Same two 1.35 s pulses, idle appearance and roster geometry. Strict HEMTT check (42 configs, 78 SQF) and full 28-PBO build passed. GitHub lookup failure, bundled wiki fallback and missing Arma 3 Tools warning. Verified checksum, both changed scripts, 16 textures and matching standalone PBO. Preview 2 visibility pending in-game review. Live roster, synchronization, role assignment, medical and ammunition logic and real ready checks are deferred.
 
 ## Completed cleanup
 

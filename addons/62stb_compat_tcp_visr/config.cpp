@@ -1,0 +1,59 @@
+class CfgPatches {
+    class STB_compat_tcp_visr {
+        name = "62nd STB - VISR telemetry";
+        author = "62nd STB";
+        requiredVersion = 2.18;
+        requiredAddons[] = {"A3_Ui_F","cba_main","cba_settings","cba_keybinding","cba_events","cba_xeh","TCP_Ui","TCP_Functions"};
+        skipWhenMissingDependencies = 1;
+        units[] = {};
+        weapons[] = {};
+    };
+};
+class Extended_PreInit_EventHandlers {
+    class STB_Visr {
+        init = "call compile preprocessFileLineNumbers '\z\62stb\addons\62stb_compat_tcp_visr\settings.sqf'";
+    };
+};
+class CfgFunctions {
+    class STB_Visr {
+        class Preview {
+            file = "\z\62stb\addons\62stb_compat_tcp_visr";
+            class init {postInit = 1;};
+            class sync {};
+            class network {};
+            class checks {};
+            class bind {};
+            class action {};
+            class status {};
+            class roster {};
+            class sample {};
+            class tag {};
+            class live {};
+            class update {};
+            class showRoster {};
+            class layout {};
+            class pulse {};
+        };
+    };
+};
+class RscText;
+class STB_VisrLabel: RscText {
+    style = 2;
+    font = "RobotoCondensed";
+    shadow = 1;
+    colorBackground[] = {0,0,0,0};
+};
+class STB_VisrRosterText: STB_VisrLabel {
+    style = 0;
+};
+class RscTitles {
+    class STB_VisrPreview {
+        idd = -1;
+        duration = 1e10;
+        fadeIn = 0.15;
+        fadeOut = 0;
+        onLoad = "uiNamespace setVariable ['STB_Visr_display',_this select 0]";
+        onUnload = "uiNamespace setVariable ['STB_Visr_display',displayNull]";
+        class controls {};
+    };
+};

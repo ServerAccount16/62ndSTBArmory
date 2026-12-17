@@ -13,7 +13,7 @@ family for now.
 
 - `62stb_foundries_pelican_liveries`: detachable Foundries D77-TC garage paints (Police, Search and Rescue, Standard), with 45 local textures and nine materials. Extends the existing Pelican's texture sources; no separate vehicle classes or spawn-weight changes. Requires only `Splits_Vehicles_Air_Pelican`, with no Armory coupling. Strict HEMTT checks and 24-PBO build passed on 2026-12-10. User confirmed garage entries but reported black surfaces; RPT showed missing material maps. Corrected RVMAT paths; user confirmed proper in-game appearance on 2026-12-10. Standalone extraction instructions are in the addon's README.
 
-- `62stb_faction`: FactionForge 62nd faction (28 infantry, 36 vehicle/static entries, 33 groups and flag), local loadout/randomization/identity/pylon scripts and standardized vehicle service names. Preserves `FF_62ND` gameplay classes and exported gear/vehicle dependencies except Advanced Remote Control (removed 2026-12-16), including `afl_statusmonitor`; no `STB_main` dependency. Naming map and original export data: `docs/reference/faction/`. Built and strictly checked; in-game acceptance pending.
+- `62stb_faction`: FactionForge 62nd faction (28 infantry, 36 vehicle/static entries, 33 groups and flag), local loadout/randomization/identity/pylon scripts and standardized vehicle service names. Preserves `FF_62ND` gameplay classes and exported gear/vehicle dependencies except Advanced Remote Control (removed 2026-12-16), including `afl_statusmonitor`; no `STB_main` dependency. The standard Rifle Squad now has eight members with a second rifleman in slot 8. Rifle Squad, Mechanized Rifle Squad, Mechanized Support Squad and each Motorized Reinforcements squad block use SL, medic and TL slots 1, 2 and 5. Naming map and original export data: `docs/reference/faction/`. Built and strictly checked; in-game acceptance pending.
 
 - Personal equipment is removed pending rebuild as `62stb_equipment`; old configs are in `docs/reference/personal_equipment`.
 - `62stb_aircraft`: 62nd aircraft classes, aircraft textures, weapons,
@@ -23,6 +23,8 @@ family for now.
 - `62stb_music`: custom music classes and OGG assets.
 
 ## Compatibility
+
+- `62stb_compat_tcp_visr` provides live TCP VISR group telemetry, short IDs, selectable readouts, temporary name and ammo overlays, and player ready checks. CBA and TCP required. Load on the server for ready checks. Optional ACE interaction and biometrics. No AFL or Armory dependency. Separate simulated preview and opt-in solo AI replies for live checks. Live build passed, pending [in-game tests](testing/visr.md).
 
 - `62stb_compat_tcp_m41_aa`: adds `STB_2Rnd_102mm_Mag_HEAA` and `STB_M_102mm_HEAA` as subclasses of TCP HEAT, plus a separate editor magazine holder. Adds the new round to the M41 magazine well alongside unchanged HEAP/HEAT, with aircraft-only IR tracking and direct flight. Enables IR locking on both M41 variants. Inherits TCP HEAT damage/propulsion, mass and capacity. Requires only TCP HEAT and M41 patches. Strict HEMTT checks and full build passed; packaged separate HEAA classes and magazine-well entry verified on 2026-12-09. In-game validation remains pending.
 
