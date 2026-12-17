@@ -1,8 +1,19 @@
 disableSerialization;
 private _display = uiNamespace getVariable ["STB_Visr_display", displayNull];
 private _class = uiNamespace getVariable ["TCP_VISR_CLASS",""];
-private _show = STB_Visr_mode != 0 && {alive player} && {player getVariable ["TCP_VISR_ACTIVE",false]}
-    && {_class != ""} && {isClass (configFile >> "RscTitles" >> _class)}
+call STB_Visr_fnc_trackHelmet;
+// Only a new, validated activation consumes the boot for this wear cycle.
+private _active = alive player && {player getVariable ["TCP_VISR_ACTIVE",false]}
+    && {_class != ""} && {isClass (configFile >> "RscTitles" >> _class)};
+if (_active && {!STB_Visr_wasActive}) then {
+    STB_Visr_bootedGear = [headgear player];
+    private _source = uiNamespace getVariable ["TCP_VISR_SOURCE",[]];
+    if (_source isEqualType [] && {(_source param [2,-1]) == 603}) then {
+        STB_Visr_bootedGear pushBack goggles player;
+    };
+};
+STB_Visr_wasActive = _active;
+private _show = STB_Visr_mode != 0 && {_active}
     && {!visibleMap || {missionNamespace getVariable ["TCP_VISR_SHOWINMAP",false]}};
 private _demo = STB_Visr_mode == 6;
 if (STB_Visr_check isNotEqualTo []) then {

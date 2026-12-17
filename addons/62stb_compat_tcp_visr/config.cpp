@@ -19,6 +19,13 @@ class CfgFunctions {
         class Preview {
             file = "\z\62stb\addons\62stb_compat_tcp_visr";
             class init {postInit = 1;};
+            class boot {};
+            class stopBoot {};
+            class trackHelmet {};
+            class rimLayout {};
+            class rimFrame {};
+            class shutdown {};
+            class powerTone {};
             class sync {};
             class network {};
             class checks {};
@@ -47,6 +54,20 @@ class STB_VisrRosterText: STB_VisrLabel {
     style = 0;
 };
 class RscTitles {
+    class STB_VisrBoot {
+        idd = -1;
+        duration = 3;
+        fadeIn = 0;
+        fadeOut = 0;
+        onLoad = "uiNamespace setVariable ['STB_Visr_bootDisplay',_this select 0]";
+        onUnload = "uiNamespace setVariable ['STB_Visr_bootDisplay',displayNull]";
+        class controls {};
+    };
+    class STB_VisrShutdown: STB_VisrBoot {
+        duration = 0.5;
+        onLoad = "uiNamespace setVariable ['STB_Visr_shutdownDisplay',_this select 0]";
+        onUnload = "uiNamespace setVariable ['STB_Visr_shutdownDisplay',displayNull]";
+    };
     class STB_VisrPreview {
         idd = -1;
         duration = 1e10;

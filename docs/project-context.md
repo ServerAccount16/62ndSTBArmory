@@ -20,6 +20,56 @@ Last updated: 2026-12-17. This repository is being reworked incrementally, with 
 - The M41 HEAA addition, FactionForge integration, revised explosive masses and supporting TCP compatibility split are grouped in the commit titled "Add M41 HEAA, integrate 62nd faction, and revise explosive masses". Supply-pod adapters, documented cleanup/removals, historical equipment references and project conventions are grouped in the following commit titled "Add TCP supply pod adapters and complete Armory cleanup". The separate Arsenal mission.sqm and foldedMods.txt edits remain uncommitted; preserve them.
 - Git may report sandbox ownership mismatch. Use a per-command safe.directory override for this checkout, rather than changing global Git settings.
 
+## VISR recorded power cues (2026-12-17)
+
+The user confirmed the helmet reset and sweep, and heard crackle and an extra selection sound with the first MCC pair. The new mix uses the supplied MCC ODST recording 14.20.12.05, fades past both switch clicks, smooths noise reduction across adjacent frequencies and frames, and softens the high end. Reproduce with Python and NumPy using tools/visr/recording.py <ffmpeg> <recording.mp4> <output-directory>. The legacy generator requires --legacy-audio. Preview decoded OGG files at exports/VISR-LowLight/MCC-clean.wav. No publication performed.
+
+Each valid manual start now plays one cue, including instant starts with Boot sequence disabled. The sweep still runs once per equip. The key handler consumes handled presses to block a simultaneous vanilla action. TCP's toggle scripts showed no explicit selection sound. Other CBA handlers can still run. The source of the extra sound remains unconfirmed.
+
+Strict project check (42 configs and 96 SQF) and isolated VISR check/build passed with the known GitHub, wiki and Arma Tools warnings. Unpacked differences were limited to fn_boot, fn_init, settings and both power OGGs. Verified audio hashes and identical Armory and standalone PBO copies. The user confirmed in Arma that the activation cue plays every time and the extra vanilla sound is gone. The recording still sounds overly processed. Keep this mix for now and defer the vacuum seal effect to preserve the minimal startup.
+
+## VISR Optics listening test (2026-12-17)
+
+The supplied Desktop 14.03.23.03 footage shows low light engaging at about 2.4 s. Local exports/VISR-LowLight/reference.py filters the centered high-frequency activation from 2.46–3.206 s. Shutdown is a shortened, pitched reverse adaptation since the clip shows only activation. Optics.wav previews the decoded OGG files. @VISR Optics is a separate local reference test that includes filtered recording audio, with possible residual noise. No changes to main addon or regular builds. Isolated strict HEMTT check/build passed with usual environment warnings. Verified packaged checksum and compared against the existing build. Only the two power OGG files changed. No in-game review yet.
+
+## VISR low-light audio studies (2026-12-17)
+
+User rejected the electrical sweep and specified Halo 3 ODST low-light switching as the reference. Avoid shield recharge sounds. Original Glass and Relay on/off studies in exports/VISR-LowLight, synthesized from the description without a direct audio reference. Each has a WAV and a separate test mod. Both passed isolated strict HEMTT checks and builds, with packaged audio hashes verified. No user acceptance yet. Existing VISR source, integration, build and standalone copy still contain the previous audio. Use one test mod at a time with TCP and CBA, with all other copies of the VISR PBO disabled.
+
+## VISR power audio revision (2026-12-17)
+
+User approved the sweep-only startup visuals and found both melodic cues too arcade-like. Preserved the tested visuals, handoff, helmet behavior and volume setting. Replaced both cues with original synthesized switch impulses, filtered noise, moving resonances and a gated electronic tail. Startup lasts 0.72 s and shutdown 0.39 s. Regenerate via tools/visr/rim.py with HEMTT and ffmpeg paths followed by --audio-only. No imported game audio.
+
+Full strict HEMTT check (42 configs, 96 SQF) and isolated VISR check/build passed with existing GitHub, wiki and Arma Tools warnings. Compared unpacked files to the previous build. Only powerUp.ogg and powerDown.ogg changed. Decoded and auditioned both, verified checksum and matching Armory and standalone VISR packages. New sound mix still needs in-game review.
+
+## VISR rim sweep only (2026-12-17)
+
+User confirmed the previous rim sweep and helmet reset work in game. Their 13.39.13.02 recording shows the scan fading as the health bar becomes visible. Removed the style selector, Horizon, Iris, their masks, layout and generator. The optional 1.65 s sweep now calls TCP at 0.825 s instead of 1.10 s. Scan lines peak at handoff and continue through 96% of the sweep. The base rim eases away as TCP appears. Startup audio is byte-identical. The original synthesized shutdown chord settles onto the same notes with a 0.48 s tail-inclusive duration over the unchanged 0.25 s visual. Regenerate only that cue with tools/visr/rim.py, HEMTT and ffmpeg paths, then --audio-only --down-only.
+
+Full strict HEMTT check (42 configs, 96 SQF) and isolated VISR check/build passed with update, bundled wiki and Arma Tools warnings. Verified checksum, prefix, 23 scripts, 18 textures, two audio files, absence of retired options and matching copies in both build folders. Only VISR repackaged. New timing and shutdown audio await in-game review.
+
+## VISR helmet reset and overlapping startup (2026-12-17)
+
+User liked the previous live rim sweep but reported a gap before TCP appeared and wanted more distinctive tones. All styles now rearm on helmet removal, including identical re-equips while VISR is off. A local SlotItemChanged listener follows the player. A valid activation remembers the current helmet and, for TCP facewear sources, goggles. Switching off keeps that state. New player objects start fresh. Rim sweep requests TCP once at 1.10 s and fades its base outline through 1.65 s while highlights finish. Preview remains isolated. Layered synthesized rising and falling cues replace the single chirps. See docs/testing/visr.md.
+
+Full strict check passed (42 configs, 97 SQF, including concurrent TACPAD sources). Isolated HEMTT VISR check and build passed with the usual GitHub/wiki and Arma Tools warnings. Verified prefix/checksum, registered functions, 24 SQF, 23 textures, two decoded OGG files and matching VISR PBO in both existing build and standalone test folders. Only VISR was repackaged. New reset, overlap and sounds await in-game validation.
+
+## VISR rim sweep prototype (2026-12-17)
+
+User selected Rim sweep in the timing study. New default Boot style value 2 preserves Horizon 0 and Iris 1. Manual first startup uses a transparent 1.65-second sweep and cosmetic diagnostics before the original TCP callback. The lower highlights clip the installed helmet's visrLower outline. Startup reads both outline textures from the selected RscTitles class. No copied TCP textures, aperture effects or helmet seal sounds. A separate 0.25-second title accompanies manual shutdown for all styles, independently switchable. Power tone volume defaults to 35%. Preview boot sequence shows the rim boot and, when enabled, shutdown after a half-second hold. See [test cases](testing/visr.md). Local masks and mono tones can be regenerated with tools/visr/rim.py and paths to HEMTT and ffmpeg.
+
+Strict HEMTT check (38 configs, 90 SQF) and 27-PBO build passed with the existing update, wiki and Arma Tools warnings. Verified VISR prefix/checksum, packaged config, hashes of 22 SQF, 23 PAA and two OGG files, audio decode and identical standalone copy. This prototype has no in-game acceptance yet. The earlier report of successful activation concerned the first version only.
+
+## VISR startup styles (2026-12-17)
+
+User confirmed the original boot worked in game and requested a sleeker UNSC presentation and first activation only. Horizon (default) and Iris use original masks generated by tools/visr/boot.py. A valid active TCP title marks startup complete for this client for the mission, including across respawns. Canceled attempts and the unbound Preview boot sequence action leave the flag alone. Timing remains 2.2 seconds. Strict HEMTT check and 27-PBO build passed with the existing update/wiki/Arma Tools warnings. VISR checksum, prefix, 18 scripts, 21 textures and standalone copy verified. New styles, preview and once-per-mission behavior await in-game validation.
+
+## VISR boot sequence (2026-12-17)
+
+Client Boot sequence defaults on. The existing VISR addon re-registers TCP_VISR_TOGGLE_KEY through CBA at postInit, preserving saved bindings and the original callback. Manual startup with supported gear runs a 2.2-second title before TCP starts its display and health blend. Toggle again to cancel. Automatic calls remain under TCP control. Installed OPTRE Suit Scripts hudBootUp.sqf was a design reference only.
+
+Strict HEMTT check (38 configs, 86 SQF) and full 27-PBO build passed with GitHub lookup, bundled wiki and Arma Tools warnings. Verified VISR prefix, checksum, all 18 packaged SQF files and matching standalone copy. [In-game tests](testing/visr.md) pending, especially CBA remapping, cancellation and health-bar timing.
+
 ## VISR solo ready-check test (2026-12-17)
 
 The development build included three other local addons. The isolated VISR source build contains 25 PBOs. Dedicated multiplayer testing remains pending.
