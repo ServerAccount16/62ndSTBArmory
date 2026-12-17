@@ -10,5 +10,5 @@
 - Leave AFL components unchanged unless explicitly requested.
 - Broad aircraft, supply-inventory, player-balance, and static-balance reworks are deferred. The TCP pod visuals and Foundries attachment offset are implemented and user-tested; preserve them during unrelated work.
 - Future personal armor work should use an unambiguous name such as `62stb_equipment` (helmets/vests), not `62stb_armor`.
-- Vehicle balance will be rebuilt separately in detail, targeting vanilla-aligned OPTRE values to match TCP weapon balance. Do not restore the removed overrides automatically.
+- Balance primarily against The Cole Protocol (TCP). Prefer verified installed TCP equivalents for armor, component protection, weapons, ammunition, and other balance values; use vanilla when no suitable TCP equivalent exists. Preserve weapon roles rather than equating differently functioning weapons solely by name. Record references and deviations. Do not restore the removed vehicle overrides automatically.
 - Historical equipment configs live in `docs/reference/personal_equipment`; they are reference material, not build inputs.

@@ -2,7 +2,7 @@
 
 This repo keeps one buildable PBO per direct child folder in `addons/`.
 The AFL components are intentionally left as their own existing component
-family for now.
+family for now. Prefer verified TCP balance references and use vanilla for unmatched roles.
 
 ## Core
 
@@ -42,7 +42,8 @@ family for now.
 ## Balance
 
 - `62stb_balance_ammo`: ammunition balance patches.
-- Vehicle balance is removed pending a detailed vanilla-aligned OPTRE rebuild.
+- OPTRE car and vehicle weapon experiments were discarded. Any future rebuild starts from scratch.
+- TACPAD is archived on `codex/tacpad-fit8` and excluded from the main build.
 - `62stb_balance_weapons`: weapon-side balance patches, including M247H carry
   weight balance.
 - `62stb_balance_statics`: static turret durability/placeable turret patches.

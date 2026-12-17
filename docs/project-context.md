@@ -25,6 +25,7 @@ The [ODST immersion roadmap](immersion-roadmap.md) records feature preferences, 
 - Preserve existing gameplay classnames and mission compatibility during structural changes.
 - User reports permission to inspect/reverse-engineer installed Workshop mods for this project. Prefer referencing their installed assets rather than copying them into this repository.
 - TCP means The Cole Protocol; OPTRE means Operation TREBUCHET. UNSC Foundries also contains separate Splits and DMNS implementations; do not assume they use OPTRE's functions.
+- Balance-reference preference (2026-12-10): **TCP first, vanilla fallback**. Prefer verified installed TCP equivalents for armor/components, weapons, ammunition and other balance values. Preserve role distinctions and document cases with no suitable TCP match. This preference is also recorded in AGENTS.md.
 
 ## Repository and local sources
 
@@ -109,7 +110,6 @@ Faction order update. Preserve SL / Combat Life Saver / TL in positions 1 / 2 / 
 Existing 62stb_compat_tcp_visr now defaults to Automatic with TCP VISR. Live names, optional personal ID, duplicate suffixes, ACE or keybind full name lookup, role-based 8 seats with optional STB_Visr_slot mission pins. Targeted CBA queries read owner-side primary-muzzle nonempty spare counts and rounds. ACE pulse and unconscious state when available. Simulated preview is separate. No live ready checks or deterioration estimate. See [setup, seat rules and tests](testing/visr.md).
 
 Strict HEMTT check (42 configs, 85 SQF) and full 28-PBO build passed with bundled wiki fallback, failed update check and missing Arma Tools warning. Verified PBO prefix/checksum, 12 scripts, 16 textures and matching standalone copy. Offline model exercised faction Rifle Squad order, departure, pin, duplicate tags and partial ammo. No live in-game or multiplayer validation. Earlier user acceptance was Preview 1 visuals only.
-
 ## VISR squad telemetry preview (2026-12-17)
 
 User approved the Revision 5 mockup, requesting a gap without raised inner ends for the assistant lead. Preview 1 implements that change in 62stb_compat_tcp_visr. [Testing and setup](testing/visr.md). Local simulated data only, off by default. TCP UI keybind actually invokes TCP_fnc_visrInitDisplay, which fires TCP_visrToggle before setting TCP_VISR_ACTIVE and TCP_VISR_CLASS. Check both after the event. Profile color plus custom CBA warning colors. Optional ACE self-action and unbound CBA replay. No TCP or AFL changes.
@@ -136,7 +136,7 @@ Installed TRE 1.1.0.1 (3854366586), tre_sys_core/fnc_radioBackgroundPFH.sqf and 
 
 - pbo_include was emptied at the user's request; retain the folder. The bundled third-party collection will be restored later. This folder and build outputs are Git-ignored.
 - Removed 62stb_armor and its textures. Historical config.cpp and macros.hpp are retained in docs/reference/personal_equipment, outside the build. Future helmets/vests should use 62stb_equipment.
-- Removed 62stb_balance_vehicles. A future detailed rebuild should align OPTRE vehicles with vanilla balance because TCP weapons use that baseline.
+- Removed 62stb_balance_vehicles. Use TCP equivalents first for any future rebuild.
 - Split 62stb_compat_tcp_weapons into 62stb_compat_tcp_ace_explosives and 62stb_compat_tcp_ace_huntir, removing unnecessary STB_main dependencies while preserving gameplay definitions.
 - User explicitly authorized warning cleanup in AFL. Fixed undefined variables in medical functions, the delayed vehicle-deletion argument/variable issues, and debug-variable casing. Also fixed HMD constant-math quoting, newlines, macro padding, unused declarations, missing medical-Falcon metadata, and include-path casing. This was not a broad AFL rewrite; leave AFL alone unless requested. Those runtime fixes have build validation, not a dedicated in-game acceptance test.
 
@@ -180,6 +180,13 @@ The seven STB_62nd_SupplyPod_* classes retain OPTRE inheritance, inventories, ca
 
 - Standalone delivery: user-confirmed corrected PBO copied to `exports/Foundries Pelican Liveries/62STB_62stb_foundries_pelican_liveries.pbo` and SHA-256 matched against the tested build. Requires Foundries and its dependencies, not Armory.
 
+## Archived experiments (2026-12-17)
+
+- TACPAD native wrist display pass 3 and development scripts are parked on `codex/tacpad-fit8` at `be1bdef`. The raised screen rendered beside the original. Keep it off main. The branch includes test notes and the proposal for using the existing bezel.
+- Discarded both untracked OPTRE car armor and shared vehicle weapon addons, the diagnostic script and local test outputs. Rebuild from scratch if revisited. Earlier experiments used lighter Warthog and Mongoose hulls (80 and 30 vs TCP 200), separate wheel protection and TCP-derived LAAG, Gauss and AT ammunition. The difference in chassis protection was unresolved. Shared magazine changes also affected aircraft. No values were accepted in game.
+- Strict HEMTT check and build passed after removal (36 configs, 91 SQF, 25 PBOs). Confirmed no TACPAD or discarded balance PBOs and no TFAR strings in the extracted faction. Update lookup, bundled wiki fallback and Arma Tools detection warnings persisted. In-game testing without TFAR remains pending.
+- Preserve the local Snow Arsenal mission as a foundation for a later change of scenario. The local foldedMods.txt is intentionally empty.
+
 ## Build and testing
 
 - TCP M41 HEAA addition (2026-12-09, corrected request): `62stb_compat_tcp_m41_aa` now adds `STB_2Rnd_102mm_Mag_HEAA` inheriting `TCP_2Rnd_102mm_Mag_HEAT`, firing `STB_M_102mm_HEAA` inheriting `TCP_M_102mm_HEAT`. Original HEAT and HEAP definitions remain unchanged. The new magazine is added through its own array in `TCP_102_2`, making all three ammunition types available to both TCP M41 variants. A separate editor holder, `STB_Magazine_2Rnd_102mm_HEAA_Mag`, carries the HEAA magazine. HEAA uses native aircraft-only IR fire-and-forget, direct flight, and AA AI usage, with a separate IR-only sensor component tree. It inherits TCP HEAT damage, penetrator, speed, steering, countermeasure susceptibility, mass, model and two-round capacity. Sensor maximum remains 3.5 km / 250 m/s. The M41 launcher patch retains IR support; existing launcher modes remain for other ammunition. Depends only on TCP HEAT and M41 patches, with no OPTRE or STB_main dependency. Strict HEMTT checks passed (exit 0); GitHub update lookup remains unavailable. Full HEMTT build succeeded on 2026-12-09 (exit 0, 23 PBOs). Extracted and derapified the packaged AA config to verify separate HEAA subclasses, magazine-well registration, and absence of the superseded HEAT overrides. The build reports missing Arma 3 Tools and unavailable GitHub update lookup; neither prevented completion. In-game lock acquisition, pursuit, flares and AI use remain untested; test HEAA in normal direct-fire mode after restarting Arma.
@@ -203,7 +210,7 @@ The seven STB_62nd_SupplyPod_* classes retain OPTRE inheritance, inventories, ca
 
 - Aircraft: leave for a separate substantial rework.
 - Personal equipment: rebuild later, using historical configs only as references.
-- Vehicle balance: rebuild later in detail; do not restore the removed global overrides.
+- Vehicle balance remains deferred. Start fresh with TCP references when requested.
 - Supplies: broader inventory/dependency review remains deferred. Latest game RPT reported missing TCP_24Rnd_127x20_Mag in the Munitions pod; this is separate from the visual/offset fix and has not been repaired.
 - Player balance, statics, weapon carry weights, Arsenal compatibility, TCP intercom patch, main, markers, and music remain for user-directed review. Avoid incidental overhauls.
 - Separate M41 HEAA variant is built and its packaged config verified; in-game acceptance remains pending.
