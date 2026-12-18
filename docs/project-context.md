@@ -2,6 +2,16 @@
 
 Last updated: 2026-12-18. This repository is being reworked incrementally, with a new chat expected per task. Read AGENTS.md and inspect current files/status before editing; these notes are a handoff, not authorization to begin deferred work.
 
+## TCP helmet electronic hearing protection (2026-12-18)
+
+User confirmed active ducking with Combat Deafness enabled and accepted the revised ambient volume in game. The 03:47:29 client RPT shows the local 62stb_compat_tcp_hearing PBO loaded alongside BJ_HearingFix and ACE 3.21.4.117. Individual variants, respawn and dedicated server behavior were not separately confirmed.
+
+Keep ACE Hearing > Enable Combat Deafness on and restart the mission after changing it. The earlier 62nd Operations Server CBA autosave forced it off. BJ checks ACE_hasEHP or ACE_hasBuiltInEHP directly. With Combat Deafness off, ACE skips the unit and equipment handlers that refresh built-in protection. Live server settings were not changed here.
+
+62stb_compat_tcp_hearing loads after the CH43A, ECH35J, ECH43A and ECH55D helmet patches in TCP characters.pbo and compat_ace.pbo. Each family base sets ace_hearing_hasEHP = 1 and ace_hearing_lowerVolume = 0, matching ACE Peltor passthrough. TCP originally reduced volume by 30% on CH43A and 50% on the other standard bases. DP variants already had zero reduction. Preserved TCP hearing damage protection. No custom handlers or BJ dependency.
+
+Full HEMTT check -e and isolated pedantic check/build passed with existing environment warnings. Verified packaged settings and inherited protection across 218 classes (8 bases, 105 public, 105 alternate). The deployed local PBO hash matched the isolated build.
+
 ## Folded bag visuals and ACE disassembly investigation (2026-12-18)
 
 User confirmed standalone backpacks and assembly work, but reported CSW disassembly fails or returns a shielded M2 and tripod. Installed OPTRE AIE-486H inherits B_G_HMG_02_F and HMG_02_base_F. ACE sets that base's disassembleWeapon to ace_csw_staticM2ShieldCarry and disassembleTurret to ace_csw_m3TripodLow. OPTRE's standalone assembleInfo instead points to the Single bag. AU-44 has explicit ACE tube/baseplate mappings. User reproduced the disassembly problem with Armory unloaded. Treat deployed weapons as non-recoverable in their original bags. The user accepted this limitation and deferred any ACE changes.

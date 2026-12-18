@@ -44,6 +44,7 @@ family for now. Prefer verified TCP balance references and use vanilla for unmat
 - `62stb_compat_tcp_arsenal`: TCP menu hook that reuses the arsenal redirect.
 - `62stb_compat_tcp_ace_explosives`: TCP explosive placement and triggers through ACE, plus carry-weight overrides: M168 5 kg, M243 1 kg, M250 1.5 kg, M725 2 kg, Type-14 0.75 kg. All are gameplay estimates informed by the user's TCP model-size comparison. Rationale and validation are in project-context.md.
 - `62stb_compat_tcp_ace_huntir`: ACE HuntIR compatibility for TCP magazine wells.
+- `62stb_compat_tcp_hearing`: built-in ACE electronic hearing protection with zero passive volume reduction on TCP CH43A, ECH35J, ECH43A and ECH55D helmets. Preserves TCP hearing damage protection. Loads after ACE hearing, the four TCP helmet patches and their TCP ACE compatibility patches. Uses native ACE detection with Combat Deafness enabled. BJ Active Headphones is optional.
 
 ## Balance
 
