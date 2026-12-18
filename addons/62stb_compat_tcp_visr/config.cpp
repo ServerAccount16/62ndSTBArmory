@@ -42,6 +42,7 @@ class CfgFunctions {
             class sample {};
             class tag {};
             class live {};
+            class flatline {};
             class update {};
             class radio {};
             class showRoster {};
@@ -60,6 +61,14 @@ class STB_VisrRosterText: STB_VisrLabel {
     style = 0;
 };
 class RscTitles {
+    class STB_VisrFlatline {
+        idd = -1;
+        duration = 2.5;
+        fadeIn = 0;
+        fadeOut = 0.35;
+        onLoad = "uiNamespace setVariable ['STB_Visr_flatlineDisplay',_this select 0]";
+        class controls {};
+    };
     class STB_VisrBoot {
         idd = -1;
         duration = 3;

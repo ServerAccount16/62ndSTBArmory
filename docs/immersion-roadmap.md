@@ -15,7 +15,7 @@ Planning notes from 2026-12-17. These are ideas for future sessions. The groupin
 | TRE speaker highlight | Fade the squadmate's short callsign up once when their radio transmission comes through, hold it steady, then fade back. Keep ready-check pulses on the bars. |
 | Silent orders | Send a short Hold, Move, Regroup or Contact cue to the team without breaking radio silence. |
 | Temporary waypoints | A leader can point out a destination in VISR. The marker clears after a short interval or on dismissal. |
-| Flatline alert | Give the squad a distinct, restrained cue for confirmed death. Keep unconsciousness, lost signal and missing pulse data separate. |
+| Flatline alert | [Built for testing](testing/visr.md#squad-flatline). A three-note alert and KIA notice identify confirmed squad deaths. Gameplay review pending. |
 | Helmet black box | Recover mission data from a fallen trooper. A first scenario could use a mission-authored last transmission or final position as a clue. Dog tags already cover identification. |
 
 ### Mission idea | The last transmission

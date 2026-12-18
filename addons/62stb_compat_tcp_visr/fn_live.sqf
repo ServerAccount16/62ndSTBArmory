@@ -22,8 +22,13 @@ if (STB_Visr_check isNotEqualTo []) then {
     if (_role == 0) then {_role = 4};
 };
 private _signature = [player,_group,leader _group,_members,STB_Visr_mode,_role];
-if (_signature isNotEqualTo (missionNamespace getVariable ["STB_Visr_lastGroup",[]]) ||
+private _changed = _signature isNotEqualTo (missionNamespace getVariable ["STB_Visr_lastGroup",[]]);
+if (_changed ||
     {_role in [1,2,3] && {_now >= STB_Visr_nextQuery}}) then {
+    // Keep names available after death, even for wearers without roster rows.
+    if (_changed) then {
+        STB_Visr_memberNames = _members apply {name _x};
+    };
     STB_Visr_lastGroup = _signature;
     STB_Visr_nextQuery = _now + 2;
     private _targets = _order select {!isNull _x};

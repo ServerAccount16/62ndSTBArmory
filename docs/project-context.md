@@ -1,6 +1,16 @@
 # Project context
 
-Last updated: 2026-12-17. This repository is being reworked incrementally, with a new chat expected per task. Read AGENTS.md and inspect current files/status before editing; these notes are a handoff, not authorization to begin deferred work.
+Last updated: 2026-12-18. This repository is being reworked incrementally, with a new chat expected per task. Read AGENTS.md and inspect current files/status before editing; these notes are a handoff, not authorization to begin deferred work.
+
+## VISR squad flatline (2026-12-18)
+
+The user found the 880 Hz tone uncomfortable and easy to miss. Replaced it with two short 523 Hz pulses and a sustained 392 Hz finish, each faded, 0.98 s total. Verified decoded pattern and levels, strict HEMTT check and isolated build. Only ui/flatline.ogg changed in the extracted package. Both local PBOs match. User accepted the pattern for now. Comfort and audibility in combat remain untested.
+
+Earlier version. Softened the 0.92 s tone with a 300 ms fade in and 380 ms fade out. Verified decoded levels, strict HEMTT check and isolated build. Only ui/flatline.ogg changed in the extracted package. Both local copies match the rebuild. In-game review pending.
+
+Local EntityKilled alert for active VISR wearers, including automatic riflemen. Uses group membership and cached names, independent of ACE pulse and TRE. [In-game checks](testing/visr.md#squad-flatline) pending, particularly remote group removal timing, rapid losses and audio level.
+
+Full strict HEMTT check passed (35 configs, 98 SQF). Isolated VISR build passed with existing GitHub, bundled wiki and Arma Tools warnings. Verified extracted config, all 30 SQF hashes, flatline.ogg and matching PBOs in local Armory and standalone Preview. No Workshop changes.
 
 ## Helmet damage in the main Armory (2026-12-17)
 

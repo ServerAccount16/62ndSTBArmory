@@ -4,6 +4,13 @@ Use the full Armory build or .hemttout/standalone/@62nd VISR Preview with TCP an
 
 In Addon Options → Client → 62nd STB - VISR, Display defaults to Automatic. Verify that no simulated roster, AI reply settings, test actions or preview keybinds appear, including on a previously configured profile. Set Personal ID to 3–4 ASCII letters or digits (AWB). Otherwise the first four alphanumeric characters of the last name token are used, ignoring trailing bracketed unit tags. Duplicate IDs receive numeric suffixes in seat order. ACE self-interaction → VISR → Show live roster names or the optional Show live roster names key maps visible seats to full names.
 
+## Squad flatline
+
+- In Eden with VISR active, kill a friendly AI in your group. Expect two short pulses followed by a longer lower note and KIA with their name for about three seconds. Verify the roster ID in live views and name alone as an automatic rifleman. Repeat with remote players, server AI, a dead leader and a respawned player in multiplayer.
+- Test several deaths within one second. Expect one three-note pattern, up to three lines and an extra count for overflow. Check readability with roster names, ammo and ready checks open.
+- Expect silence for other groups, unconsciousness, cardiac arrest while alive, stale telemetry, group departure, deletion and joining after a death. Check wearer unconsciousness, VISR shutdown and Display Off clear notices without replay.
+- Under 62nd STB - VISR, Flatline volume defaults to 25%. Zero keeps the text. Disabling Squad flatline suppresses both. Check volume alongside gunfire and speech.
+
 ## Boot sequence
 
 In Addon Options → Client → 62nd STB - VISR, verify that the Boot style selector is gone. Rim sweep is the only startup animation. Boot sequence and Shutdown effect are independent, both default on. Power tone volume defaults to 35%, with zero for silent transitions. Diagnostics are cosmetic. Listen for one activation cue per manual start, including immediate toggles and starts with Boot sequence disabled. Check for crackle and a second click. Repeat with volume at zero. If the click remains, compare a spare unbound key with the original binding, then restore both binding and volume.

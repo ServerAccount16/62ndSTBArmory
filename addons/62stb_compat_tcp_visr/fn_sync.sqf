@@ -23,6 +23,15 @@ if (STB_Visr_check isNotEqualTo []) then {
     };
     STB_Visr_ammoUntil = 0;
 };
+if (STB_Visr_flatlineState isNotEqualTo []) then {
+    STB_Visr_flatlineState params ["_wearer","_squad","_last"];
+    if (!_show || {!STB_Visr_flatlineEnabled} || {_wearer != player} || {_squad != group player}
+        || {player getVariable ["ACE_isUnconscious",false]} || {lifeState player == "INCAPACITATED"}
+        || {diag_tickTime - _last >= 3}) then {
+        STB_Visr_flatlineLayer cutText ["","PLAIN",0];
+        STB_Visr_flatlineState = [];
+    };
+};
 private _role = 0;
 private _rows = [];
 if (_show) then {

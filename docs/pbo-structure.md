@@ -24,6 +24,8 @@ family for now. Prefer verified TCP balance references and use vanilla for unmat
 
 ## Compatibility
 
+- Squad flatline ships inside 62stb_compat_tcp_visr with local KIA notices and a configurable three-note alert for player and AI squad deaths. No new dependencies. Built, awaiting gameplay checks.
+
 - Helmet damage ships inside `62stb_compat_tcp_visr`. Direct head impacts trigger temporary, configurable HUD failures. All hosts observe local shooters. The wearer renders effects without changing medical damage. The optional Eden Impact Lab is outside the Armory and requires the updated VISR. No new production PBO or dependency.
 
 - `62stb_compat_tcp_visr` provides an optional rim sweep overlapping TCP on first activation after each helmet equip, manual shutdown effects, cleaned MCC ODST audio on every manual start and during shutdown, live group telemetry, short IDs, selectable readouts, temporary name and ammo overlays, and player ready checks. CBA and TCP required. Load on the server for ready checks. Optional ACE interaction and biometrics. Optional TRE reception highlights visible callsigns and hides the TRE box when all speakers match. No AFL or Armory dependency. AI squadmates provide live telemetry and are excluded from ready checks. User confirmed the sweep reset, repeat activation audio and removal of the extra selection sound. See [test notes](testing/visr.md).

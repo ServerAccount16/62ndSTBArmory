@@ -1,4 +1,6 @@
 private _category = "62nd STB - VISR";
+["STB_Visr_flatlineEnabled","CHECKBOX",["Squad flatline","Show a brief KIA alert and play a tone on confirmed squadmate death, including AI."],_category,true,2] call CBA_fnc_addSetting;
+["STB_Visr_flatlineVolume","SLIDER",["Flatline volume","Set to zero to keep only the KIA notice."],_category,[0,1,0.25,2],2] call CBA_fnc_addSetting;
 ["STB_Visr_bootEnabled","CHECKBOX",["Boot sequence","Play the first time you enable VISR after putting on your helmet. Press again to cancel."],_category,true,2] call CBA_fnc_addSetting;
 ["STB_Visr_shutdownEnabled","CHECKBOX",["Shutdown effect","Briefly sweep the lower rim inward when switching VISR off manually."],_category,true,2] call CBA_fnc_addSetting;
 ["STB_Visr_powerVolume","SLIDER",["Power tone volume","Every manual activation and the shutdown effect. Set to zero for silent transitions."],_category,[0,1,0.35,2],2] call CBA_fnc_addSetting;
