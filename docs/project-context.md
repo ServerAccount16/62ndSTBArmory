@@ -2,6 +2,20 @@
 
 Last updated: 2026-12-18. This repository is being reworked incrementally, with a new chat expected per task. Read AGENTS.md and inspect current files/status before editing; these notes are a handoff, not authorization to begin deferred work.
 
+## M319 scripted zeroing (2026-12-18)
+
+Replaced the local diagnostic with 62stb_compat_tcp_m319. Native zero keys select 50/75/100/150/200/300/400 m, all using op_eye_100 and inherited op_look. CBA FiredMan rotates the local player's existing projectile velocity relative to shooter motion, skipping 100 m, attached optics and angles that would reverse heading. No changes to TCP's fired handler or ammo configs. All loads use the same HE scale. Estimated differences from the theoretical 100 m low arc use installed TCP HE and TD values (76 m/s, airFriction -0.001) and 9.81 gravity. Signal rounds use different drag and submunitions. The original 100 m calibration is assumed.
+
+Strict HEMTT check passed (36 configs, 99 SQF, three stringtables), isolated build passed with known environment warnings. Verified packaged config, SQF hash and deployed PBO hash. Offline level-flight simulation and velocity rotation checks passed. User confirmed Page Up/Down ranging works in game and accepted the result. Exact calibration at each distance, multiplayer and release-to-detonate were not separately reported. Do not load the old probe alongside this addon.
+
+## M319 native zeroing trial (2026-12-18)
+
+VISR paused for S4 priorities. User tested the MA37 distance steps with memoryPointCamera op_eye_100 and cleared cameraDir and discreteDistanceCameraPoint. Page Up/Down changed the display, impacts appeared unchanged, and the view went through the bottom of the gun. Trial withdrawn. TCP weapons.pbo uses op_eye_100 aimed at op_look for a single 100 m setting.
+
+The temporary diagnostic PBO replaced the failed patch and has since been superseded. Source under tools/m319/62stb_compat_tcp_m319 stays outside normal builds. No weapon overrides. Strict project check (35 configs, 98 SQF) and isolated diagnostic check/build passed with existing update, wiki and Arma Tools warnings. Verified extracted config, script and deployed hash.
+
+User confirmed normal sight alignment restored (100 m screenshot, Blue Light loaded). Client RPT 02-36-41 at 02:37:29 confirmed the simple-object probe ran. Memory selections op_eye_50, op_eye_200, op_eye_300 and op_eye_400 all returned [0,0,0]. Only op_eye_100 returned a distinct position [0.28,0,0.182021], with op_look at [-0.4,-4.98112e-08,0.1265]. No 75 or 150 point listed. Names alone do not establish working sight positions. Native multi-point mapping remains untested. No adjustable ranging fix deployed.
+
 ## VISR squad flatline (2026-12-18)
 
 The user found the 880 Hz tone uncomfortable and easy to miss. Replaced it with two short 523 Hz pulses and a sustained 392 Hz finish, each faded, 0.98 s total. Verified decoded pattern and levels, strict HEMTT check and isolated build. Only ui/flatline.ogg changed in the extracted package. Both local PBOs match. User accepted the pattern for now. Comfort and audibility in combat remain untested.

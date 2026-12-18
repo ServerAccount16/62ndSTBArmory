@@ -24,6 +24,8 @@ family for now. Prefer verified TCP balance references and use vanilla for unmat
 
 ## Compatibility
 
+- `62stb_compat_tcp_m319` adds native range selection and scripted projectile elevation for players using the TCP M319 iron sights. Requires TCP_Weapons_Launchers_M319 and cba_xeh. User confirmed ranging works in game. The old diagnostic in tools/m319 stays outside normal builds.
+
 - Squad flatline ships inside 62stb_compat_tcp_visr with local KIA notices and a configurable three-note alert for player and AI squad deaths. No new dependencies. Built, awaiting gameplay checks.
 
 - Helmet damage ships inside `62stb_compat_tcp_visr`. Direct head impacts trigger temporary, configurable HUD failures. All hosts observe local shooters. The wearer renders effects without changing medical damage. The optional Eden Impact Lab is outside the Armory and requires the updated VISR. No new production PBO or dependency.
