@@ -2,6 +2,18 @@
 
 Last updated: 2026-12-18. This repository is being reworked incrementally, with a new chat expected per task. Read AGENTS.md and inspect current files/status before editing; these notes are a handoff, not authorization to begin deferred work.
 
+## Folded bag visuals and ACE disassembly investigation (2026-12-18)
+
+User confirmed standalone backpacks and assembly work, but reported CSW disassembly fails or returns a shielded M2 and tripod. Installed OPTRE AIE-486H inherits B_G_HMG_02_F and HMG_02_base_F. ACE sets that base's disassembleWeapon to ace_csw_staticM2ShieldCarry and disassembleTurret to ace_csw_m3TripodLow. OPTRE's standalone assembleInfo instead points to the Single bag. AU-44 has explicit ACE tube/baseplate mappings. User reproduced the disassembly problem with Armory unloaded. Treat deployed weapons as non-recoverable in their original bags. The user accepted this limitation and deferred any ACE changes.
+
+Source and isolated build extend Patrol visuals to all 22 non-Spartan Folded classes (including mortar support and faction variants), retaining original capacity. Full check -e, isolated pedantic check and build passed. Compared 89 bag classes including inherited values. Deployed the 37-bag version to .hemttout/build and verified the PBO and extracted config hashes. Folded visuals have not been separately tested in game.
+
+## Initial standalone OPTRE deployment bags (2026-12-18)
+
+User saw the TCP bags floating in the launcher slot. Replaced the six launcher visual overrides in 62stb_compat_tcp_csw with CfgVehicles changes only. Existing weight patches remain. TCP_B_EM39_MLBE_Hardcase_Patrol_Black and maximumLoad 140 (6.35 kg) apply to the 12 non-Spartan Single bags (AIE-486H/HS, M247A1, M250 and M460 normal/low, AU-44 and M37) plus M20 Universal and M247H/T tripod bags. Excludes folded and dismantled guns, AU-44 support and ordinary cargo bags. Spartan children retain original models and explicitly restore inherited OPTRE selections, materials, textures and zero capacity where needed.
+
+HEMTT check -e and isolated pedantic check/build passed with existing update, wiki and Arma Tools messages. Verified local PBO hash, no CfgWeapons and compared packaged overrides with installed OPTRE_Weapons_Turrets.pbo inheritance across 89 bag classes. Only the intended 15 changed. Pending in game: launcher rollback, fit, storage, Spartan controls and assembly/repacking with test cargo. Cargo retention unverified.
+
 ## M319 scripted zeroing (2026-12-18)
 
 Replaced the local diagnostic with 62stb_compat_tcp_m319. Native zero keys select 50/75/100/150/200/300/400 m, all using op_eye_100 and inherited op_look. CBA FiredMan rotates the local player's existing projectile velocity relative to shooter motion, skipping 100 m, attached optics and angles that would reverse heading. No changes to TCP's fired handler or ammo configs. All loads use the same HE scale. Estimated differences from the theoretical 100 m low arc use installed TCP HE and TD values (76 m/s, airFriction -0.001) and 9.81 gravity. Signal rounds use different drag and submunitions. The original 100 m calibration is assumed.
