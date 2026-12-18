@@ -2,6 +2,12 @@
 
 Last updated: 2026-12-17. This repository is being reworked incrementally, with a new chat expected per task. Read AGENTS.md and inspect current files/status before editing; these notes are a handoff, not authorization to begin deferred work.
 
+## Warthog intercom cleanup (2026-12-17)
+
+Removed the optional 62stb_compat_tcp_vehicles addon. Its only override disabled TFAR intercom on TCP_M12A_base. Remove 62STB_62stb_compat_tcp_vehicles.pbo from older deployments. Keep Warthogs without intercom. TRE's fnc_initVehicleIntercom exits when there are no inherited AcreIntercoms entries. Both TCP_M12A_base and OPTRE_M12_Base inherit Car_F, which gets no TRE network. Inspected Warthog configs add none. No override is needed with TFAR absent. Recheck after mod changes. Snow Arsenal and AFL Firing Range mission files still reference TFAR and were left alone.
+
+Strict HEMTT check and build passed (35 configs, 91 SQF, 24 PBOs). Verified the old PBO is absent from the active build. Update lookup, bundled wiki fallback and Arma Tools detection warnings persisted. In-game intercom behavior remains untested.
+
 ## VISR release cleanup (2026-12-17)
 
 Removed simulated rosters, scripted solo AI replies, replay and boot preview controls, and layout debug logging. Earlier preview and test descriptions below are historical. The server invites living players only. Live AI telemetry, manual views, player checks, TRE integration and normal visor transitions remain. STB_VisrPreview is the existing live display class and layer name.
@@ -33,7 +39,7 @@ The [ODST immersion roadmap](immersion-roadmap.md) records feature preferences, 
 - Git origin: https://github.com/ServerAccount16/62ndSTBArmory.git
 - Workshop: F:\SteamLibrary\steamapps\common\Arma 3\!Workshop
 - Game logs: C:\Users\ryan\AppData\Local\Arma 3\*.rpt
-- See pbo-structure.md for the 25 current addon folders (20 STB, five AFL).
+- See pbo-structure.md for the 24 current addon folders (19 STB, five AFL).
 - The M41 HEAA addition, FactionForge integration, revised explosive masses and supporting TCP compatibility split are grouped in the commit titled "Add M41 HEAA, integrate 62nd faction, and revise explosive masses". Supply-pod adapters, documented cleanup/removals, historical equipment references and project conventions are grouped in the following commit titled "Add TCP supply pod adapters and complete Armory cleanup". The separate Arsenal mission.sqm and foldedMods.txt edits remain uncommitted; preserve them.
 - Git may report sandbox ownership mismatch. Use a per-command safe.directory override for this checkout, rather than changing global Git settings.
 
@@ -212,5 +218,5 @@ The seven STB_62nd_SupplyPod_* classes retain OPTRE inheritance, inventories, ca
 - Personal equipment: rebuild later, using historical configs only as references.
 - Vehicle balance remains deferred. Start fresh with TCP references when requested.
 - Supplies: broader inventory/dependency review remains deferred. Latest game RPT reported missing TCP_24Rnd_127x20_Mag in the Munitions pod; this is separate from the visual/offset fix and has not been repaired.
-- Player balance, statics, weapon carry weights, Arsenal compatibility, TCP intercom patch, main, markers, and music remain for user-directed review. Avoid incidental overhauls.
+- Player balance, statics, weapon carry weights, Arsenal compatibility, main, markers, and music remain for user-directed review. Avoid incidental overhauls.
 - Separate M41 HEAA variant is built and its packaged config verified; in-game acceptance remains pending.
