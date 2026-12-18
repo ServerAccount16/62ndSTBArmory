@@ -1,6 +1,6 @@
 class CfgPatches {
     class STB_compat_tcp_visr {
-        name = "62nd STB - VISR telemetry";
+        name = "62nd STB - VISR";
         author = "62nd STB";
         requiredVersion = 2.18;
         requiredAddons[] = {"A3_Ui_F","cba_main","cba_settings","cba_keybinding","cba_events","cba_xeh","TCP_Ui","TCP_Functions"};
@@ -19,6 +19,12 @@ class CfgFunctions {
         class Telemetry {
             file = "\z\62stb\addons\62stb_compat_tcp_visr";
             class init {postInit = 1;};
+            class damageInit {};
+            class damageReady {};
+            class damageHit {};
+            class damageFrame {};
+            class damageSquad {};
+            class damageStop {};
             class boot {};
             class stopBoot {};
             class trackHelmet {};

@@ -10,7 +10,8 @@ Planning notes from 2026-12-17. These are ideas for future sessions. The groupin
 | --- | --- |
 | Helmet seal | Putting on the helmet produces a mechanical latch and a short hiss as pressure equalizes. Removing it releases the seal. Keep this separate from switching VISR on and off. |
 | VISR shutdown | [Rim sweep prototype](testing/visr.md) built, awaiting in-game review. Manual shutdown has an optional inward sweep and tone. Startup plays once after each helmet equip. |
-| VISR damage | A hit briefly disrupts the display. Explore a persistent degraded mode with only essential information for missions built around damaged equipment. |
+| VISR damage | [Included in the Armory](testing/visr.md#helmet-damage). Direct head impacts disrupt selected displays according to severity. Recovery can be interrupted and completes automatically. Final gameplay and multiplayer checks pending. |
+| Helmet damage audio | Future work. Try a short electrical malfunction sound at impact and a quieter recovery cue when the last affected system stabilizes. Give each a separate volume slider with a silent option. |
 | TRE speaker highlight | Fade the squadmate's short callsign up once when their radio transmission comes through, hold it steady, then fade back. Keep ready-check pulses on the bars. |
 | Silent orders | Send a short Hold, Move, Regroup or Contact cue to the team without breaking radio silence. |
 | Temporary waypoints | A leader can point out a destination in VISR. The marker clears after a short interval or on dismissal. |
@@ -22,6 +23,8 @@ Planning notes from 2026-12-17. These are ideas for future sessions. The groupin
 A scattered drop leaves the squad with damaged VISR. The last transmission from a missing fireteam cuts off before they give their destination. Recover a helmet recorder, piece together where they went and get the data out. Let mission makers choose which systems fail so the same damage effect can support a whole operation.
 
 ## Prototype before committing
+
+**Helmet damage audio.** Source or record a convincing electrical fault. The first synthetic pop was rejected in playtesting. Keep the current damage effects silent until a replacement is approved. Vary the malfunction cue with severity, avoid stacking sounds during bursts, and cancel the recovery cue if another hit interrupts it. Test alongside gunfire and TRE speech. Keep both cues independent of manual VISR power sounds.
 
 - **Helmet acoustics.** Try subtle breathing under exertion and an enclosed sound. Check whether players can still locate gunfire and understand radio traffic over a long patrol. The seal can stand on its own.
 - **Medical telemetry.** Build on the existing pulse readout. Try showing a corpsman a brief ACE summary only while examining a casualty. Decide which findings the medic should know and when they become available.

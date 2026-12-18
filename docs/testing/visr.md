@@ -58,3 +58,21 @@ Enable **Allow radio speaker names** on the server and **Show radio speaker name
 4. During a call, switch VISR off, change view, or remove the helmet. TRE's box should return when the callsign disappears. Check a seat change and unconscious tint.
 
 TRE 1.1.1.4 exposes the filtered names through its structured text control. If the box stays visible for a single valid match, inspect ctrlText on tre_sys_core_talkerControl in uiNamespace during reception. Check the channel separator, spaces and multiline representation against fn_radio.sqf after TRE updates.
+
+## Helmet damage
+
+Use the current Armory or standalone VISR, never both. First check normal play without the lab. Equip an ODST helmet and activate VISR. Direct projectile hits to the head should trigger automatically. Test torso, near miss, splash, facewear-only and VISR-off cases for false positives. Check that the effects stop on shutdown, helmet change, unconsciousness, death and respawn. No repairs, permanent impairment or damage audio.
+
+### Eden single-player checks
+
+Add the updated @62nd VISR Impact Lab alongside the current Armory for repeatable tests. Do not use an older lab. This separate addon calls the same functions as normal play.
+
+- Ctrl+Shift+F8 previews light, moderate, follow-up and severe impacts at 1, 3, 4.25 and 7 seconds. No projectiles. Check health and stamina stay together, fragments match the HUD palette and every display returns to its original position. Check updated heading, contacts, ammo, callsigns and TRE highlighting.
+- Ctrl+Shift+F9 arms or disarms the projectile test only. Ctrl+Shift+F10 cycles 9 mm, TCP 5x23, 12.7x30, 7.62x51 and 12.7x99 as available. While stationary on foot in an open area, Ctrl+Shift+F11 fires one selected round. This can incapacitate or kill the character. Check the chat selection before firing. A reported contact can still be filtered out by settings.
+- Under Addon Options → 62nd STB - VISR → Helmet damage, try Severe only. Only the final demo hit should play. Exclude one system and confirm it stays readable. Disable interrupted recovery and check that a follow-up leaves ongoing recovery alone. Zero both visual sliders for stationary signal loss. Disable the master switch during an outage to check cleanup. Restore defaults afterward.
+
+### Multiplayer and impact coverage
+
+Load current VISR on the shooter, wearer, server and headless clients. Test player and AI shooters, late join, respawn, repeated hits and the same helmet re-equipped. Only the wearer should see effects, once per impact. Check server overrides and personal movement and fragment sliders. Keep the lab disabled.
+
+The shooter host reports direct head selections through [HitPart](https://community.bistudio.com/wiki/Arma_3:_Event_Handlers#HitPart). The wearer scales CfgAmmo hit by impact speed relative to typicalSpeed, capped at the configured value. Thresholds 9 and 15 separate TCP Ball at typical speed (5x23 8.52, 127x30 8.68, 762x51 11.73, 127x99 26.03). Contacts within 25 ms coalesce. Head geometry does not prove shell contact. A stopped round without an ACE event remains unconfirmed. Check medical status independently.

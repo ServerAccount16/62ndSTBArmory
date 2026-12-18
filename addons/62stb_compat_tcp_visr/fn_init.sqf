@@ -1,4 +1,5 @@
 call STB_Visr_fnc_network;
+call STB_Visr_fnc_damageInit;
 call STB_Visr_fnc_checks;
 if (!hasInterface) exitWith {};
 STB_Visr_nextQuery = 0;
@@ -31,7 +32,10 @@ if (!isNil "_toggle") then {
     if ((_this select 0) && {STB_Visr_shutdownHandler >= 0}) then {[] call STB_Visr_fnc_shutdown};
     // Keep the outgoing sweep alive over TCP's own activation.
     if (!(_this select 0) || {!STB_Visr_handoff}) then {call STB_Visr_fnc_stopBoot};
-    if !(_this select 0) then {STB_Visr_wasActive = false};
+    if !(_this select 0) then {
+        call STB_Visr_fnc_damageStop;
+        STB_Visr_wasActive = false;
+    };
     [STB_Visr_fnc_sync, []] call CBA_fnc_execNextFrame;
 }] call CBA_fnc_addEventHandler;
 // Also catch an already enabled visor, respawn, video changes and settings edits.
