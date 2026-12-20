@@ -15,7 +15,7 @@ family for now. Prefer verified TCP balance references and use vanilla for unmat
 
 - `62stb_faction`: FactionForge 62nd faction (28 infantry, 36 vehicle/static entries, 33 groups and flag), local loadout/randomization/identity/pylon scripts and standardized vehicle service names. Preserves `FF_62ND` gameplay classes and exported gear/vehicle dependencies except Advanced Remote Control and TFAR (removed 2026-12-16), including `afl_statusmonitor`; no `STB_main` dependency. The standard Rifle Squad now has eight members with a second rifleman in slot 8. Rifle Squad, Mechanized Rifle Squad, Mechanized Support Squad and each Motorized Reinforcements squad block use SL, medic and TL slots 1, 2 and 5. Naming map and original export data: `docs/reference/faction/`. Built and strictly checked; in-game acceptance pending.
 
-- Personal equipment is removed pending rebuild as `62stb_equipment`; old configs are in `docs/reference/personal_equipment`.
+- `62stb_equipment` adds a crimson ECH55D helmet with blue visor and M43D ODST 4 vest, with four local color textures and hidden depolarized, UGPS and TACPAD variants. Depends on TCP ECH55D, M43D and M43A. The base set uses Dark Maroon (#3C0008) and appears under Crimson in Arsenal. Additional armor designs are planned for later. Historical configs remain in `docs/reference/personal_equipment`.
 - `62stb_aircraft`: 62nd aircraft classes, aircraft textures, weapons,
   magazines, ammo config includes, and HMD/HUD includes.
 - `62stb_supplies`: supply pod classes and Pelican supply drop module entries.

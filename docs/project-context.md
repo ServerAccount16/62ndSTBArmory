@@ -1,6 +1,48 @@
 # Project context
 
-Last updated: 2026-12-18. This repository is being reworked incrementally, with a new chat expected per task. Read AGENTS.md and inspect current files/status before editing; these notes are a handoff, not authorization to begin deferred work.
+Last updated: 2026-12-19. This repository is being reworked incrementally, with a new chat expected per task. Read AGENTS.md and inspect current files/status before editing; these notes are a handoff, not authorization to begin deferred work.
+
+## Base armor complete (2026-12-19)
+
+The base Crimson set is complete. Search for Crimson in Arsenal to find the ECH55D with blue visor and the M43D ODST vest. Additional armor variants are planned for later. The user reviewed the set in game through rev 10. Rev 11 passed build and texture checks, with no separate in-game confirmation of the final seam correction.
+
+## M43D chest clip edges (2026-12-19)
+
+Rev 11 extends Dark Maroon up to 10 more texture pixels along the two lower diagonals and joins the overlap to the bottom of each clip. Working mask in .hemttout/crimson/v11/Bake.cs. All 1,752 changed source pixels are in the red TCP ID region. Checked that the decoded PAA changes stay by the lower clip edges. Config and other textures match rev 10. Full strict HEMTT check, isolated pedantic check and equipment build passed with the usual update, wiki and Arma 3 Tools messages. Verified the local build PBO hash. In-game confirmation pending.
+
+Rev 10 rounds the Dark Maroon mask around the lower tips and upper corners of both chest clips. All 480 changed source pixels fall in the TCP red ID area outside the hardware. Verified the decoded PAA changes stay at the corners and the packaged config and other textures match rev 9. Working mask in .hemttout/crimson/v10/Bake.cs. Full strict HEMTT check, isolated pedantic check and equipment build passed with the usual update, wiki and Arma 3 Tools messages. Verified the local build PBO hash. User's rev 10 screenshots showed two thin lines along the lower diagonals near the vertical seams.
+
+Rev 9 extends Dark Maroon up to 12 texture pixels into the top and bottom margins of the separate chest clip faces. Pulled paint back another 1 to 2 pixels along the center-facing edges. Working mask in .hemttout/crimson/v9/Bake.cs. Verified that changes stayed around the clips before and after compression. Other textures and config are byte-identical. Full strict check, isolated pedantic check and build passed with known environment messages. Verified the local equipment PBO hash. User's rev 9 screenshots show tiny graphite points at the lower corners of both clips.
+
+Rev 8 restores roughly four pixels of graphite on the center-facing sides and extends maroon about nine pixels on the outboard sides, including padding beside the separate clasp UVs. Working mask in .hemttout/crimson/v8/Bake.cs. Checked both directions on both clips before and after compression. No other maps or config changed. Full strict check, isolated pedantic check and build passed with known environment messages. Verified the deployed PBO hash. User's rev 8 close-ups show narrow gray wedges at the ends and a thin maroon line on the inside edges.
+
+User's rev 6 close-ups still showed graphite around the hardware. Rev 7 extends Dark Maroon another 4 to 7 texture pixels under both clips, with more overlap on the outer edges and lower tips. Working contours in .hemttout/crimson/v7/Bake.cs. Verified changes stayed within the two clip regions before and after compression, with unchanged config and other textures. Full strict check, isolated pedantic check and build passed with known environment messages. Local PBO hash verified. User's rev 7 close-ups showed maroon on the inside edges and a remaining gray border outside.
+
+User's rev 5 close-ups show a narrow graphite border along both outer clasp edges and lower corners. Rev 6 extends the maroon paint a few texels inside TCP's ID outline to meet the raised hardware. Working contours in .hemttout/crimson/v6/Bake.cs. Checked the decoded PAA against rev 5. Only the two clip regions changed. Config, helmet, shoulder and thigh maps are byte-identical. Strict project check, isolated pedantic check and build passed with existing environment messages. Verified the deployed equipment PBO hash.
+
+## Dark Maroon panel alignment (2026-12-19)
+
+User showed rev 4 in game from the front and both sides. Close-ups showed graphite borders around both chest clips, an offset chin oval and paint crossing the thigh hardware. Rev 5 uses TCP's clasp outlines and traced contours for the chin recess, thigh rails, catches and plate edges. Kept the same pigment, weathering, crown and shoulders. Working masks in .hemttout/crimson/v5/Bake.cs.
+
+Full strict HEMTT check and isolated pedantic check/build passed with existing environment messages. Compared decoded rev 4 and rev 5 maps to confirm changes stayed within the target areas. Verified identical packaged config and shoulder texture, and verified the deployed equipment PBO hash in .hemttout/build. Rev 5 close-up fit awaits in-game review.
+
+## Dark Maroon preview (2026-12-18)
+
+Rev 4 targets the user's Dark Maroon swatch label #3C0008. Retains Crimson Arsenal names and classnames, layout, wear and black base. In the decoded DXT1 color maps, median RGB over the painted regions (rev 3 red minus green above 42) is 60, 0, 8 on all four maps. Lighting and material reflections affect in-game appearance. Working files in .hemttout/crimson/v4 use the v2 pigment. Full strict HEMTT check, isolated pedantic check and build passed with existing environment messages. Verified the four packaged texture hashes, unchanged config and deployed local PBO hash. In-game color review pending.
+
+## Crimson finish revision (2026-12-18)
+
+User's front-view Arsenal screenshot confirmed the initial ECH55D and M43D together. User liked the layout and clarified that the original crimson was too light. Rev 3 supersedes the brighter second pass. Restored the original black finish, darkened the crimson relative to rev 1 and retained the enhanced wear from rev 2. Working files in .hemttout/crimson/v3 use the v2 pigment. The first build is retained in .hemttout/crimson/test/.hemttout/build.
+
+Rev 3 passed full strict HEMTT check and isolated pedantic check/build with existing environment messages. Compared all four decoded PAAs to rev 1, verified unchanged packaged config and checked the replacement equipment PBO hash in .hemttout/build. Revised finish, other angles and equipment swaps still need in-game validation.
+
+## Crimson ECH55D and M43D preview (2026-12-18)
+
+User approved the black and crimson concept and requested an in-game preview. Added 62stb_equipment with two Arsenal items searchable by Crimson. Based on the faction's TCP_H_Helmet_ECH55D_Black_Blue and TCP_V_M43D_ODST_4_Black. No stock loadout or gameplay overrides. The helmet points to its own polarized and depolarized pair. The vest keeps TCP wrist triggers with a custom baseEquipment for UGPS and TACPAD. The normal Armory build supplies inherited hearing support. No new unit numbers or MOS symbols. Existing TCP decals, visor, UI icons, protection, capacity and mass are inherited or retained.
+
+Source art came from the user's TCP 2D Retexturing Compendium (1).zip. Used black/white color maps, ECH55D crown marking and TCP armor ID maps with a generated crimson paint layer. Kept the helmet sides black, painted the center chin and crown, chest, shoulder inserts and paired diagonal bands on M43A_02. Local working files in .hemttout/crimson include Bake.cs, Crimson.png and source TGAs. The four final 2048 DXT1 PAA files live in the addon and need no separate bake for HEMTT.
+
+Strict HEMTT project check (39 configs, 99 SQF, three stringtables), isolated pedantic check and isolated build passed with known environment messages. Checked all five packaged class parents, texture slots, visor and wrist links, decoded four packaged textures and verified ten mip levels each. Deployed only the equipment PBO to .hemttout/build and verified SHA-256. Pending in game: check paint alignment on the chin, shoulder caps and thighs in particular, lighting, visor polarization and wrist-device changes. No Workshop deployment.
 
 ## TCP helmet electronic hearing protection (2026-12-18)
 
