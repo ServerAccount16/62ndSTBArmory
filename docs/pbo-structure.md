@@ -24,6 +24,8 @@ family for now. Prefer verified TCP balance references and use vanilla for unmat
 
 ## Compatibility
 
+- `62stb_compat_tcp_contingency` integrates Contingency optics and SmartLink displays for TCP sights and the M41. Requires TCP, Contingency - OPTRE Expansion and CBA. Skips when dependencies are missing. Replaces the separate TCPxContingency Patch and preserves its `TCPxContingency_Patch` ID. Load only one copy.
+
 - `62stb_compat_tcp_csw` gives 12 non-Spartan standalone gun bags and three deployable tripods the TCP black EM39 Patrol hardcase and 140 storage units. Another 22 non-Spartan folded components use the same model with original capacity. Requires OPTRE turret, Gunbags, AIE, M247A1, M460 and TCP hardcase configs. No launcher changes or ACE dependency. Deployed locally. Standalone assembly confirmed in game. ACE CSW cannot reliably return the original bags, including with Armory unloaded. Disassembly fix deferred.
 
 - `62stb_compat_tcp_m319` adds native range selection and scripted projectile elevation for players using the TCP M319 iron sights. Requires TCP_Weapons_Launchers_M319 and cba_xeh. User confirmed ranging works in game. The old diagnostic in tools/m319 stays outside normal builds.

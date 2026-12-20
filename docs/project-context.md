@@ -1,6 +1,14 @@
 # Project context
 
-Last updated: 2026-12-19. This repository is being reworked incrementally, with a new chat expected per task. Read AGENTS.md and inspect current files/status before editing; these notes are a handoff, not authorization to begin deferred work.
+Last updated: 2026-12-20. This repository is being reworked incrementally, with a new chat expected per task. Read AGENTS.md and inspect current files/status before editing; these notes are a handoff, not authorization to begin deferred work.
+
+## TCP and Contingency optics (2026-12-20)
+
+Integrated Weber's local TCPxContingency_Patch into `62stb_compat_tcp_contingency`. Its standalone build matches the installed `tccp_core.pbo` config. The Armory keeps the original patch ID, so disable the separate TCPxContingency Patch when loading this build. Keep The Cole Protocol, Contingency - OPTRE Expansion and CBA loaded to use these optics. Missing dependencies skip this addon.
+
+The patch supplies Contingency displays and scope models for 15 TCP optic classes and the M41. It also retains the standalone changes to the shared TCP 3D optics mode. Explicit dependencies load the individual TCP configurations and CTGCY_Scopes first. The blue M11VERO retains TCP's M11VERO parent. Scope models use explicit .p3d extensions. The M41 lock mask remains in the separate AA addon.
+
+Strict HEMTT checks and a clean 29-PBO build passed with the usual update, wiki and Arma 3 Tools messages. The clean build used Git main plus this addon to exclude local Arsenal and VISR edits. Compared the packaged weapon settings with the standalone config and checked all 16 target classes and parents, 18 models and seven display classes against installed PBOs. Verified the checksum and copied only the new PBO to the local Armory build. In-game testing remains pending, particularly optic switching, zoom, blue variants and M41 HEAA locking.
 
 ## Base armor complete (2026-12-19)
 
