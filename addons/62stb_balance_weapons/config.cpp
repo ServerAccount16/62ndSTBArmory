@@ -21,32 +21,35 @@ class CfgPatches
 
 class CfgVehicles
 {
-   class OPTRE_M247H_Weapon_bag
+   class OPTRE_Turret_Bag_Deployment_Base;
+   class OPTRE_Tripod_Bag_Deployment_Base;
+
+   class OPTRE_M247H_Weapon_bag: OPTRE_Turret_Bag_Deployment_Base
    {
       mass = 264.55;           // 12 kg
    };
 
-   class OPTRE_M247H_Weapon_Spartan_bag
+   class OPTRE_M247H_Weapon_Spartan_bag: OPTRE_M247H_Weapon_bag
    {
       mass = 264.55;           // 12 kg
    };
 
-   class OPTRE_M247H_Shield_Weapon_bag
+   class OPTRE_M247H_Shield_Weapon_bag: OPTRE_M247H_Weapon_bag
    {
       mass = 264.55;           // 12 kg
    };
 
-   class OPTRE_M247H_Shield_Weapon_Spartan_bag
+   class OPTRE_M247H_Shield_Weapon_Spartan_bag: OPTRE_M247H_Shield_Weapon_bag
    {
       mass = 264.55;           // 12 kg
    };
 
-   class OPTRE_M247H_Tripod_bag
+   class OPTRE_M247H_Tripod_bag: OPTRE_Tripod_Bag_Deployment_Base
    {
       mass = 154.32;           // 7 kg
    };
 
-   class OPTRE_M247H_Tripod_Spartan_bag
+   class OPTRE_M247H_Tripod_Spartan_bag: OPTRE_M247H_Tripod_bag
    {
       mass = 154.32;           // 7 kg
    };

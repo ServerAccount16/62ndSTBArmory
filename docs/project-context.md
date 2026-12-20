@@ -2,6 +2,16 @@
 
 Last updated: 2026-12-20. This repository is being reworked incrementally, with a new chat expected per task. Read AGENTS.md and inspect current files/status before editing; these notes are a handoff, not authorization to begin deferred work.
 
+## Local cleanup build (2026-12-20)
+
+The Munitions pod now supplies 15 TCP_24Rnd_127x30_Mag magazines. Verified the 24-round ball class in installed TCP weapons.pbo (Ammo/127x30/Ball) and its use by the M6J. Pod visuals, offsets and other cargo are unchanged.
+
+Arma3_x64_2026-12-20_00-22-00.rpt reported six M247H bag and three optic base-class changes. Matched OPTRE gunbag parents and TCP M27RCO EVOSD and M5BSLSV mode inheritance. Both M5BSLSV colors now index their only zero (200 m) at 0. Reviewed all nine M247H carry overrides against OPTRE gunbags and ACE compat. Retained Armory's 12 kg gun (including shielded) and 7 kg tripod across bags and ACE carry weapons. These are existing gameplay choices, not TCP measurements. OPTRE ACE uses 350 mass units for each base carry weapon.
+
+HEMTT 1.24.0 built 29 local PBOs including the pending TRE edits. Verified all PBO checksums, 30 VISR scripts and three audio files against source, 18 optic models against the Contingency inventory, and decoded the pod, weights, optics and HEAA configs. The M41 uses TCP_102_2, launcher lock mask 30 and HEAA mask 18 with airLock 2. Working-tree strict check fails FNL on the binary SnowArsenal.Drifts mission.sqm. Do not append text to it. The packaged mission matched source and decoded successfully. Strict check passed in .hemttout/cleanup-1220/test with all 476 files under addons, include and .hemtt verified identical. No Workshop package changes.
+
+No new gameplay or multiplayer results. All 14 available TRE samples had both speaker settings off and no talker box. Follow [TRE](testing/visr.md#tre-radio-callsigns), [helmet damage](testing/visr.md#helmet-damage) and [flatline](testing/visr.md#squad-flatline) checks with the local build. On next launch check the nine RPT warnings, spawn a fresh Munitions pod, verify M247H bag/ACE weights and test M27RCO switching and both M5BSLSV colors at 200 m. Cycle all three M41 zoom levels on standard and brown launchers, compare HEAA acquisition on a running aircraft versus ground targets, and recheck HEAT.
+
 ## Workshop package prepared (2026-12-20)
 
 Built from main at b1124ad in a clean checkout of the Git index. The upload folder is `.hemttout/workshop-2026-12-20/@62nd STB Armory`. The adjacent `Workshop-changelog.txt` is the plain-text version of the December 20 entry in CHANGELOG.md. No Workshop upload was performed.
@@ -351,6 +361,6 @@ The seven STB_62nd_SupplyPod_* classes retain OPTRE inheritance, inventories, ca
 - Aircraft: leave for a separate substantial rework.
 - Personal equipment: the base Crimson set is complete. Further variants are deferred.
 - Vehicle balance remains deferred. Start fresh with TCP references when requested.
-- Supplies: broader inventory/dependency review remains deferred. Latest game RPT reported missing TCP_24Rnd_127x20_Mag in the Munitions pod; this is separate from the visual/offset fix and has not been repaired.
-- Player balance, statics, weapon carry weights, Arsenal compatibility, main, markers, and music remain for user-directed review. Avoid incidental overhauls.
+- Supplies: broader inventory/dependency review remains deferred. Munitions magazine corrected locally, awaiting in-game confirmation.
+- Player balance, statics, Arsenal compatibility, main, markers, and music remain for user-directed review. Avoid incidental overhauls.
 - Separate M41 HEAA variant is built and its packaged config verified; in-game acceptance remains pending.

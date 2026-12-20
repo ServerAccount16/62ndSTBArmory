@@ -18,7 +18,7 @@ family for now. Prefer verified TCP balance references and use vanilla for unmat
 - `62stb_equipment` adds a crimson ECH55D helmet with blue visor and M43D ODST 4 vest, with four local color textures and hidden depolarized, UGPS and TACPAD variants. Depends on TCP ECH55D, M43D and M43A. The base set uses Dark Maroon (#3C0008) and appears under Crimson in Arsenal. Additional armor designs are planned for later. Historical configs remain in `docs/reference/personal_equipment`.
 - `62stb_aircraft`: 62nd aircraft classes, aircraft textures, weapons,
   magazines, ammo config includes, and HMD/HUD includes.
-- `62stb_supplies`: supply pod classes and Pelican supply drop module entries.
+- `62stb_supplies`: supply pod classes and Pelican supply drop module entries. The Munitions pod includes 15 TCP M6J magazines (`TCP_24Rnd_127x30_Mag`).
 - `62stb_markers`: custom map marker classes and marker assets.
 - `62stb_music`: custom music classes and OGG assets.
 
@@ -53,8 +53,7 @@ family for now. Prefer verified TCP balance references and use vanilla for unmat
 - `62stb_balance_ammo`: ammunition balance patches.
 - OPTRE car and vehicle weapon experiments were discarded. Any future rebuild starts from scratch.
 - TACPAD is archived on `codex/tacpad-fit8` and excluded from the main build.
-- `62stb_balance_weapons`: weapon-side balance patches, including M247H carry
-  weight balance.
+- `62stb_balance_weapons` retains OPTRE M247H bag inheritance and sets matching bag and ACE carry masses for the gun (12 kg with or without shield) and tripod (7 kg).
 - `62stb_balance_statics`: static turret durability/placeable turret patches.
 - `62stb_balance_player`: player stamina/fatigue balance patches.
 

@@ -64,7 +64,7 @@ class CfgVehicles
       class _xx_TCP_1Rnd_12Gauge_Shell_Pellets { magazine = "TCP_1Rnd_12Gauge_Shell_Pellets"; count = 20; };
       class _xx_TCP_1Rnd_12Gauge_Shell_Slug { magazine = "TCP_1Rnd_12Gauge_Shell_Slug"; count = 20; };
       class _xx_TCP_12Rnd_127x30_46_Mag { magazine = "TCP_12Rnd_127x30_46_Mag"; count = 15; };
-      class _xx_TCP_24Rnd_127x20_Mag { magazine = "TCP_24Rnd_127x20_Mag"; count = 15; };
+      class _xx_TCP_24Rnd_127x30_Mag { magazine = "TCP_24Rnd_127x30_Mag"; count = 15; };
       class _xx_TCP_60Rnd_5x23_Mag { magazine = "TCP_60Rnd_5x23_Mag"; count = 10; };
       class _xx_TCP_20Rnd_65x48_Mag { magazine = "TCP_20Rnd_65x48_Mag"; count = 10; };
       class _xx_TCP_32Rnd_762x51_Mag { magazine = "TCP_32Rnd_762x51_Mag"; count = 40; };

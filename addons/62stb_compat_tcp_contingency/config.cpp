@@ -39,7 +39,7 @@ class CfgWeapons
 {
     class InventoryOpticsItem_Base_F;
     class ItemCore;
-    class OpticsModes;
+    class TCP_OpticsMode_Base_2D;
     class TCP_OpticsMode_Base_Irons;
 
     //--------------------------------------------------------------------
@@ -258,7 +258,7 @@ class CfgWeapons
             class OpticsModes
             {
                 class Irons: TCP_OpticsMode_Base_Irons {};
-                class EVOSD
+                class EVOSD: TCP_OpticsMode_Base_2D
                 {
                     opticsID = 1;
                     useModelOptics = 1;
@@ -294,9 +294,9 @@ class CfgWeapons
             mass = 2;
             opticType = 1;
             optics = 1;
-            class OpticsModes: OpticsModes
+            class OpticsModes
             {
-                class M5BSLSV
+                class M5BSLSV: TCP_OpticsMode_Base_3D
                 {
                     opticsID = 1;
                     useModelOptics = 0;
@@ -310,7 +310,7 @@ class CfgWeapons
                     memoryPointCamera = "eye";
                     visionMode[] = {"Normal", "NVG"};
                     discreteDistance[] = {200};
-                    discreteDistanceInitIndex = 1;
+                    discreteDistanceInitIndex = 0;
                     distanceZoomMin = 200;
                     distanceZoomMax = 200;
                     distanceZoominit = 00;
@@ -349,7 +349,7 @@ class CfgWeapons
             optics = 1;
             class OpticsModes: OpticsModes
             {
-                class M5BSLSV
+                class M5BSLSV: TCP_OpticsMode_Base_3D
                 {
                     opticsID = 1;
                     useModelOptics = 0;
@@ -363,7 +363,7 @@ class CfgWeapons
                     memoryPointCamera = "eye";
                     visionMode[] = {"Normal", "NVG"};
                     discreteDistance[] = {200};
-                    discreteDistanceInitIndex = 1;
+                    discreteDistanceInitIndex = 0;
                     distanceZoomMin = 200;
                     distanceZoomMax = 200;
                     distanceZoominit = 00;
