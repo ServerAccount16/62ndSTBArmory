@@ -1,5 +1,31 @@
 # 62nd STB Armory
 
+## December 20, 2026
+
+### Setup
+
+- Remove the standalone TCPxContingency Patch from your preset. Keep The Cole Protocol, Contingency - OPTRE Expansion and CBA enabled for the integrated optics.
+- For automatic helmet detection, turn on ACE Hearing > Enable Combat Deafness and restart the mission.
+- Run the same Armory version on the server, players and headless clients so VISR can register hits from AI.
+
+### Equipment and weapons
+
+- Added the 62nd ECH55D helmet with blue visor and M43D ODST vest in black and dark maroon. Search for **Crimson** in Arsenal.
+- Integrated Contingency scope displays and SmartLink support for 15 TCP optics and the M41 launcher.
+- Added Page Up and Page Down ranging for TCP M319 iron sights at 50, 75, 100, 150, 200, 300 and 400 m. The default remains 100 m.
+- Added built-in ACE electronic hearing protection to CH43A, ECH35J, ECH43A and ECH55D helmets. Ambient sound stays at full volume. BJ ACE Active Headphones can automatically reduce loud sounds when installed.
+- Updated 37 non-Spartan OPTRE weapon bags, tripods and folded components to use black TCP EM39 Patrol hardcases. The 12 standalone bags and three deployable tripods have 6.35 kg of storage each. Folded components retain their previous capacity.
+
+### VISR and Arsenal
+
+- Direct helmet hits can temporarily disrupt individual HUD elements. Adjust severity, duration, affected displays and visual intensity in Addon Options. Armor and medical damage are unchanged.
+- Added squad KIA notices and a three-note alert for player and AI deaths. Set Flatline volume to zero to keep only the visual notice.
+- Restored the Snow Arsenal mission file used by the ACE Arsenal main-menu shortcut.
+
+### Known issue
+
+- ACE may return an M2 and tripod instead of the original bags when dismantling an OPTRE weapon. This also occurs with the Armory disabled.
+
 ## December 17, 2026
 
 This update covers changes since the August 22 Warthog intercom patch (`0b037ca`).

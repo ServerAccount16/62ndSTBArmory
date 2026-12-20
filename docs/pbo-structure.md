@@ -42,7 +42,7 @@ family for now. Prefer verified TCP balance references and use vanilla for unmat
 
 - `62stb_compat_foundries_supply_pods`: applies the same offset after the UNSC Foundries `Splits` Pelican menu loader. Requires the TCP pod adapter and `Splits_Functions`; skipped when dependencies are absent. The offset helper records one `STB supply pods: adjusted ...` RPT entry per load for in-game verification.
 
-- `62stb_compat_ace_arsenal`: ACE Arsenal main-menu mission redirect.
+- `62stb_compat_ace_arsenal`: ACE Arsenal main-menu mission redirect. The December 20 package restores the original binary Snow Arsenal mission. HEMTT decoded the packaged mission successfully.
 - `62stb_compat_tcp_arsenal`: TCP menu hook that reuses the arsenal redirect.
 - `62stb_compat_tcp_ace_explosives`: TCP explosive placement and triggers through ACE, plus carry-weight overrides: M168 5 kg, M243 1 kg, M250 1.5 kg, M725 2 kg, Type-14 0.75 kg. All are gameplay estimates informed by the user's TCP model-size comparison. Rationale and validation are in project-context.md.
 - `62stb_compat_tcp_ace_huntir`: ACE HuntIR compatibility for TCP magazine wells.

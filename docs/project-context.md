@@ -2,6 +2,12 @@
 
 Last updated: 2026-12-20. This repository is being reworked incrementally, with a new chat expected per task. Read AGENTS.md and inspect current files/status before editing; these notes are a handoff, not authorization to begin deferred work.
 
+## Workshop package prepared (2026-12-20)
+
+Built from main at b1124ad in a clean checkout of the Git index. The upload folder is `.hemttout/workshop-2026-12-20/@62nd STB Armory`. The adjacent `Workshop-changelog.txt` is the plain-text version of the December 20 entry in CHANGELOG.md. No Workshop upload was performed.
+
+Compared against the installed December 17 Workshop files. The package adds five PBOs and includes the restored Arsenal mission, VISR helmet impacts and squad flatline. Helmet impacts appeared in the earlier notes but were absent from the installed VISR PBO. The pending TRE retest scripts and local development tools are excluded. Strict HEMTT check and build passed with the usual update, wiki and Arma 3 Tools messages. Verified all 29 PBO checksums and decoded the packaged mission. No fresh in-game or multiplayer test.
+
 ## TCP and Contingency optics (2026-12-20)
 
 Integrated Weber's local TCPxContingency_Patch into `62stb_compat_tcp_contingency`. Its standalone build matches the installed `tccp_core.pbo` config. The Armory keeps the original patch ID, so disable the separate TCPxContingency Patch when loading this build. Keep The Cole Protocol, Contingency - OPTRE Expansion and CBA loaded to use these optics. Missing dependencies skip this addon.
@@ -343,7 +349,7 @@ The seven STB_62nd_SupplyPod_* classes retain OPTRE inheritance, inventories, ca
 - cTab research (2026-12-09; source inspection only): installed `@Ctab Devastator Edition` (Workshop 2189592034) was unpacked with HEMTT into `.hemttout/ctab_research`. `functions/fn_updateLists.sqf` includes own-group members carrying `ItemcTab`, `ItemAndroid`, or `ItemMicroDAGR`; other groups require at least one tablet/Android carrier and get one group marker. `fn_drawBftMarkers.sqf` also rejects individual markers outside the viewer's group. `fn_checkGear.sqf` checks inventory, assigned items and goggles; no ACE MicroDAGR alias or show-all CBA setting was found in this installed edition. Current faction loadouts already include cTab's `ItemMicroDAGR`. Showing all friendly players individually regardless of gear is feasible through a separate compatibility addon adjusting list construction and drawing while preserving cTab side/encryption filtering. No gameplay changes, build, or in-game testing performed for this research. Newer jetelain/cTab documentation describes ACE MicroDAGR support, which must not be assumed present in Devastator Edition. Addon inventory unchanged.
 
 - Aircraft: leave for a separate substantial rework.
-- Personal equipment: rebuild later, using historical configs only as references.
+- Personal equipment: the base Crimson set is complete. Further variants are deferred.
 - Vehicle balance remains deferred. Start fresh with TCP references when requested.
 - Supplies: broader inventory/dependency review remains deferred. Latest game RPT reported missing TCP_24Rnd_127x20_Mag in the Munitions pod; this is separate from the visual/offset fix and has not been repaired.
 - Player balance, statics, weapon carry weights, Arsenal compatibility, main, markers, and music remain for user-directed review. Avoid incidental overhauls.
