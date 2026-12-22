@@ -1,74 +1,120 @@
-Speshal Core
-https://steamcommunity.com/sharedfiles/filedetails/?id=3283642267&searchtext=
+62nd STB Armory | Main V1 | 22 December 2026
 
-Animate - Rewrite
+14 Workshop items, 44 unchanged third-party PBOs
+Use this list only with the combined V1 Armory. Disable these standalone
+copies when loading it. Keep UNSC Infirmary and Walk Fix enabled separately.
+The 93-entry preset includes Armory once. The local test uses 92 Workshop
+entries plus one local Armory folder. Workshop publication is pending.
+
+The ordinary 29-PBO HEMTT build does not include these files.
+See tools/v1/README.md for staging and docs/reference/former-aux-mods.txt
+for the historical list. Preserve the upstream licenses with the package.
+
+62nd STB Armory V1 | Third-party credits
+
+Original active PBOs unchanged. Original authors retain their rights.
+TSP permits linked redistribution for noncommercial Arma use.
+APL-SA components remain under the Arma Public License Share Alike.
+https://www.bohemia.net/community/licenses/arma-public-license-share-alike
+See external_licenses/1889104923/LICENSE for the license text.
+
+Speshal Core by TheSpeshalPlatoon (ooga booga, ASmallDinosaur) (TSP)
+https://steamcommunity.com/sharedfiles/filedetails/?id=3283642267
+Workshop metadata timestamp 5250998159954137655
+   tsp_core.pbo
+
+Animate - Rewrite by TheSpeshalPlatoon (HotchSublime, Beviin CT-6269, ooga booga, ASmallDinosaur, Dutchonidas, Varii, GreenGoose, Copenhagen0615) (TSP)
 https://steamcommunity.com/sharedfiles/filedetails/?id=3283612524
- 
-Breach - Rewrite
+Workshop metadata timestamp 5251010308652778985
+   tsp_animate.pbo
+   tsp_animate_ace.pbo
+   tsp_animate_aim.pbo
+   tsp_animate_butt.pbo
+   tsp_animate_loose.pbo
+   tsp_animate_retro.pbo
+   tsp_animate_swim.pbo
+   tsp_animate_viper.pbo
+   tsp_animate_walk.pbo
+
+Breach - Rewrite by TheSpeshalPlatoon (Beviin CT-6269, ooga booga, ASmallDinosaur, GreenGoose, DimiDerevo, Copenhagen0615) (TSP)
 https://steamcommunity.com/sharedfiles/filedetails/?id=3283645995
+Workshop metadata timestamp 5251010310297520881
+   tsp_breach.pbo
+   tsp_breach_block.pbo
+   tsp_breach_cup.pbo
+   tsp_breach_dip.pbo
+   tsp_breach_linear.pbo
+   tsp_breach_package.pbo
+   tsp_breach_popper.pbo
+   tsp_breach_rhsafrf.pbo
+   tsp_breach_rhsgref.pbo
+   tsp_breach_rhssaf.pbo
+   tsp_breach_rhsusaf.pbo
+   tsp_breach_shock.pbo
+   tsp_breach_silhouette.pbo
+   tsp_breach_stick.pbo
+   tsp_flashbang.pbo
 
-Animate - Radio
+Animate - Radio by TheSpeshalPlatoon (ooga booga, ASmallDinosaur) (TSP)
 https://steamcommunity.com/sharedfiles/filedetails/?id=3283635033
+Workshop metadata timestamp 5251010309446662874
+   tsp_animate_radio.pbo
 
-AI Cannot See Small Drones
-https://steamcommunity.com/sharedfiles/filedetails/?id=2947745583
-
-AI Helicopter Decelerate No Climbing
-https://steamcommunity.com/sharedfiles/filedetails/?id=3496308284
-
-Ctab Devastator Edition
-https://steamcommunity.com/sharedfiles/filedetails/?id=2189592034
-
-Dismount Loop & Run Over Prevention System
+Dismount Loop  & Run Over Prevention System by AtlasActual (APL-SA)
 https://steamcommunity.com/sharedfiles/filedetails/?id=3656397343
+Workshop metadata timestamp 5250997795575338854
+   dps.pbo
 
-Gruppe Adler Trenches
-https://steamcommunity.com/sharedfiles/filedetails/?id=1224892496&searchtext=Gruppe+adler
+Ladder Tweak Remastered by POLPOX (APL-SA)
+https://steamcommunity.com/sharedfiles/filedetails/?id=2969350304
+Workshop metadata timestamp 5249882317539099380
+   PLP_LadderTweakRemastered.pbo
 
-Prone with Launcher ['2025' Update]
-https://steamcommunity.com/sharedfiles/filedetails/?id=2601465862
+Freestyles Crash Landing by Freestyle (APL-SA)
+https://steamcommunity.com/sharedfiles/filedetails/?id=2231150238
+Workshop metadata timestamp 5249102419119013227
+   fscl_main.pbo
 
-No More Aircraft Bouncing
-https://steamcommunity.com/sharedfiles/filedetails/?id=1770265310&searchtext=no+more+aircraft+bounce
+Brush Clearing by Ampersand and contributors (APL-SA)
+https://steamcommunity.com/sharedfiles/filedetails/?id=1889104923
+Workshop metadata timestamp 5249989454202214315
+   abc_main.pbo
 
-Ladder Tweak Remastered
-https://steamcommunity.com/sharedfiles/filedetails/?id=2969350304&searchtext=ladder+tweak
-
-Freestyles Crash Landing
-https://steamcommunity.com/sharedfiles/filedetails/?id=2231150238&searchtext=freestyles+crash
-
-Brush Clearing
-https://steamcommunity.com/sharedfiles/filedetails/?id=1889104923&searchtext=brush+clearing
-
-1 Troop Retention Lanyards
-https://steamcommunity.com/sharedfiles/filedetails/?id=3164316521
-
-ACE Moaning
-https://steamcommunity.com/sharedfiles/filedetails/?id=3024549278
-
-TSP Animate Rewrite - Walk Fix
-https://steamcommunity.com/sharedfiles/filedetails/?id=3487944904
-
-Markersplus
-https://steamcommunity.com/sharedfiles/filedetails/?id=3364990415
-
-EVEN Better Inventory (EBI)
-https://steamcommunity.com/sharedfiles/filedetails/?id=3739421199
-
-Immersive Voices PLUS (Modified)
-https://steamcommunity.com/sharedfiles/filedetails/?id=3444518126
-
-WMO - Walkable Moving Objects
-https://steamcommunity.com/sharedfiles/filedetails/?id=925018569
-
-CH View Distance
-https://steamcommunity.com/sharedfiles/filedetails/?id=837729515
-
-Add & Remove Map Labels
+Add & Remove Map Labels by Reeveli (APL-SA)
 https://steamcommunity.com/sharedfiles/filedetails/?id=3110642448
+Workshop metadata timestamp 5250193791897766546
+   Reeveli_locations_legacy.pbo
+   Rev_locations.pbo
 
-Kimi's HMDs
-https://steamcommunity.com/sharedfiles/filedetails/?id=312724602
+Zeus Subtitles & Title by Sugar Man (Author permits repacks)
+https://steamcommunity.com/sharedfiles/filedetails/?id=3839476250
+Workshop metadata timestamp 5250988515798628463
+   zeus_subs.pbo
 
-Realistic Underwear Replacement
-https://steamcommunity.com/sharedfiles/filedetails/?id=3391443819&searchtext=Underwear
+Air Defenses PLUS by Phenosi (APL-SA)
+https://steamcommunity.com/sharedfiles/filedetails/?id=3806119874
+Workshop metadata timestamp 5251004508714219351
+   PHEN_ADP.pbo
+   PHEN_ADP_ACE.pbo
+   PHEN_ADP_OPTRE.pbo
+   PHEN_ADP_OPTRE_FC.pbo
+
+[UM] ACE Medical Additions by Diwako, Phenosi & Hakzar (APL-SA)
+https://steamcommunity.com/sharedfiles/filedetails/?id=3759398218
+Workshop metadata timestamp 5250990421311881030
+   UM_AceMedicalAdditions.pbo
+
+TLB - Interactions by TLB MilSim (APL-ND, unchanged, noncommercial Arma use only)
+https://steamcommunity.com/sharedfiles/filedetails/?id=3801718055
+Workshop metadata timestamp 5250943804938739307
+   tlbi_defusal.pbo
+   tlbi_lockpick.pbo
+   tlbi_lockpick_items.pbo
+   tlbi_main.pbo
+   tlbi_vehicle.pbo
+
+Improved Craters by Havoc (MIT, see external_licenses/2886141254/LICENSE)
+https://steamcommunity.com/sharedfiles/filedetails/?id=2886141254
+Workshop metadata timestamp 5249722173247755580
+https://github.com/havoc-workshop/improved-craters/blob/main/LICENSE
+   improvedcraters.pbo

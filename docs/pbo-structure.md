@@ -4,6 +4,12 @@ This repo keeps one buildable PBO per direct child folder in `addons/`.
 The AFL components are intentionally left as their own existing component
 family for now. Prefer verified TCP balance references and use vanilla for unmatched roles.
 
+## Main V1 staging
+
+The agreed 93-mod preset counts Armory once. The [current list](../foldedMods.txt) identifies the upstream files separately from the source addons below.
+
+The [V1 staging tool](../tools/v1/README.md) adds 44 intact third-party PBOs from 14 Workshop items to a separate copy of the 29-PBO build. The resulting 73 PBOs include no replacements. Air Defenses PLUS (4), UM ACE Medical Additions (1), TLB Interactions (5) and Improved Craters (1) account for the second pass. UNSC Infirmary remains standalone. See the [standalone audit](main-v1-audit.md). Credits.txt in the staged mod maps files to upstream authors and Workshop IDs. Regular HEMTT builds and pbo_include remain unchanged.
+
 ## Core
 
 - `62stb_main`: shared 62nd STB metadata, faction/editor categories, editor

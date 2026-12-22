@@ -1,6 +1,20 @@
 # Project context
 
-Last updated: 2026-12-20. This repository is being reworked incrementally, with a new chat expected per task. Read AGENTS.md and inspect current files/status before editing; these notes are a handoff, not authorization to begin deferred work.
+Last updated: 2026-12-22. This repository is being reworked incrementally, with a new chat expected per task. Read AGENTS.md and inspect current files/status before editing; these notes are a handoff, not authorization to begin deferred work.
+
+## Main V1 scope settled (2026-12-22)
+
+The unit accepted 93 mods for V1. Consolidation is complete. Keep UNSC Infirmary and Walk Fix external. Further folds and replacements are deferred. See [current contents](../foldedMods.txt) and the [historical list](reference/former-aux-mods.txt). The counts below describe separate test stages. The 97-entry package is retained for rollback. Multiplayer testing and Workshop publication remain open.
+
+## Main V1 second consolidation (2026-12-22)
+
+Use .hemttout/main-v1/fold14 for this test. The 93-entry Workshop release preset and 92-entry local preset retain UNSC Infirmary externally. Staged four additional mods from the installed Workshop alongside the prior isolated HEMTT build. Verified hashes, preset IDs and order, 73 PBOs and no prefix overlaps with remaining subscriptions. No fresh HEMTT compilation, signature verification, gameplay, multiplayer or upload. Prior package retained below for rollback. See [standalone audit](main-v1-audit.md) for 65 small subscriptions and signing gaps.
+
+## Main V1 local consolidation (2026-12-22)
+
+Fold existing mods before replacing any. The supplied Main V0 HTML already omitted the five planned exclusions and Hard Entry. Staged ten unchanged integrations using [V1 staging](../tools/v1/README.md). The 97-entry release preset requires a matching Armory update. Use the 96-entry local preset with the staged mod instead. Walk Fix remains standalone.
+
+Isolated HEMTT build of the working tree including pending VISR changes succeeded. Checked copied hashes, preset IDs and order, and PBO prefixes against the installed remaining mods. No Launcher, gameplay, signature validation, dedicated server test or upload. Test files live under .hemttout/main-v1/test. Keep ordinary builds and Workshop subscriptions separate.
 
 ## Local cleanup build (2026-12-20)
 
@@ -183,8 +197,8 @@ The [ODST immersion roadmap](immersion-roadmap.md) records feature preferences, 
 - Git origin: https://github.com/ServerAccount16/62ndSTBArmory.git
 - Workshop: F:\SteamLibrary\steamapps\common\Arma 3\!Workshop
 - Game logs: C:\Users\ryan\AppData\Local\Arma 3\*.rpt
-- See pbo-structure.md for the 24 current addon folders (19 STB, five AFL).
-- The M41 HEAA addition, FactionForge integration, revised explosive masses and supporting TCP compatibility split are grouped in the commit titled "Add M41 HEAA, integrate 62nd faction, and revise explosive masses". Supply-pod adapters, documented cleanup/removals, historical equipment references and project conventions are grouped in the following commit titled "Add TCP supply pod adapters and complete Armory cleanup". The separate Arsenal mission.sqm and foldedMods.txt edits remain uncommitted; preserve them.
+- See pbo-structure.md for the 29 current addon folders (24 STB, five AFL).
+- The M41 HEAA addition, FactionForge integration, revised explosive masses and supporting TCP compatibility split are grouped in the commit titled "Add M41 HEAA, integrate 62nd faction, and revise explosive masses". Supply-pod adapters, documented cleanup/removals, historical equipment references and project conventions are grouped in the following commit titled "Add TCP supply pod adapters and complete Armory cleanup". See the V1 notes above for the current folded list.
 - Git may report sandbox ownership mismatch. Use a per-command safe.directory override for this checkout, rather than changing global Git settings.
 
 ## VISR recorded power cues (2026-12-17)
@@ -335,7 +349,7 @@ The seven STB_62nd_SupplyPod_* classes retain OPTRE inheritance, inventories, ca
 - TACPAD native wrist display pass 3 and development scripts are parked on `codex/tacpad-fit8` at `be1bdef`. The raised screen rendered beside the original. Keep it off main. The branch includes test notes and the proposal for using the existing bezel.
 - Discarded both untracked OPTRE car armor and shared vehicle weapon addons, the diagnostic script and local test outputs. Rebuild from scratch if revisited. Earlier experiments used lighter Warthog and Mongoose hulls (80 and 30 vs TCP 200), separate wheel protection and TCP-derived LAAG, Gauss and AT ammunition. The difference in chassis protection was unresolved. Shared magazine changes also affected aircraft. No values were accepted in game.
 - Strict HEMTT check and build passed after removal (36 configs, 91 SQF, 25 PBOs). Confirmed no TACPAD or discarded balance PBOs and no TFAR strings in the extracted faction. Update lookup, bundled wiki fallback and Arma Tools detection warnings persisted. In-game testing without TFAR remains pending.
-- Preserve the local Snow Arsenal mission as a foundation for a later change of scenario. The local foldedMods.txt is intentionally empty.
+- Preserve the local Snow Arsenal mission as a foundation for a later change of scenario. The historical Aux list is now archived in docs/reference/former-aux-mods.txt.
 
 ## Build and testing
 

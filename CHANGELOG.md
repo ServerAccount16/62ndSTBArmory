@@ -1,5 +1,11 @@
 # 62nd STB Armory
 
+## December 22, 2026 (local V1 staging)
+
+- Settled on 93 mods including Armory, down from 107 in the supplied V0 export. The [14 bundled items](foldedMods.txt) contribute 44 unchanged PBOs.
+- Kept UNSC Infirmary and Walk Fix standalone. Use the [local testing instructions](tools/v1/README.md) until the combined Workshop package is published.
+- Checked file hashes, preset membership and order, and PBO prefixes. Gameplay, multiplayer and server signature checks remain pending.
+
 ## December 20, 2026
 
 ### Setup
