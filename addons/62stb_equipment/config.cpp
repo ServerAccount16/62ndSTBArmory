@@ -14,6 +14,16 @@ class CfgPatches
         weapons[] = {
             "STB_H_ECH55D_Crimson_Blue",
             "STB_V_M43D_ODST_4_Crimson",
+            "STB_H_ECH55D_Corpsman_Blue",
+            "STB_V_M43D_ODST_4_Corpsman",
+            "STB_H_ECH55D_Enlisted1_Blue",
+            "STB_V_M43D_ODST_4_Enlisted1",
+            "STB_H_ECH55D_Enlisted2_Blue",
+            "STB_V_M43D_ODST_4_Enlisted2",
+            "STB_H_ECH55D_Enlisted3_Blue",
+            "STB_V_M43D_ODST_4_Enlisted3",
+            "STB_H_ECH55D_Enlisted4_Blue",
+            "STB_V_M43D_ODST_4_Enlisted4",
             "STB_H_ECH55D_Woodland08_Blue",
             "STB_V_M43D_ODST_4_Woodland08",
             "STB_U_Woodland08",
@@ -42,14 +52,14 @@ class CfgPatches
 #define TCP_DECALS "\TCP\characters\BLUFOR\UNSC\Army\Vests\M43A\data\camo\white\vest_M43_DecalSheet_CA.paa"
 #define CRIMSON_HELMET \
     author = "62nd STB"; \
-    displayName = "[62nd] ECH55/D (Crimson, Blue Visor)"; \
+    displayName = "[62nd] ECH55/D (NCO, Blue Visor)"; \
     TCP_visrClasses[] = {"STB_H_ECH55D_Crimson_Blue", "STB_H_ECH55D_Crimson_Blue_DP"}
 
 // TCP appends the assigned wrist device to baseEquipment on a gear change.
 // Keep the parent GPS triggers and point each variant back to our vest.
 #define CRIMSON_VEST \
     author = "62nd STB"; \
-    displayName = "[62nd] M43/D ODST (Crimson, Gauntlets)"; \
+    displayName = "[62nd] M43/D ODST (NCO, Gauntlets)"; \
     class TCP_equipmentTypes: TCP_equipmentTypes \
     { \
         baseEquipment = "STB_V_M43D_ODST_4_Crimson"; \
@@ -248,6 +258,8 @@ class CfgWeapons
         CRIMSON_VEST;
         ace_arsenal_uniqueBase = "STB_V_M43D_ODST_4_Crimson";
     };
+    #include "corpsman.hpp"
+    #include "enlisted.hpp"
     #include "woodland.hpp"
     #include "arid.hpp"
     #include "arctic.hpp"

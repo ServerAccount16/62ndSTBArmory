@@ -2,11 +2,39 @@
 
 Last updated: 2026-12-22. This repository is being reworked incrementally, with a new chat expected per task. Read AGENTS.md and inspect current files/status before editing; these notes are a handoff, not authorization to begin deferred work.
 
+## Unit logo
+
+Use the [original 62nd Shock Troop Battalion logo](reference/62nd-stb-logo.png) as the source for future unit branding and armor insignia. Keep the supplied PNG unchanged.
+
+## Enlisted 1–4
+
+The four ECH55/D and M43/D sets follow the supplied pairs in order. They use the current Crimson pigment, shoulders and thigh plates with stock TCP black fabric. Enlisted 1 uses a wide crimson center plate with graphite outer panels. All four chests and helmets are in `62stb_equipment/data/enlisted`. See [Eden checks](testing/equipment.md#eden) and [texture comparison](../exports/Enlisted/lineup.png).
+
+Strict HEMTT checks passed for both addons. All 74 main build PBO checksums passed with the usual environment and mission warnings. Only equipment and TCP ACEAX changed. Packed checks verified each finish against Crimson across seven visors and 61 vest layouts, including hidden states, texture paths and selector labels. The Enlisted 1 chest revision changed only the chest texture path across 61 vest layouts and 30 hidden states. All existing textures and other packed definitions were unchanged. In-game appearance and controls await review.
+
+## NCO
+
+The original Crimson finish is now the only NCO option. Keep its original textures, Crimson classnames and STB_Crimson ACEAX key for saved loadouts. The separate striped NCO set and its shoulder map were removed. Loadouts using the retired _NCO classes need the corresponding _Crimson items. Both NCO and Crimson work in the Eden preview. The Corpsman stripe and Enlisted sets remain unchanged.
+
+Strict HEMTT checks and all 74 main build PBO checksums passed with the usual environment and mission warnings. Only equipment and TCP ACEAX changed. Packed comparison confirmed seven NCO visor colors, 61 vest layouts and unchanged remaining textures and item definitions apart from the base display names. In-game review is pending.
+
+## Corpsman
+
+The separate Corpsman finish uses the current Crimson pigment, off-white helmet and chest stripes, blue medical emblems, asymmetric ODST shoulders and existing Crimson thigh plates. The Eden preview accepts Corpsman or Crimson with the stock TCP black Tac-Shirt. See [equipment checks](testing/equipment.md). Local previews are in exports/Corpsman.
+
+Strict addon checks and the combined build passed with existing environment and mission warnings. Verified all 74 PBO checksums. Only equipment and TCP ACEAX changed. Checked 7 Corpsman visor options and 61 vest layouts against their Crimson equivalents, including hidden transitions. Existing equipment definitions and textures were unchanged. In-game fit, insignia visibility and Arsenal behavior await review.
+
+## Base Crimson color
+
+Replaced the original #3C0008 pigment with the Woodland #2E050A reference. Kept the original v5 helmet and thigh, v4 shoulder and v11 chest masks, black substrate and wear. No extra dirt. Local source replay and texture comparison files are in .hemttout/woodland-lab/crimson-color.
+
+Strict equipment checks and the main build passed with existing environment and mission warnings. Verified 74 PBO checksums. Only the equipment PBO changed. All 60 packed equipment maps matched source, with just the four base Crimson maps changed. The packed config was identical. In-game color review is pending.
+
 ## Personal equipment and ACE Arsenal Extended
 
-The 62nd finishes are Crimson, Woodland, Arid, Arctic, Urban, Jungle, Lunar and Desert. Woodland is the approved revision 15 finish. Keep its original `Woodland08` classnames and `STB_Dusk` option key for saved loadouts. The retired Forest, Splinter and Digital tests are no longer available. The user approved the Woodland and Jungle appearances. Other finishes and live selector behavior still need [in-game checks](testing/equipment.md).
+The 62nd finishes are NCO, Corpsman, Enlisted 1–4, Woodland, Arid, Arctic, Urban, Jungle, Lunar and Desert. Woodland is the approved revision 15 finish. Keep its original `Woodland08` classnames and `STB_Dusk` option key for saved loadouts. The retired Forest, Splinter and Digital tests are no longer available. The user approved the Woodland and Jungle appearances. Other finishes and live selector behavior still need [in-game checks](testing/equipment.md).
 
-The base addon provides blue visors, ODST vests and seven matching uniforms. The optional TCP ACEAX addon inherits stock Black models, protection, equipment behavior and gear info. It adds visor colors, vest layouts and uniform cuts. Crimson uses TCP secondary armor and has no custom uniform. Only display names changed in the cleanup. The Eden preview accepts finish names and defaults to Woodland.
+The base addon provides blue visors, ODST vests and seven matching uniforms. The optional TCP ACEAX addon inherits stock Black models, protection, equipment behavior and gear info. It adds visor colors, vest layouts and uniform cuts. NCO uses TCP secondary armor and has no custom uniform. Only display names changed in the cleanup. The Eden preview accepts finish names and defaults to Woodland.
 
 Both addons passed strict HEMTT checks. The local combined build passed 74 PBO checksum checks, including 30 local and 44 included PBOs. Compared packed configs for 1,328 selectable items, 520 hidden variants and 1,008 uniform bodies with TCP and the previous local build. Verified all 88 textures and unchanged gameplay properties. Existing HEMTT update, wiki, Arma 3 Tools and Snow Arsenal newline warnings remain.
 
@@ -381,7 +409,7 @@ The seven STB_62nd_SupplyPod_* classes retain OPTRE inheritance, inventories, ca
 - cTab research (2026-12-09; source inspection only): installed `@Ctab Devastator Edition` (Workshop 2189592034) was unpacked with HEMTT into `.hemttout/ctab_research`. `functions/fn_updateLists.sqf` includes own-group members carrying `ItemcTab`, `ItemAndroid`, or `ItemMicroDAGR`; other groups require at least one tablet/Android carrier and get one group marker. `fn_drawBftMarkers.sqf` also rejects individual markers outside the viewer's group. `fn_checkGear.sqf` checks inventory, assigned items and goggles; no ACE MicroDAGR alias or show-all CBA setting was found in this installed edition. Current faction loadouts already include cTab's `ItemMicroDAGR`. Showing all friendly players individually regardless of gear is feasible through a separate compatibility addon adjusting list construction and drawing while preserving cTab side/encryption filtering. No gameplay changes, build, or in-game testing performed for this research. Newer jetelain/cTab documentation describes ACE MicroDAGR support, which must not be assumed present in Devastator Edition. Addon inventory unchanged.
 
 - Aircraft: leave for a separate substantial rework.
-- Personal equipment: the base Crimson set is complete. Further variants are deferred.
+- Personal equipment: the base Crimson set is labeled NCO.
 - Vehicle balance remains deferred. Start fresh with TCP references when requested.
 - Supplies: broader inventory/dependency review remains deferred. Munitions magazine corrected locally, awaiting in-game confirmation.
 - Player balance, statics, Arsenal compatibility, main, markers, and music remain for user-directed review. Avoid incidental overhauls.
