@@ -1,4 +1,4 @@
-// Run locally in an Eden single-player preview. Use ["Enlisted"] for all four or ["Enlisted 1"] for one.
+// Run locally in an Eden single-player preview. Use ["Roles"] for all three or ["Enlisted"] for one.
 // Pass [true] to clear the model, including any previous comparison lineup.
 if (!hasInterface || {isMultiplayer} || {isNull player}) exitWith {};
 {
@@ -9,15 +9,16 @@ if (_this isEqualTo [true]) exitWith {};
 
 // Woodland keeps its original suffix so saved loadouts continue to work.
 private _name = _this param [0, "Woodland", [""]];
-private _enlisted = ["Enlisted1", "Enlisted2", "Enlisted3", "Enlisted4"];
+private _roles = ["Crimson", "Corpsman", "Enlisted1"];
 private _suffix = (_name splitString " ") joinString "";
-// NCO keeps the original Crimson loadout IDs.
+// Preserve the original Crimson and Enlisted 1 loadout IDs.
+if (_suffix == "Enlisted") then {_suffix = "Enlisted1"};
 if (_suffix == "NCO") then {_suffix = "Crimson"};
 if (_suffix == "Woodland") then {_suffix = "Woodland08"};
-private _finishes = [[_suffix], _enlisted] select (_suffix == "Enlisted");
+private _finishes = [[_suffix], _roles] select (_suffix == "Roles");
 private _items = configFile >> "CfgWeapons";
 private _kits = _finishes apply {
-    private _suit = if (_x in (["Corpsman", "Crimson"] + _enlisted)) then {
+    private _suit = if (_x in _roles) then {
         "TCP_U_B_CBUU_TacShirt_Full_Gloves_Kneepads_Black"
     } else {
         "STB_U_" + _x
@@ -43,4 +44,4 @@ private _group = createGroup [west,true];
     _unit setUnitLoadout [[],[],[],[_suit,[]],[_vest,[]],[],_helmet,"",[],["","","","","",""]];
     STB_WL_models pushBack _unit;
 } forEach _kits;
-systemChat ([_name, "Enlisted 1 / 2 / 3 / 4"] select (_suffix == "Enlisted"));
+systemChat ([_name, "NCO / Corpsman / Enlisted"] select (_suffix == "Roles"));

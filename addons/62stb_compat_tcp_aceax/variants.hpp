@@ -11,14 +11,11 @@
 #define STB_FINISHES \
     class camo { \
         label = "Finish"; \
-        values[] = {"Black","STB_Crimson","STB_Corpsman","STB_Enlisted1","STB_Enlisted2","STB_Enlisted3","STB_Enlisted4","STB_Dusk","STB_Arid","STB_Arctic","STB_Urban","STB_Jungle","STB_Lunar","STB_Desert"}; \
+        values[] = {"Black","STB_Crimson","STB_Corpsman","STB_Enlisted1","STB_Dusk","STB_Arid","STB_Arctic","STB_Urban","STB_Jungle","STB_Lunar","STB_Desert"}; \
         class Black { label = "Black"; }; \
         class STB_Crimson { label = "62nd NCO"; }; \
         class STB_Corpsman { label = "62nd Corpsman"; }; \
-        class STB_Enlisted1 { label = "62nd Enlisted 1"; }; \
-        class STB_Enlisted2 { label = "62nd Enlisted 2"; }; \
-        class STB_Enlisted3 { label = "62nd Enlisted 3"; }; \
-        class STB_Enlisted4 { label = "62nd Enlisted 4"; }; \
+        class STB_Enlisted1 { label = "62nd Enlisted"; }; \
         STB_CAMO_LABELS \
     };
 

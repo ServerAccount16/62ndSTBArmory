@@ -6,21 +6,17 @@ Last updated: 2026-12-22. This repository is being reworked incrementally, with 
 
 Use the [original 62nd Shock Troop Battalion logo](reference/62nd-stb-logo.png) as the source for future unit branding and armor insignia. Keep the supplied PNG unchanged.
 
-## Enlisted 1–4
+## Role armor
 
-The four ECH55/D and M43/D sets follow the supplied pairs in order. They use the current Crimson pigment, shoulders and thigh plates with stock TCP black fabric. Enlisted 1 uses a wide crimson center plate with graphite outer panels. All four chests and helmets are in `62stb_equipment/data/enlisted`. See [Eden checks](testing/equipment.md#eden) and [texture comparison](../exports/Enlisted/lineup.png).
+NCO keeps the Crimson IDs, center stripe, chest and shoulders. The chin recess uses the original TCP graphite finish. Both recessed helmet side panels are filled crimson. The single Enlisted set keeps Enlisted1 IDs and the Enlisted 1 chest. It uses the wide Enlisted 2 crown cut at the upper brow seam. Enlisted 2–4 items were removed. Reselect Enlisted in affected saves. All seven environmental camos remain. See [Eden checks](testing/equipment.md#eden) and the [texture lineup](../exports/Enlisted/lineup.png).
 
-Strict HEMTT checks passed for both addons. All 74 main build PBO checksums passed with the usual environment and mission warnings. Only equipment and TCP ACEAX changed. Packed checks verified each finish against Crimson across seven visors and 61 vest layouts, including hidden states, texture paths and selector labels. The Enlisted 1 chest revision changed only the chest texture path across 61 vest layouts and 30 hidden states. All existing textures and other packed definitions were unchanged. In-game appearance and controls await review.
-
-## NCO
-
-The original Crimson finish is now the only NCO option. Keep its original textures, Crimson classnames and STB_Crimson ACEAX key for saved loadouts. The separate striped NCO set and its shoulder map were removed. Loadouts using the retired _NCO classes need the corresponding _Crimson items. Both NCO and Crimson work in the Eden preview. The Corpsman stripe and Enlisted sets remain unchanged.
-
-Strict HEMTT checks and all 74 main build PBO checksums passed with the usual environment and mission warnings. Only equipment and TCP ACEAX changed. Packed comparison confirmed seven NCO visor colors, 61 vest layouts and unchanged remaining textures and item definitions apart from the base display names. In-game review is pending.
+Strict checks and all 74 main build PBO checksums passed. Only equipment and TCP ACEAX changed. Packed comparison confirmed the removals and renames, seven visors and 61 vest layouts per role. Only the NCO and Enlisted helmets changed among retained textures. The subsequent chin revision passed the main build. Only the NCO helmet and generated texture headers changed in the equipment PBO. Decoded pixel changes were confined to the chin. In-game review is pending.
 
 ## Corpsman
 
-The separate Corpsman finish uses the current Crimson pigment, off-white helmet and chest stripes, blue medical emblems, asymmetric ODST shoulders and existing Crimson thigh plates. The Eden preview accepts Corpsman or Crimson with the stock TCP black Tac-Shirt. See [equipment checks](testing/equipment.md). Local previews are in exports/Corpsman.
+The [bone-white preview](../exports/Corpsman/preview.png) keeps the caduceus and dark wreath. The Corpsman helmet paint ends at the Enlisted brow seam. The chest emblem moved 28 texture pixels down to clear the rank shown in the user screenshot. The shoulder emblem sits on graphite with the outer bone-white plate preserved. The user screenshot shows the lowered chest emblem between rank and UNSC. The current revision matches the Corpsman outer chest panels to Enlisted graphite and extends crimson beneath the clip tips and around both lower center plate corners on both sets. The main build passed. Only the two chest maps and generated texture headers changed. The stripe and emblem source pixels are unchanged. The user approved the chest changes. A separate in-game edge check was not reported.
+
+The separate Corpsman finish uses the current Crimson pigment, bone-white helmet and chest stripes, crimson medical emblems, asymmetric ODST shoulders and existing Crimson thigh plates. The Eden preview accepts Corpsman or Crimson with the stock TCP black Tac-Shirt. See [equipment checks](testing/equipment.md). Local previews are in exports/Corpsman.
 
 Strict addon checks and the combined build passed with existing environment and mission warnings. Verified all 74 PBO checksums. Only equipment and TCP ACEAX changed. Checked 7 Corpsman visor options and 61 vest layouts against their Crimson equivalents, including hidden transitions. Existing equipment definitions and textures were unchanged. In-game fit, insignia visibility and Arsenal behavior await review.
 
@@ -32,7 +28,7 @@ Strict equipment checks and the main build passed with existing environment and 
 
 ## Personal equipment and ACE Arsenal Extended
 
-The 62nd finishes are NCO, Corpsman, Enlisted 1–4, Woodland, Arid, Arctic, Urban, Jungle, Lunar and Desert. Woodland is the approved revision 15 finish. Keep its original `Woodland08` classnames and `STB_Dusk` option key for saved loadouts. The retired Forest, Splinter and Digital tests are no longer available. The user approved the Woodland and Jungle appearances. Other finishes and live selector behavior still need [in-game checks](testing/equipment.md).
+The 62nd finishes are NCO, Corpsman, Enlisted, Woodland, Arid, Arctic, Urban, Jungle, Lunar and Desert. Woodland is the approved revision 15 finish. Keep its original `Woodland08` classnames and `STB_Dusk` option key for saved loadouts. The retired Forest, Splinter and Digital tests are no longer available. The user approved the Woodland and Jungle appearances. Other finishes and live selector behavior still need [in-game checks](testing/equipment.md).
 
 The base addon provides blue visors, ODST vests and seven matching uniforms. The optional TCP ACEAX addon inherits stock Black models, protection, equipment behavior and gear info. It adds visor colors, vest layouts and uniform cuts. NCO uses TCP secondary armor and has no custom uniform. Only display names changed in the cleanup. The Eden preview accepts finish names and defaults to Woodland.
 
