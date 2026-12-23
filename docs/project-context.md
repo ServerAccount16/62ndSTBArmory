@@ -2,6 +2,14 @@
 
 Last updated: 2026-12-22. This repository is being reworked incrementally, with a new chat expected per task. Read AGENTS.md and inspect current files/status before editing; these notes are a handoff, not authorization to begin deferred work.
 
+## Personal equipment and ACE Arsenal Extended
+
+The 62nd finishes are Crimson, Woodland, Arid, Arctic, Urban, Jungle, Lunar and Desert. Woodland is the approved revision 15 finish. Keep its original `Woodland08` classnames and `STB_Dusk` option key for saved loadouts. The retired Forest, Splinter and Digital tests are no longer available. The user approved the Woodland and Jungle appearances. Other finishes and live selector behavior still need [in-game checks](testing/equipment.md).
+
+The base addon provides blue visors, ODST vests and seven matching uniforms. The optional TCP ACEAX addon inherits stock Black models, protection, equipment behavior and gear info. It adds visor colors, vest layouts and uniform cuts. Crimson uses TCP secondary armor and has no custom uniform. Only display names changed in the cleanup. The Eden preview accepts finish names and defaults to Woodland.
+
+Both addons passed strict HEMTT checks. The local combined build passed 74 PBO checksum checks, including 30 local and 44 included PBOs. Compared packed configs for 1,328 selectable items, 520 hidden variants and 1,008 uniform bodies with TCP and the previous local build. Verified all 88 textures and unchanged gameplay properties. Existing HEMTT update, wiki, Arma 3 Tools and Snow Arsenal newline warnings remain.
+
 ## Main V1 scope settled (2026-12-22)
 
 The unit accepted 93 mods for V1. Consolidation is complete. Keep UNSC Infirmary and Walk Fix external. Further folds and replacements are deferred. See [current contents](../foldedMods.txt) and the [historical list](reference/former-aux-mods.txt). The counts below describe separate test stages. The 97-entry package is retained for rollback. Multiplayer testing and Workshop publication remain open.

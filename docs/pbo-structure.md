@@ -8,7 +8,7 @@ family for now. Prefer verified TCP balance references and use vanilla for unmat
 
 The agreed 93-mod preset counts Armory once. The [current list](../foldedMods.txt) identifies the upstream files separately from the source addons below.
 
-The [V1 staging tool](../tools/v1/README.md) adds 44 intact third-party PBOs from 14 Workshop items to a separate copy of the 29-PBO build. The resulting 73 PBOs include no replacements. Air Defenses PLUS (4), UM ACE Medical Additions (1), TLB Interactions (5) and Improved Craters (1) account for the second pass. UNSC Infirmary remains standalone. See the [standalone audit](main-v1-audit.md). Credits.txt in the staged mod maps files to upstream authors and Workshop IDs. Regular HEMTT builds and pbo_include remain unchanged.
+The [V1 staging tool](../tools/v1/README.md) adds 44 intact third-party PBOs from 14 Workshop items to a separate copy of the 30-PBO build. The resulting 74 PBOs include no replacements. Air Defenses PLUS (4), UM ACE Medical Additions (1), TLB Interactions (5) and Improved Craters (1) account for the second pass. UNSC Infirmary remains standalone. See the [standalone audit](main-v1-audit.md). Credits.txt in the staged mod maps files to upstream authors and Workshop IDs. Regular HEMTT builds and pbo_include remain unchanged.
 
 ## Core
 
@@ -21,7 +21,7 @@ The [V1 staging tool](../tools/v1/README.md) adds 44 intact third-party PBOs fro
 
 - `62stb_faction`: FactionForge 62nd faction (28 infantry, 36 vehicle/static entries, 33 groups and flag), local loadout/randomization/identity/pylon scripts and standardized vehicle service names. Preserves `FF_62ND` gameplay classes and exported gear/vehicle dependencies except Advanced Remote Control and TFAR (removed 2026-12-16), including `afl_statusmonitor`; no `STB_main` dependency. The standard Rifle Squad now has eight members with a second rifleman in slot 8. Rifle Squad, Mechanized Rifle Squad, Mechanized Support Squad and each Motorized Reinforcements squad block use SL, medic and TL slots 1, 2 and 5. Naming map and original export data: `docs/reference/faction/`. Built and strictly checked; in-game acceptance pending.
 
-- `62stb_equipment` adds a crimson ECH55D helmet with blue visor and M43D ODST 4 vest, with four local color textures and hidden depolarized, UGPS and TACPAD variants. Depends on TCP ECH55D, M43D and M43A. The base set uses Dark Maroon (#3C0008) and appears under Crimson in Arsenal. Additional armor designs are planned for later. Historical configs remain in `docs/reference/personal_equipment`.
+- `62stb_equipment` provides [Crimson and seven environmental finishes](testing/equipment.md) for TCP ECH55/D helmets and M43/D vests, plus matching CBUU uniforms for the seven camos. Requires TCP ECH55D, M43D, M43A and CBUU. Includes visor, wrist device and sleeve transitions. Historical configs are in `docs/reference/personal_equipment`.
 - `62stb_aircraft`: 62nd aircraft classes, aircraft textures, weapons,
   magazines, ammo config includes, and HMD/HUD includes.
 - `62stb_supplies`: supply pod classes and Pelican supply drop module entries. The Munitions pod includes 15 TCP M6J magazines (`TCP_24Rnd_127x30_Mag`).
@@ -49,6 +49,7 @@ The [V1 staging tool](../tools/v1/README.md) adds 44 intact third-party PBOs fro
 - `62stb_compat_foundries_supply_pods`: applies the same offset after the UNSC Foundries `Splits` Pelican menu loader. Requires the TCP pod adapter and `Splits_Functions`; skipped when dependencies are absent. The offset helper records one `STB supply pods: adjusted ...` RPT entry per load for in-game verification.
 
 - `62stb_compat_ace_arsenal`: ACE Arsenal main-menu mission redirect. The December 20 package restores the original binary Snow Arsenal mission. HEMTT decoded the packaged mission successfully.
+- `62stb_compat_tcp_aceax` adds [ACE Arsenal Extended options](testing/equipment.md#ace-arsenal-extended) to TCP helmet, vest and uniform selectors. Requires the equipment addon, ACEAX core and matching TCP ACEAX patches. Includes four extra texture maps per camo.
 - `62stb_compat_tcp_arsenal`: TCP menu hook that reuses the arsenal redirect.
 - `62stb_compat_tcp_ace_explosives`: TCP explosive placement and triggers through ACE, plus carry-weight overrides: M168 5 kg, M243 1 kg, M250 1.5 kg, M725 2 kg, Type-14 0.75 kg. All are gameplay estimates informed by the user's TCP model-size comparison. Rationale and validation are in project-context.md.
 - `62stb_compat_tcp_ace_huntir`: ACE HuntIR compatibility for TCP magazine wells.
