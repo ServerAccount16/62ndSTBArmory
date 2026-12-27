@@ -6,13 +6,13 @@ family for now. Prefer verified TCP balance references and use vanilla for unmat
 
 ## Current combined package
 
-The standard 76-PBO output is `.hemttout/build` via `build.ps1` or `run_build.cmd`. The verified fallback is in `.hemttout/main-v1/aux-build/@62nd STB Armory V1`. The sibling ZIP at `.hemttout/main-v1/62nd-STB-Armory-V1.zip` includes both presets, credits, licenses and checksums. The fallback predates the optional TCP ACEAX and VISR Command addons.
+The standard 77-PBO output is `.hemttout/build` via `build.ps1` or `run_build.cmd`. The verified fallback is in `.hemttout/main-v1/aux-build/@62nd STB Armory V1`. The sibling ZIP at `.hemttout/main-v1/62nd-STB-Armory-V1.zip` includes both presets, credits, licenses and checksums. The fallback predates the optional TCP ACEAX and VISR Command addons.
 
 ## Main V1 staging
 
 The agreed 93-mod preset counts Armory once. The [current list](../foldedMods.txt) identifies the upstream files separately from the source addons below.
 
-The [V1 staging tool](../tools/v1/README.md) adds 44 intact third-party PBOs from 14 Workshop items to a separate copy of the 29-PBO build. The resulting 73 PBOs include no replacements. Air Defenses PLUS (4), UM ACE Medical Additions (1), TLB Interactions (5) and Improved Craters (1) account for the second pass. UNSC Infirmary remains standalone. See the [standalone audit](main-v1-audit.md). Credits.txt in the staged mod maps files to upstream authors and Workshop IDs. The wrapper uses the ignored pbo_include directory for upstream PBOs, signatures, public keys and notices. Bare HEMTT now produces 32 PBOs.
+The [V1 staging tool](../tools/v1/README.md) adds 44 intact third-party PBOs from 14 Workshop items to a separate copy of the 29-PBO build. The resulting 73 PBOs include no replacements. Air Defenses PLUS (4), UM ACE Medical Additions (1), TLB Interactions (5) and Improved Craters (1) account for the second pass. UNSC Infirmary remains standalone. See the [standalone audit](main-v1-audit.md). Credits.txt in the staged mod maps files to upstream authors and Workshop IDs. The wrapper uses the ignored pbo_include directory for upstream PBOs, signatures, public keys and notices. Bare HEMTT now produces 33 PBOs.
 
 ## Core
 
@@ -66,6 +66,7 @@ The [V1 staging tool](../tools/v1/README.md) adds 44 intact third-party PBOs fro
 - `62stb_compat_ace_arsenal`: ACE Arsenal main-menu mission redirect. The December 20 package restores the original binary Snow Arsenal mission. HEMTT decoded the packaged mission successfully.
 - `62stb_compat_tcp_aceax` adds [ACE Arsenal Extended options](testing/equipment.md#ace-arsenal-extended) to TCP helmet, vest and uniform selectors. Requires the equipment addon, ACEAX core and matching TCP ACEAX patches. Includes four extra texture maps per camo. Corpsman uses bone-white markings and crimson medical insignia with a graphite shoulder inset. It shares the NCO layout options and uses its own helmet, chest and ODST shoulder maps in the base addon. NCO retains the original STB_Crimson selector key. Enlisted keeps STB_Enlisted1, with its own helmet and chest and shared NCO shoulder and thigh maps.
 - `62stb_compat_tcp_arsenal`: TCP menu hook that reuses the arsenal redirect.
+- `62stb_compat_unsci_kat` broadcasts [Biofoam-PTX clearance](testing/medical-85.md) from the patient owner. Optional with unsci_kam_compat, kat_breathing, cba_events, cba_common and cba_xeh.
 - `62stb_compat_tcp_ace_explosives`: TCP explosive placement and triggers through ACE, plus carry-weight overrides: M168 5 kg, M243 1 kg, M250 1.5 kg, M725 2 kg, Type-14 0.75 kg. All are gameplay estimates informed by the user's TCP model-size comparison. Rationale and validation are in project-context.md.
 - `62stb_compat_tcp_ace_huntir`: ACE HuntIR compatibility for TCP magazine wells.
 - `62stb_compat_tcp_hearing`: built-in ACE electronic hearing protection with zero passive volume reduction on TCP CH43A, ECH35J, ECH43A and ECH55D helmets. Preserves TCP hearing damage protection. Loads after ACE hearing, the four TCP helmet patches and their TCP ACE compatibility patches. Uses native ACE detection with Combat Deafness enabled. BJ Active Headphones is optional.

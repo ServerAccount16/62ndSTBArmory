@@ -15,7 +15,7 @@ The local package is under `.hemttout/main-v1/fold14/` on the build machine. Gen
 
 ## Build and verification
 
-HEMTT builds 32 repository PBOs. The [V1 staging tool](tools/v1/README.md) adds 44 upstream PBOs for a total of 76. Keep the included credits, notices and original signatures with the package.
+HEMTT builds 33 repository PBOs. The [V1 staging tool](tools/v1/README.md) adds 44 upstream PBOs for a total of 77. Keep the included credits, notices and original signatures with the package.
 
 The staged files passed hash, preset order and PBO prefix checks. Launcher, gameplay, multiplayer and server signature checks remain open. The combined package has not been published. To roll back, disable the local folder and load the original 107-entry V0 preset with its standalone mods.
 

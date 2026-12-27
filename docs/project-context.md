@@ -2,6 +2,12 @@
 
 Last updated: 2026-12-27. This repository is being reworked incrementally, with a new chat expected per task. Read AGENTS.md and inspect current files/status before editing. These notes are a handoff and do not authorize deferred work.
 
+## Corpsman pneumothorax display
+
+[Trello #85 investigation and two-client trace](testing/medical-85.md). The user identified Biofoam-PTX in the treated patient's live display. UNSC Infirmary 1.7.5.20 clears two KAT injury variables on the patient owner without broadcasting them. The optional `62stb_compat_unsci_kat` addon publishes confirmed clearance on the next frame from the patient owner. Multiplayer confirmation pending.
+
+HEMTT 1.24.0 main build passed with 33 local and 44 included PBOs. Verified all 77 checksums, the packed config, prefix and SQF. The 32 prior local PBOs differ only by omission of the previous Git revision metadata. All included PBOs are unchanged. Strict checking still flags the existing SnowArsenal newline.
+
 ## VISR navigation scope
 
 Removed the personal waypoint and rangefinder preview at the user's request, including the Navigation branch, map hooks and both CBA keybindings. [Squad order navigation](testing/visr-orders.md#directional-orders-and-navigation) remains in place. The user approved the preceding reboot recovery and tracker tint preview.
