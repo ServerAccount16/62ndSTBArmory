@@ -2,6 +2,17 @@ call STB_Visr_fnc_network;
 call STB_Visr_fnc_damageInit;
 call STB_Visr_fnc_checks;
 if (!hasInterface) exitWith {};
+STB_Visr_systemLayer = "STB_VisrSystems" call BIS_fnc_rscLayer;
+STB_Visr_systemGear = [];
+STB_Visr_rebootEnd = 0;
+STB_Visr_diagEnd = 0;
+STB_Visr_manual = false;
+STB_Visr_auto = false;
+STB_Visr_offline = false;
+STB_Visr_systemAvailable = {
+    STB_Visr_mode != 0 && {alive player} && {player getVariable ["TCP_VISR_ACTIVE",false]} &&
+    {!(player getVariable ["ACE_isUnconscious",false])} && {lifeState player != "INCAPACITATED"}
+};
 STB_Visr_nextQuery = 0;
 STB_Visr_ammoUntil = 0;
 STB_Visr_detail = false;
@@ -36,6 +47,8 @@ if (!isNil "_toggle") then {
     // Keep the outgoing sweep alive over TCP's own activation.
     if (!(_this select 0) || {!STB_Visr_handoff}) then {call STB_Visr_fnc_stopBoot};
     if !(_this select 0) then {
+        STB_Visr_rebootEnd = 0;
+        STB_Visr_diagEnd = 0;
         call STB_Visr_fnc_damageStop;
         STB_Visr_wasActive = false;
     };

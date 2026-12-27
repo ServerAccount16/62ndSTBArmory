@@ -13,7 +13,8 @@ if (_active && {!STB_Visr_wasActive}) then {
     };
 };
 STB_Visr_wasActive = _active;
-private _show = STB_Visr_mode != 0 && {_active}
+[_active] call STB_Visr_fnc_systems;
+private _show = STB_Visr_mode != 0 && {_active} && {!STB_Visr_offline}
     && {!visibleMap || {missionNamespace getVariable ["TCP_VISR_SHOWINMAP",false]}};
 if (STB_Visr_check isNotEqualTo []) then {
     STB_Visr_check params ["","_end","_caller","_audience"];
@@ -67,6 +68,9 @@ if (_rows isNotEqualTo (_display getVariable ["STB_Visr_rows",[]])) then {
     _display setVariable ["STB_Visr_rows",_rows];
 };
 private _open = diag_tickTime < STB_Visr_ammoUntil;
+if (!isNil "STB_Visr_orderOverlay") then {
+    [_display,_role,_rgba,_open] call STB_Visr_orderOverlay;
+};
 private _caption = _display getVariable "STB_Visr_caption";
 if (_open != (_display getVariable ["STB_Visr_ammoOpen",false])) then {
     _display setVariable ["STB_Visr_ammoOpen",_open];

@@ -1,7 +1,7 @@
 // Local EntityKilled only. A missing report, zero pulse or vacated seat never triggers this.
 disableSerialization;
 params ["_unit"];
-if (isNull _unit || {!(_unit isKindOf "CAManBase")} || {_unit == player}
+if (STB_Visr_offline || {isNull _unit} || {!(_unit isKindOf "CAManBase")} || {_unit == player}
     || {!STB_Visr_flatlineEnabled} || {STB_Visr_mode == 0} || {!alive player}
     || {!STB_Visr_wasActive} || {!(player getVariable ["TCP_VISR_ACTIVE",false])}
     || {player getVariable ["ACE_isUnconscious",false]} || {lifeState player == "INCAPACITATED"}

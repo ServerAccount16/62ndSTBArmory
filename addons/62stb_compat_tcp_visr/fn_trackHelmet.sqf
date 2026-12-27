@@ -18,6 +18,8 @@ STB_Visr_slotHandler = player addEventHandler ["SlotItemChanged",{
     params ["_unit","","_slot","_assigned"];
     if (_unit != player || {_assigned}) exitWith {};
     if (_slot == 605 || {_slot == 603 && {count STB_Visr_bootedGear == 2}}) then {
+        STB_Visr_systemGear = [];
+        STB_Visr_rebootEnd = 0;
         STB_Visr_bootedGear = [];
         call STB_Visr_fnc_stopBoot;
     };

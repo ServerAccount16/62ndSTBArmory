@@ -4,6 +4,12 @@ Use the full Armory build or .hemttout/standalone/@62nd VISR Preview with TCP an
 
 In Addon Options → Client → 62nd STB - VISR, Display defaults to Automatic. Verify that no simulated roster, AI reply settings, test actions or preview keybinds appear, including on a previously configured profile. Set Personal ID to 3–4 ASCII letters or digits (AWB). Otherwise the first four alphanumeric characters of the last name token are used, ignoring trailing bracketed unit tags. Duplicate IDs receive numeric suffixes in seat order. ACE self-interaction → VISR → Show live roster names or the optional Show live roster names key maps visible seats to full names.
 
+## ACE menu placement
+
+With VISR active and available, open ACE Self Actions in list mode. Check that VISR appears once at the top and the other entries retain their relative order. Expand VISR and test a roster action and, with VISR Command loaded, Tactical Signals. Repeat after reopening the menu and after respawning as a different unit class. Turning VISR off should hide its entry. Leave ACE's optional More setting for VISR off for this check.
+
+Look for the three-quarter ODST helmet beside VISR, with a swept brow, shaded lens and separate chin guard. Change the Arma HUD text color and reopen the menu. Check the icon follows the new tint, stays readable in list and cursor modes and works with VISR Command disabled.
+
 ## Squad flatline
 
 - In Eden with VISR active, kill a friendly AI in your group. Expect two short pulses followed by a longer lower note and KIA with their name for about three seconds. Verify the roster ID in live views and name alone as an automatic rifleman. Repeat with remote players, server AI, a dead leader and a respawned player in multiplayer.
@@ -64,11 +70,61 @@ Enable **Allow radio speaker names** on the server and **Show radio speaker name
 3. Receive two listed speakers on separate radios. Both visible IDs should light. If either is outside the view, keep the TRE box and highlight the visible match. Test assistant lead with someone in slots 1–4. Duplicate full names should leave the box visible without guessing.
 4. During a call, switch VISR off, change view, or remove the helmet. TRE's box should return when the callsign disappears. Check a seat change and unconscious tint.
 
-TRE 1.1.1.4 exposes the filtered names through its structured text control. If the box stays visible for a single valid match, inspect ctrlText on tre_sys_core_talkerControl in uiNamespace during reception. Check the channel separator, spaces and multiline representation against fn_radio.sqf after TRE updates.
+For the revised glow test, confirm the RPT loads the VISR PBO from .hemttout/build. The installed Workshop build still has the older radio code. Select Live - squad lead, then listen to a five-second transmission from a visible teammate. Look for a bright center and a steady edge matching the HUD tint.
+
+Filter the listening client's RPT for **62nd VISR TRE**. The first 60 state changes report allow/show, displayed seat count, TRE keyed mic count, box presence, text length, line count, lit slot numbers and whether VISR requests box suppression. A keyed mic alone does not confirm reception. A missing box points upstream of text parsing. A box with no lit slots warrants checking the name, role and seat mapping. A correct lit slot with no visible glow points to rendering. TRE 1.1.1.4 supplies the filtered control. If it returns empty text, VISR requires exactly one keyed source and the box before it can highlight.
+
+## Systems, reboot and degraded mode
+
+Run the refreshed main Armory in Eden with an active TCP ODST helmet, Display on Automatic and the motion tracker enabled. The new actions are under **ACE Self Interaction → VISR** and also have unbound CBA keys. Riflemen can use them without a roster.
+
+1. Open **System diagnostics**. The heading and five rows should drop in sequentially, with scrambled digits resolving to the actual system state over 1.26 seconds. The live readout lasts 12 seconds. Close mid-animation, reopen, and check that no old rows or scan lines remain. Check weapon data, health, tracker, compass and tactical link. OFF can mean a hidden TCP control. The link line reports local equipment status, independent of 888S reception.
+2. **Enter degraded mode**. Keep weapon data, health, stamina and compass. Verify tracker, squad overlay, ready checks, flatline alerts and HUD commands are unavailable. Exit degraded mode to restore them. Manual selection persists through reboot.
+3. With Helmet damage and Lasting subsystem faults enabled, run this in the local Eden debug console to exercise both advanced systems without hurting the player.
+
+```sqf
+[2,[2,4]] call STB_Visr_fnc_systemsHit;
+```
+
+Both should report OFFLINE and count down from 30 seconds. Verify automatic degraded mode. **Reboot VISR** takes four seconds. Look for the contracting lower rim, outward arcs, callsign, four phases and segmented progress, followed by five seconds of diagnostics. Verify both return to service. Repeat and switch VISR off during the restart. A cancelled restart should leave the original deadlines intact. Check map, helmet swap, respawn and normal power-on for stale overlays.
+
+4. On a clean helmet run `[3] call STB_Visr_fnc_damageHit;` with all affected systems enabled. Expect one DEGRADED system and one timed outage after the brief impact animation. Complete a reboot. Both should return to ONLINE when unjammed and outside manual degraded mode.
+5. Toggle VISR off and back on during a restart. The old faults should remain until a completed reboot or their own deadlines. Test a new hit during startup. Only untouched systems should recover.
+
+### Degraded tracker
+
+1. Run `[3,[2]] call STB_Visr_fnc_systemsHit;` locally. Confirm DEGRADED, real contacts, HUD-colored tears and occasional TCP unknown-color phantom readings. Change HUD color and opacity and check that only the glitches follow. Disable **Degraded tracker false contacts** to isolate them.
+2. Finish a reboot. Check for ONLINE and clean readings without changing equipment. Repeat with a tracker jammer active. The tracker should stay hidden as JAMMED and resume cleanly on leaving the field.
+3. Run `[3,[4]] call STB_Visr_fnc_systemsHit;` and then `[3,[2]] call STB_Visr_fnc_systemsHit;` to degrade both systems. Start a reboot and repeat only the tracker hit before it finishes. Expect restored telemetry and a still-degraded tracker. Reboot again without a hit and confirm full recovery.
+4. Run `[2,[2]] call STB_Visr_fnc_systemsHit;`. Expect OFFLINE and a blank tracker until the timer expires or a reboot completes.
+
+### VISR Jammer
+
+See the [mission maker guide](../visr-jammer.md) for the feature matrix, a tower objective, tuning and optional repairs.
+
+Place **Systems → Effects → VISR Jammer** in Eden. Start at 100 m VISR radius and test at 99 and 101 m from the module in 3D. Zero disables both VISR effects. Leave **Jam TRE radio comms** off for this pass. Check tracker alone, telemetry and HUD orders alone, then both. Look for JAMMED in diagnostics. Reboot inside the field, leave it and verify that only interference clears. TRE voice and medical state should stay unchanged. Check overlapping fields and a client joining mid-mission.
+
+To control a named module `jam1` from a server trigger, use `jam1 setVariable ["STB_Visr_enabled",false,true];` and switch to true to restore it. Confirm a jammed wearer cannot send or receive fresh orders. Other clients' cached telemetry can take six seconds to expire. Check that missed countdowns do not replay and that a fresh command works after recovery.
+
+### Combined TRE and VISR test
+
+Load TRE with jamming enabled and the main Armory on the server and clients. Use one **VISR Jammer**. Leave TRE's own Radio Jammer out of this test. Check that reopening an older mission leaves radio interference off. Use a positive VISR radius and keep the motion tracker box off until the last pass.
+
+| Jam TRE radio comms | Jam telemetry and HUD orders | Expected at a nearby listener |
+| --- | --- | --- |
+| Off | Off | Voice and HUD orders work |
+| On | Off | In-band TRE interference, direct orders and roster still available |
+| Off | On | Normal voice, tactical link shows JAMMED |
+| On | On | Both effects apply independently |
+
+1. Check the server RPT for `62nd VISR | TRE jammer` and a single current ID on `jam1 getVariable ["STB_VisrTRE_instance",[]]` when radio is selected. Solo Eden can verify registration, settings and VISR effects. Use two clients to compare speech on the same frequency before and after switching the field on.
+2. The initial band of 400–401 MHz covers TRE 1.1.1.4's four stock 888S presets from 400.00 to 400.63 MHz. Try both ends at 400.00 for default channel 1, then retune both radios well outside the band as a control. Mission presets may differ. Other radios tuned inside the band are affected too.
+3. TRE applies listener-side noise to all sides. The 35 W starting value approximates the power per MHz of TRE's 2,000 W over 58 MHz. Tune in mission. Distance, terrain, antenna and server settings matter. Crossing the VISR radius must only change VISR effects. Test zero VISR radius with radio still on.
+4. Add tracker interference to each combination. Cycle the shared switch, deactivate and reactivate a synced trigger, delete the module, and try a late join. Check for stale fields or doubled interference. The server polls the shared switch every 0.25 seconds and TRE can cache receiver calculations.
 
 ## Helmet damage
 
-Use the current Armory or standalone VISR, never both. First check normal play without the lab. Equip an ODST helmet and activate VISR. Direct projectile hits to the head should trigger automatically. Test torso, near miss, splash, facewear-only and VISR-off cases for false positives. Check that the effects stop on shutdown, helmet change, unconsciousness, death and respawn. No repairs, permanent impairment or damage audio.
+Disable **Lasting subsystem faults** for the original short-effect tests below. Use the current Armory or standalone VISR, never both. First check normal play without the lab. Equip an ODST helmet and activate VISR. Direct projectile hits to the head should trigger automatically. Test torso, near miss, splash, facewear-only and VISR-off cases for false positives. Check that the effects stop on shutdown, helmet change, unconsciousness, death and respawn.
 
 ### Eden single-player checks
 

@@ -1,5 +1,5 @@
 disableSerialization;
-params ["_display","_fraction","_down",["_handoff",false]];
+params ["_display","_fraction","_down",["_handoff",false],["_restart",false]];
 (_display getVariable "rim") params ["_rims","_windows","_arcs","_labels","_cx","_sx"];
 private _p = (_fraction max 0) min 1;
 private _light = if (_down) then {1-_p} else {(_p*6) min 1};
@@ -31,6 +31,7 @@ private _sweep = ((_p-0.04)/0.92 max 0) min 1;
     _x ctrlSetFade (1-0.52*sin (180*_sweep));
     _x ctrlCommit 0;
 } forEach _arcs;
+if (_restart) exitWith {};
 private _phase = ["OPTICS","BIOMETRICS","DATALINK","ONLINE"] select (floor (_p*3.6) min 3);
 private _status = _labels select 1;
 if (ctrlText _status != _phase) then {_status ctrlSetText _phase};

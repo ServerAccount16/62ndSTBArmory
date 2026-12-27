@@ -31,18 +31,21 @@ private _durationScale = missionNamespace getVariable ["STB_Visr_damageDuration"
 private _enabled = ["STB_Visr_damageWeapons","STB_Visr_damageHealth","STB_Visr_damageTracker","STB_Visr_damageCompass","STB_Visr_damageSquad"] apply {
     missionNamespace getVariable [_x,true]
 };
+private _masked = uiNamespace getVariable ["STB_Visr_hidden",[]];
 private _pool = [0,1,2,3] select {
     private _ctrl = _groups select _x;
-    !isNull _ctrl && {ctrlShown _ctrl} && {(STB_Visr_impact_base select _x) < 1}
+    !isNull _ctrl && {ctrlShown _ctrl || {_ctrl in _masked}} && {(STB_Visr_impact_base select _x) < 1}
 };
 private _hud = uiNamespace getVariable ["STB_Visr_display",displayNull];
-if (!isNull _hud) then {_pool pushBack 4};
+// Riflemen can use the command link without a persistent squad roster.
+if (!isNull _hud || {STB_Visr_mode != 0 && {missionNamespace getVariable ["STB_Visr_commandDamage",false]}}) then {_pool pushBack 4};
 _pool = _pool select {(_enabled select _x) && {_interrupt || {(STB_Visr_impact_tracks select _x) isEqualTo []}}};
 private _targets = [];
 private _count = (count _pool) min ([0,1,2 + floor random 3,5] select _level);
 while {count _targets < _count} do {
     _targets pushBack (_pool deleteAt (floor random (count _pool)));
 };
+[_level,_targets] call STB_Visr_fnc_systemsHit;
 // TCP uses the player's HUD text channels. The overlay supplies its own fallback.
 STB_Visr_impact_color = [
     profileNamespace getVariable ["IGUI_TEXT_RGB_R",0],
@@ -65,7 +68,10 @@ STB_Visr_impact_color = [
         private _start = _now + _delay;
         // Choose a dominant fault per subsystem: displacement, dropout or tearing.
         private _style = floor random 3;
-        STB_Visr_impact_tracks set [_forEachIndex,[_start + _burst,_start + _span,_initial,_peak,_reconnect,selectRandom [-1,1],_style,_start]];
+        // An interrupted fault retains its severity until that system recovers.
+        private _severity = _level;
+        if (_active) then {_severity = _level max (_x param [8,0])};
+        STB_Visr_impact_tracks set [_forEachIndex,[_start + _burst,_start + _span,_initial,_peak,_reconnect,selectRandom [-1,1],_style,_start,_severity]];
         STB_Visr_impact_next set [_forEachIndex,_start];
     };
 } forEach STB_Visr_impact_tracks;

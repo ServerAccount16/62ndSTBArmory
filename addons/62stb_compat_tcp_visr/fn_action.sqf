@@ -1,6 +1,8 @@
 /* Same eligibility and dispatch for ACE and keybinds. */
 disableSerialization;
 params ["_action",["_execute",false]];
+if (_action in ["diagnostics","reboot","emergency","normal"]) exitWith {[_action,_execute] call STB_Visr_fnc_systemsAction};
+if (STB_Visr_offline) exitWith {false};
 private _display = uiNamespace getVariable ["STB_Visr_display",displayNull];
 if (isNull _display || {STB_Visr_mode == 0} || {!alive player} ||
     {!(player getVariable ["TCP_VISR_ACTIVE",false])} || {player getVariable ["ACE_isUnconscious",false]}) exitWith {false};
@@ -14,6 +16,10 @@ private _allowed = switch (_action) do {
     default {_checking && {serverTime < (STB_Visr_check select 1)} && {player in (STB_Visr_check select 3)}};
 };
 if (!_execute || !_allowed) exitWith {_allowed};
+// Optional command integration covers both ACE and keybound ready-check replies.
+if (_action in ["start","ready","wait","unable"] && {
+    call (missionNamespace getVariable ["STB_Visr_commandBlocked",{false}])
+}) exitWith {false};
 switch (_action) do {
     case "names": {
         STB_Visr_ammoUntil = 0;

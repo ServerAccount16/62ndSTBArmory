@@ -1,6 +1,148 @@
 # Project context
 
-Last updated: 2026-12-22. This repository is being reworked incrementally, with a new chat expected per task. Read AGENTS.md and inspect current files/status before editing; these notes are a handoff, not authorization to begin deferred work.
+Last updated: 2026-12-27. This repository is being reworked incrementally, with a new chat expected per task. Read AGENTS.md and inspect current files/status before editing. These notes are a handoff and do not authorize deferred work.
+
+## VISR navigation scope
+
+Removed the personal waypoint and rangefinder preview at the user's request, including the Navigation branch, map hooks and both CBA keybindings. [Squad order navigation](testing/visr-orders.md#directional-orders-and-navigation) remains in place. The user approved the preceding reboot recovery and tracker tint preview.
+
+HEMTT 1.24.0 main build passed. All 76 PBO hashes match the pre-navigation build. Verified checksums and 79 packed VISR scripts. Strict checking still reports the unrelated SnowArsenal newline.
+
+## VISR reboot recovery
+
+The user liked the tracker and diagnostic animation preview and requested recovery without a repair loop. [Mission maker guide](visr-jammer.md) and [Eden checklist](testing/visr.md#degraded-tracker) cover the new behavior. The four-second reboot clears DEGRADED and timed OFFLINE faults on the motion tracker and tactical link. New hits during restart remain, including repeat hits on the same subsystem. Jammer fields and manual degraded mode still apply. The tracker continues scanning while degraded. Glitches follow HUD text color and alpha, while false contacts use TCP's unknown-contact color. The old repair function remains for existing scripts.
+
+HEMTT 1.24.0 built the main Armory. Only the core TCP VISR PBO changed. Verified all 76 checksums, 79 packed VISR scripts and 576 offline recovery cases. Strict checking still reports the unrelated SnowArsenal newline. Live recovery and color checks pending.
+
+## Combined VISR and TRE jammer
+
+[Combined Eden and multiplayer checklist](testing/visr.md#combined-tre-and-visr-test). The optional `62stb_compat_visr_tre` addon extends the existing VISR Jammer with independent TRE radio interference. It defaults off, with a starting band of 400–401 MHz and 35 W for stock 888S presets. TRE controls radio propagation for all sides. The VISR radius covers only the tracker and telemetry/HUD orders. The shared server switch controls all selected effects. TRE's own modules and 888S delivery are unchanged.
+
+HEMTT 1.24.0 built 32 local and 44 included PBOs. Only the core VISR and new compatibility PBO differ. Verified all checksums, 76 packed VISR scripts, prefix and module properties. An offline model checked 480 switch and activation cases. The unrelated SnowArsenal final newline warning remains. Eden attribute merging, trigger behavior and radio strength still need live testing.
+
+## VISR systems and jammer preview
+
+[Eden checklist](testing/visr.md#systems-reboot-and-degraded-mode). ACE Self Actions → VISR offers live diagnostics, a four-second reboot and manual degraded mode. Automatic degraded mode requires a timed tracker outage and a failed tactical link. Faults are local per wearer and helmet class. Completing a reboot restores pre-existing faults without a repair action.
+
+[Trello #84](https://trello.com/c/en0KJ0YZ/84-add-ability-module-for-jamming-our-motion-trackers-and-hud-based-orders) requests tracker and HUD order jamming. The optional Eden VISR Jammer has independent motion tracker and telemetry/command switches, 100 m default radius and no TRE voice effects. Radio delivery remains disabled.
+
+HEMTT 1.24.0 main build passed. Only core VISR and command PBOs changed. Verified 75 checksums, all 75 packed VISR scripts and jammer configuration. An offline model checked 2,304 fault and recovery combinations. Strict checking still flags the unrelated SnowArsenal final newline. Eden, module activation, HUD appearance and multiplayer testing are pending.
+
+## VISR 888S custom signal diagnostics
+
+The user approved the ODST menu icon. The December 26 multiplayer RPT showed CUSTOM MODEL at 39–260 m for one responding peer. VISR stopped on a defined TRE override before matching radios. Its source remains unidentified. [Retest instructions](testing/tre-link.md#custom-model-retest) cover solo model identification and multiplayer signal checks. The probe now uses TRE's custom result with jamming and logs the local model. Radio delivery remains disabled. Live validation pending.
+
+Main build passed. Only the command PBO changed. Verified 75 PBO checksums, 70 packed VISR scripts and 35 command textures. Strict checking still flags the unrelated SnowArsenal final newline.
+
+## VISR Self Actions icon
+
+The core TCP VISR compatibility addon now tints a custom three-quarter ODST helmet icon with the player's Arma HUD text color. The drawing references TCP's ECH55D Black/Blue helmet used by its ODST units. Regenerate it with `tools/visr/menu-icon.ps1`. Previewed the converted PAA at 16 and 20 pixels. The user approved the [ACE menu icon](testing/visr.md#ace-menu-placement).
+
+The main build passed. Only the TCP VISR compatibility PBO changed. Verified the packed texture, registered path, 75 PBO checksums and 70 VISR scripts. Strict checking still flags the unrelated SnowArsenal final newline.
+
+## ACE Self Actions placement
+
+The existing VISR branch moves to the first slot in the active player's ACE Self Actions class tree on menu open. The installed ACE version appends actions without a priority argument. The optional hook checks the ACE tree type before moving the node. [In-game placement check](testing/visr.md#ace-menu-placement) pending.
+
+Main build passed. Only the TCP VISR compatibility PBO changed. Verified 75 checksums, 70 VISR scripts and 35 icons. An offline model checked 902 menu arrangements. Strict checking still flags the existing SnowArsenal final newline.
+
+## Direct range and ROE follow-up
+
+The user reported fresh orders or signals on a receiving HUD beyond 150 m, an intermittent stale ROE after HUD refresh and otherwise good multiplayer results. The installed command PBO matched the prior build. The RPT showed 100 m configured and no direct link at 166 and 190 m. No per-message trace existed, so the original cause is unconfirmed.
+
+[Retest instructions](testing/visr-orders.md#range-and-roe-retest). Use matching builds on all machines. Direct traffic now checks ASL coordinates and the sender's transmit position with a 100 m ceiling and per-hop RPT logging. ROE follows the current wearer and TCP display. Remote badges require matching four-second renewals and clear out of range or after 12 seconds without renewal.
+
+Main build compiled 140 scripts. Only VISR Command changed. Verified 75 checksums, 70 VISR scripts, 35 icons and the packed ROE function. Offline models covered 13,608 range and 96 ROE cases. Strict checking still flags SnowArsenal's unrelated final newline. Live retest pending.
+
+## Direct VISR helmet delivery
+
+The user approved expanded tactical signals. [Direct delivery and multiplayer acceptance checks](testing/visr-orders.md#direct-helmet-delivery) cover the new 100 m default transport. Use the same Armory on server and clients. The existing server range setting controls direct delivery and diagnostics. Zero disables direct delivery. No voice transmission, radio inventory, line of sight, AI, JIP replay, relay or 888S fallback. Solo Eden remains available.
+
+The server checks ownership, current human group members, range, leadership and intended recipients. Clients check VISR state and communications faults. Packets cover orders, per-stage updates, separate receipts and replies, signals, ROE, countdowns and cancellations. Remote stages renew every 8 s with a 25 s timeout. Ordinary orders and ROE are snapshots. A missed abort can leave a timer active if the receiving client still sees the sender in range. Test on hosted and dedicated servers before relying on synchronized execution.
+
+The main build compiled 139 scripts. Only VISR Command changed. Verified 75 PBO checksums, 69 VISR scripts, 35 icons, the 23-entry catalog and packed remote registrations. Offline models covered 138,240 delivery gate combinations and 432 reply cases. Strict checking still flags the unrelated SnowArsenal final newline. No live multiplayer validation yet.
+
+## Expanded VISR tactical signals
+
+The user approved Command Log and recall. [Solo Eden checks](testing/visr-orders.md#expanded-tactical-signals) cover ten additional signals in the main build. Cease Movement and Ready to Breach are immediate cues. Threats adds infantry, vehicle, aircraft direction and suspected explosives. Support adds LZ, CCP, resupply and extraction. Area Clear removes nearby ground reports only. Signals remain local and independent of command authority, stage progression, responses and history. No AI or 888S changes.
+
+Main build compiled 133 scripts. Only VISR Command changed. Verified 75 package checksums, 63 packaged VISR scripts, 35 icons and all 23 order and signal icon names. An offline model covered 675 pair and distance combinations. Strict checking still flags SnowArsenal's existing missing newline. The expanded signals, aircraft pointer and crowded layouts await in-game review.
+
+## VISR Command Log and recall
+
+The user approved the roster acknowledgement preview. [Command Log controls and Eden checks](testing/visr-orders.md#command-log-and-recall) cover five newest activated orders, an eight-second transparent readout and recall of the active notification only. Entries retain mission time, issuer, stage, target, lifecycle status and the latest personal response. Cached history survives temporary helmet faults. Recall checks the current serial, wearer, gear, group, expiry and link. Multiplayer delivery remains deferred.
+
+Main build compiled 133 scripts. Only VISR Command changed. Verified all 75 checksums, 63 packaged VISR scripts, 25 icons and both new function registrations. An offline model covered 1,920 history and recall cases. Strict checking still flags the existing SnowArsenal final newline. Command Log awaits live review.
+
+## VISR roster acknowledgements
+
+The user approved targeting and authority. [Status key and Eden checks](testing/visr-orders.md#roster-acknowledgements) cover per-target icons, active order tallies, acting leadership and overlay priority. Command owns response state and artwork. Core VISR calls optional view and overlay hooks. Only local targeted responses count. Other humans remain unconfirmed until network delivery and remote replies are implemented.
+
+The main build compiled 131 scripts. Only the two VISR packages changed. Verified all 75 checksums, 61 packaged VISR scripts, 25 icons and the new function registrations. Offline models covered 12,240 targeting and response cases and 72 badge placements. Strict checking still flags SnowArsenal's existing missing newline. Roster integration awaits live testing.
+
+## VISR targeting and authority
+
+The user approved the previous sequence preview. [Target selection, succession and checks](testing/visr-orders.md#targeting-and-command-authority) cover Command → Target, human VISR seats, per-stage recipients and retargeting. Conscious seat priority is 1, 5, 3, 4, 6, 7, 8, 2. Seat 5 otherwise commands only seats 5–8. Squad lead controls advisory ROE. Ordinary members retain signals and responses. No TRE delivery, server enforcement or remote succession state transfer yet.
+
+Main build compiled 129 scripts. Only VISR Command changed. Verified all 75 PBO checksums, 59 packaged VISR scripts and three new function registrations. An offline authority model checked 52,488 seat cases across 6,561 rosters. Strict checking still flags SnowArsenal's existing missing final newline. Targeting and succession await live review.
+
+## VISR multi-stage orders
+
+The user approved directional orders and navigation. [Solo sequence checks](testing/visr-orders.md#multi-stage-orders) cover Command → Sequence, up to eight staged orders, editing, optional linked countdowns and manual progression. Only the current stage is placed. It persists until advanced, finished, cancelled, replaced or invalidated by VISR loss. Each stage gets a fresh response and arrival state. Complete and EXECUTE never advance. No squad networking changes.
+
+The main build compiled 126 SQF files. Only VISR Command changed. Verified 75 PBO checksums, 56 packaged VISR scripts and both sequence registrations. An offline model exercised 510 stage and countdown combinations. Strict checking still flags the existing SnowArsenal final newline. Sequence controls and gameplay await Eden review.
+
+## VISR directional orders and navigation
+
+[Solo Eden checks](testing/visr-orders.md#directional-orders-and-navigation). Hold, Observe, Suppress, Breach and Fall Back use a second guarded click on a camera-relative dial. The marker stores a world bearing. Observe spans 60 degrees. Point orders track the TCP compass (group 1000, strip 6701), elevation and optional icon scaling. Move pulses once on foot within 5 m horizontal and 2 m vertical and suggests a manual In Position reply. Compass loss hides navigation. No changes to network delivery.
+
+Main build passed with 124 SQF files compiled. Only VISR Command changed. Verified 75 PBO checksums, 54 packaged VISR scripts, both function registrations and scaling setting. Offline math checks covered 129,600 heading pairs and 160 arrival cases. Strict checking still flags the existing SnowArsenal final newline. Live alignment, input safety and arrival behavior await Eden testing.
+
+## VISR incoming orders and acknowledgements
+
+The user approved the previous helmet damage preview. [Solo Eden checks](testing/visr-orders.md#incoming-orders-and-acknowledgements) cover the new three-second notification, ACE Self Interaction → VISR → Respond to the active order, two-second response confirmation and persistent marker code. Each order owns a local serial, issuer ID, answer and cue deadline. Tactical signals, ready checks and linked timers remain independent of answers. No remote delivery, AI or synthetic teammates. Test with players before implementing 888S distribution and return receipts.
+
+Main build passed with 122 SQF files compiled. Only VISR Command changed. Verified 75 PBO checksums, 52 packaged VISR scripts, 17 icons and both new function registrations. Checked response guards in source and modeled 7,680 combinations offline. Strict checking still fails on the existing SnowArsenal final newline. The user approved the local incoming notice and response preview. Multiplayer remains untested.
+
+## VISR command damage
+
+[Solo Eden checks and subsystem mapping](testing/visr-orders.md#helmet-damage). Disrupt tactical commands defaults on under Helmet damage. Command reads the core VISR impact tracks and retains interrupted severity. Weapon information affects targeting, compass affects navigation, motion tracker affects markers, health affects ROE and squad telemetry affects communications, including ready checks and the 888S diagnostic. Riflemen can lose the command link without visible roster bars. Overlapping severe targeting and link failures hide command overlays. Active markers and ROE survive temporary faults, deadlines continue and missed EXECUTE cues are discarded. Abort remains usable. No TRE voice or medical changes.
+
+Main build passed with 120 SQF files compiled. Only VISR and VISR Command changed. Verified all 75 PBO checksums, 50 VISR SQF sources, 17 icons and the packed command functions and setting. An offline guard and timer model covered 512 combinations. Strict check still flags the unrelated SnowArsenal final newline. No in-game or multiplayer validation of this integration yet.
+
+## VISR advisory ROE and countdowns
+
+The ROE badge now follows the lower center of TCP_VISR_HEALTHBAR_CTRLGROUP, with the ODST position as fallback. Markers reserve that space. The 888S panel temporarily hides the badge. Main build passed with only VISR Command changed. Verified 75 checksums, 48 VISR scripts and 17 icons. An offline geometry check covered 54 layout, scale, aspect and text-size combinations. Live positioning awaits review.
+
+[Eden controls and tests](testing/visr-orders.md#roe-and-countdowns). The user approved the expanded orders and tactical signals. Command now includes four advisory ROE states, Clear ROE, independent and order-linked countdowns, and Abort. ROE starts unset and persists locally for the mission. Timers use server-time deadlines with 3/5/10/30 second presets and a CBA custom duration (1–120 seconds, default 15). Replacing or clearing an order aborts its linked timer. The quick abort action is directly under VISR. No squad transmission, weapon restriction or AI behavior changes.
+
+The combined HEMTT build passed with 118 SQF files compiled. Verified all 75 PBO checksums, 48 VISR scripts and 17 icons. Only the command PBO changed. The strict check still flags the existing SnowArsenal final newline. An offline timing and layout model passed 168 combinations after correcting label overlap near the digits. ROE and countdown behavior still need in-game review.
+
+## VISR local orders and tactical signals
+
+The user approved the transparent HUD and TCP color revision on Move, Observe and Breach. [The expanded preview](testing/visr-orders.md) adds Hold, Regroup, Suppress, Stack Up and Fall Back under Command. Tactical Signals includes Enemy Contact, Danger, Area Clear, Need Assistance and Need Corpsman. Regroup and the two requests use the issuer directly and display time remaining. Other actions use the existing guarded dialog. One order, one request and one report per type can coexist. Contact and Area Clear supersede each other within 25 m. Clear order and Clear signals operate independently. All remain local to the issuer. No AI testing or multiplayer delivery added.
+
+The previous build passed with 114 SQF files compiled. Verified all 75 PBO checksums, 44 VISR scripts, all 14 icons and the 13 packed action definitions. Only VISR Command changed.
+
+### Initial three orders
+
+[Move, Observe and Breach](testing/visr-orders.md) are in the main build under ACE Self Interaction → VISR → Command. The dismounted issuer can place one local marker. Face the target area first, then move the pointer in a transparent dialog. Left confirms and right or Escape cancels. The dialog waits for button release and a temporary ACE DefaultAction handler covers teardown. Multiplayer delivery, permissions, acknowledgements and radio routing remain pending.
+
+The user reported the initial orders working. The [approved HUD revision](testing/visr-orders.md#hud-color-check) removes the caption, help and marker backplates. ACE order icons, targeting, prompts and markers use Arma's IGUI text tint and opacity. Invalid targets use the error tint. All eight profile defaults match installed TCP fn_visrHealthbarUpdate. The separate 888S diagnostic is unchanged.
+
+HEMTT compiled 112 SQF files. The 75-PBO main build passed. Only the command PBO changed from the initial order build. Verified all embedded checksums, 42 VISR scripts and four icons. Strict check still flags the unrelated SnowArsenal mission.sqm final newline. The detailed [Eden input tests](testing/visr-orders.md#input-acceptance-checks) were not individually confirmed.
+
+## VISR 888S prototype
+
+Removed the Eden AI test. The 888S diagnostic is player-only. Multiplayer testing is deferred.
+
+The [888S diagnostic](testing/tre-link.md#try-the-888s-prototype) is in the main build under ACE Self Interaction → VISR. It compares direct helmet eligibility (100 m default) with an inbound TRE estimate for each live player in the group. It uses one personal 888S even with a different selected voice radio. Order delivery, damage integration and manual PRC-152 to 888S relaying are future work.
+
+HEMTT compiled 105 SQF files and built 31 local PBOs. The combined build passed. All 75 checksums and 35 VISR SQF sources verified. After accounting for the added Git header, only the existing VISR PBO changed alongside the new command PBO. Strict check still flags the existing SnowArsenal mission.sqm missing final newline. No in-game or multiplayer validation yet.
+
+Each 62nd squad has its own Beofeng 888S channel for internal comms. The PRC-148 serves corpsmen, PRC-152 platoon comms and PRC-117F JTAC/RTO. See [radio assignments and proposed squad isolation test](testing/tre-link.md#62nd-radio-assignments). VISR routing rules remain open.
+
+The [immersion roadmap](immersion-roadmap.md#visr-silent-orders--design-decisions) records ACE select-then-designate controls, direct helmet links with radio-assisted extended range, helmet damage integration, countdowns and ROE. [Installed TRE 1.1.1.4 source inspection](testing/tre-link.md) found internal passive compatibility and signal queries. Freshness, remote state before first speech and agreement with voice reception need multiplayer testing.
 
 ## Unit logo
 
@@ -159,6 +301,12 @@ Earlier version. Softened the 0.92 s tone with a 300 ms fade in and 380 ms fade 
 Local EntityKilled alert for active VISR wearers, including automatic riflemen. Uses group membership and cached names, independent of ACE pulse and TRE. [In-game checks](testing/visr.md#squad-flatline) pending, particularly remote group removal timing, rapid losses and audio level.
 
 Full strict HEMTT check passed (35 configs, 98 SQF). Isolated VISR build passed with existing GitHub, bundled wiki and Arma Tools warnings. Verified extracted config, all 30 SQF hashes, flatline.ogg and matching PBOs in local Armory and standalone Preview. No Workshop changes.
+
+## VISR TRE radio retest (2026-12-17)
+
+User reported no visible glow in multiplayer with both TRE speaker options enabled. Unclear whether the TRE box was hidden or absent. Prior RPTs lack receiver state and show no fn_radio error. Workshop and previous local radio scripts match. Current local build adds HUD-tinted edge layers and a bright tinted center, whitespace-tolerant name matching and a single keyed source fallback only with an existing TRE talker box returning empty text. First 60 state transitions log counts and slot numbers only. See [TRE checks](testing/visr.md#tre-radio-callsigns).
+
+Strict check (35 configs, 97 SQF) and isolated VISR build passed with existing GitHub, wiki and Arma Tools warnings. Verified PBO checksum, all 29 SQF hashes and matching local Armory and standalone copies. Only layout, update and radio changed in the PBO. No Workshop changes. New behavior awaits multiplayer retest.
 
 ## Helmet damage in the main Armory (2026-12-17)
 

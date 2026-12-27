@@ -44,24 +44,29 @@ if (!hasInterface) exitWith {};
 STB_Visr_check = [];
 ["STB_Visr_notice",{
     params ["_group","_message"];
-    if (_group == group player) then {STB_Visr_notice = [_message,diag_tickTime+3]};
+    if (!STB_Visr_offline && {_group == group player}) then {STB_Visr_notice = [_message,diag_tickTime+3]};
 }] call CBA_fnc_addEventHandler;
 ["STB_Visr_invite",{
     params ["_group","_check"];
     _check params ["_id","_end","_caller","_audience"];
+    if (STB_Visr_offline) exitWith {};
     if (group player != _group || {!(player in _audience)} || {serverTime >= _end}
         || {!(player getVariable ["TCP_VISR_ACTIVE",false])} || {STB_Visr_mode == 0}) exitWith {};
+    if (call (missionNamespace getVariable ["STB_Visr_linkDown",{false}])) exitWith {};
     STB_Visr_check = +_check;
     STB_Visr_checkGroup = _group;
     STB_Visr_checkStart = diag_tickTime;
     // Defer the host's own delivery receipt until all invites have been sent.
     [{
         params ["_recipient","_serial"];
+        if (STB_Visr_offline) exitWith {};
+        if (call (missionNamespace getVariable ["STB_Visr_linkDown",{false}])) exitWith {};
         ["STB_Visr_request",[_recipient,_serial,0]] call CBA_fnc_serverEvent;
     },[player,_id]] call CBA_fnc_execNextFrame;
 }] call CBA_fnc_addEventHandler;
 ["STB_Visr_answers",{
     params ["_group","_id","_answers"];
+    if (STB_Visr_offline) exitWith {};
     if (_group == group player && {STB_Visr_check isNotEqualTo []} && {_id == (STB_Visr_check select 0)}) then {
         STB_Visr_check set [4,+_answers];
     };

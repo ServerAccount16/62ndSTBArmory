@@ -60,11 +60,23 @@ _display setVariable ["STB_Visr_namesUntil",0];
         private _ammo = [_pos,_dy-76+_shift,90,24,"",_rgba,17] call _make;
         _ammo ctrlSetFade 1;
         _ammo ctrlCommit 0;
-        // Fade a second text layer independently of telemetry and ready-check updates.
-        private _lit = [_pos,_dy-37+_shift,84,26,"",[1,1,1,1],22] call _make;
-        _lit ctrlSetFade 1;
-        _lit ctrlCommit 0;
-        _liveControls pushBack [_slot,_tagCtrl,_valueCtrl,_chevron,_bar,_ammo,_lit];
+        // Brighten the active HUD tint and retain its hue in the outer strokes.
+        private _rgb = _rgba select [0,3];
+        private _halo = (_rgb apply {(_x * 1.45) min 1}) + [0.65 * _alpha];
+        private _core = (_rgb apply {0.72 + 0.28 * _x}) + [1];
+        private _glow = [];
+        if (isClass (configFile >> "CfgPatches" >> "tre_sys_core")) then {
+            {
+                private _edgeText = [_pos+(_x select 0),_dy-37+_shift+(_x select 1),84,26,"",_halo,22] call _make;
+                _edgeText ctrlSetShadow 0;
+                _glow pushBack _edgeText;
+            } forEach [[-1.4,0],[1.4,0],[0,-1.4],[0,1.4]];
+        };
+        private _lit = [_pos,_dy-37+_shift,84,26,"",_core,22] call _make;
+        _lit ctrlSetShadow 0;
+        _glow pushBack _lit;
+        {_x ctrlSetFade 1; _x ctrlCommit 0} forEach _glow;
+        _liveControls pushBack [_slot,_tagCtrl,_valueCtrl,_chevron,_bar,_ammo,_lit,_glow];
         // The temporary list sits above the chevrons, grouped by fireteam.
         private _left = if (_assistant) then {-167} else {[-360,26] select (_slot >= 4)};
         private _top = -191 + 24 * (_slot mod 4);

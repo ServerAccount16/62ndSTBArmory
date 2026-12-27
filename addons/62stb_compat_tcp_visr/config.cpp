@@ -3,9 +3,9 @@ class CfgPatches {
         name = "62nd STB - VISR";
         author = "62nd STB";
         requiredVersion = 2.18;
-        requiredAddons[] = {"A3_Ui_F","cba_main","cba_settings","cba_keybinding","cba_events","cba_xeh","TCP_Ui","TCP_Functions"};
+        requiredAddons[] = {"A3_Ui_F","A3_Modules_F","cba_main","cba_settings","cba_keybinding","cba_events","cba_xeh","TCP_Ui","TCP_Functions"};
         skipWhenMissingDependencies = 1;
-        units[] = {};
+        units[] = {"STB_VisrJammer"};
         weapons[] = {};
     };
 };
@@ -25,6 +25,14 @@ class CfgFunctions {
             class damageFrame {};
             class damageSquad {};
             class damageStop {};
+            class systems {};
+            class systemsHUD {};
+            class systemsFrame {};
+            class trackerNoise {};
+            class repairTracker {};
+            class systemsAction {};
+            class systemsHit {};
+            class jammer {};
             class boot {};
             class stopBoot {};
             class trackHelmet {};
@@ -50,6 +58,7 @@ class CfgFunctions {
         };
     };
 };
+#include "jammer.hpp"
 class RscText;
 class STB_VisrLabel: RscText {
     style = 2;
@@ -77,6 +86,11 @@ class RscTitles {
         onLoad = "uiNamespace setVariable ['STB_Visr_bootDisplay',_this select 0]";
         onUnload = "uiNamespace setVariable ['STB_Visr_bootDisplay',displayNull]";
         class controls {};
+    };
+    class STB_VisrSystems: STB_VisrBoot {
+        duration = 1e10;
+        onLoad = "uiNamespace setVariable ['STB_Visr_systemDisplay',_this select 0]";
+        onUnload = "uiNamespace setVariable ['STB_Visr_systemDisplay',displayNull]";
     };
     class STB_VisrShutdown: STB_VisrBoot {
         duration = 0.5;

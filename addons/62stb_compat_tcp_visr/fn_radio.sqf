@@ -1,51 +1,69 @@
-/* TRE 1.1.1.4 builds this local list after signal, mute and language checks.
-   The remote speaking event fires before these checks and includes other nets. */
+/* TRE 1.1.1.4 creates the talker control only after its reception, mute and
+   language checks. A keyed mic alone is never evidence of reception. */
 disableSerialization;
 private _box = uiNamespace getVariable ["tre_sys_core_talkerControl",controlNull];
 private _display = uiNamespace getVariable ["STB_Visr_display",displayNull];
 private _controls = if (isNull _display) then {[]} else {_display getVariable ["STB_Visr_liveControls",[]]};
+private _allow = missionNamespace getVariable ["tre_sys_core_allowTalkers",false];
+private _show = missionNamespace getVariable ["tre_sys_core_showTalkers",false];
+private _keyed = missionNamespace getVariable ["tre_sys_core_keyedMicRadios",[]];
 private _hide = false;
-private _heard = [];
-if (!isNull _box && {_controls isNotEqualTo []} &&
-    {missionNamespace getVariable ["tre_sys_core_allowTalkers",false]} &&
-    {missionNamespace getVariable ["tre_sys_core_showTalkers",false]}) then {
-    // TRE formats each line as "<model>  CH <channel>   <full name>".
-    // Fail open for unknown formats, duplicate names and mixed groups.
-    private _lines = ((ctrlText _box) regexReplace ["<br\s*\x2f?>",toString [10]]) splitString (toString [10,13]);
-    _hide = _lines isNotEqualTo [];
+private _slots = [];
+private _length = 0;
+private _lines = [];
+if (_allow && {_show} && {!isNull _box} && {_controls isNotEqualTo []}) then {
+    private _text = ctrlText _box;
+    _length = count _text;
+    _lines = (_text regexReplace ["<br\s*\x2f?>",toString [10]]) splitString (toString [10,13]);
     private _players = allPlayers;
-    private _playerNames = _players apply {name _x};
+    private _spaces = toString [32,9,160];
+    private _names = _players apply {(name _x splitString _spaces) joinString " "};
+    private _sources = [];
     {
-        private _ch = _x find "  CH ";
-        private _tail = _x select [_ch + 5];
-        private _sep = _tail find "   ";
-        private _matched = false;
-        if (_ch > 0 && {_sep > 0}) then {
-            private _name = _tail select [_sep + 3];
-            private _index = _playerNames find _name;
-            if (_index >= 0 && {{_x isEqualTo _name} count _playerNames == 1}) then {
-                private _unit = _players select _index;
-                if (_unit != player && {alive _unit} && {group _unit == group player} &&
-                    {(_controls findIf {
-                        private _slot = _x select 0;
-                        STB_Visr_currentOrder param [_slot,objNull] == _unit &&
-                        {((_x select 6) getVariable ["STB_Visr_unit",objNull]) == _unit}
-                    }) >= 0}) then {
-                    _heard pushBackUnique _unit;
-                    _matched = true;
-                };
+        // TRE prints model, CH, numeric channel and name. Structured text can
+        // collapse the padding and names can themselves contain spaces.
+        private _words = _x splitString _spaces;
+        private _ch = _words find "CH";
+        private _unit = objNull;
+        if (_ch > 0 && {count _words > _ch + 2}) then {
+            private _name = (_words select [_ch + 2]) joinString " ";
+            private _idx = _names find _name;
+            if (_idx >= 0 && {{_x isEqualTo _name} count _names == 1}) then {
+                _unit = _players select _idx;
             };
         };
-        if (!_matched) then {_hide = false};
+        _sources pushBack _unit;
     } forEach _lines;
+    // Some structured controls return no text. Only resolve a single source
+    // when TRE has created its filtered box and exactly one mic is active.
+    if (_length == 0 && {count _keyed == 1}) then {
+        _sources = [_keyed select 0];
+    };
+    _hide = _sources isNotEqualTo [];
+    {
+        private _unit = _x;
+        private _index = -1;
+        if (!isNull _unit && {_unit != player} && {alive _unit} && {group _unit == group player}) then {
+            _index = _controls findIf {
+                private _slot = _x select 0;
+                STB_Visr_currentOrder param [_slot,objNull] == _unit &&
+                {((_x select 6) getVariable ["STB_Visr_unit",objNull]) == _unit}
+            };
+        };
+        if (_index < 0) then {_hide = false} else {
+            _slots pushBackUnique (((_controls select _index) select 0) + 1);
+        };
+    } forEach _sources;
 };
 {
     private _lit = _x select 6;
-    private _on = (_lit getVariable ["STB_Visr_unit",objNull]) in _heard;
+    private _on = ((_x select 0) + 1) in _slots;
     if (_on != (_lit getVariable ["STB_Visr_lit",false])) then {
         _lit setVariable ["STB_Visr_lit",_on];
-        _lit ctrlSetFade ([1,0] select _on);
-        _lit ctrlCommit ([0.30,0.18] select _on);
+        {
+            _x ctrlSetFade ([1,0] select _on);
+            _x ctrlCommit ([0.30,0.18] select _on);
+        } forEach (_x select 7);
     };
 } forEach _controls;
 // Only restore a box we hid ourselves. TRE owns its creation and deletion.
@@ -57,5 +75,14 @@ if (!isNull _box) then {
     if (!_hide && {_box getVariable ["STB_Visr_hidden",false]}) then {
         _box ctrlShow true;
         _box setVariable ["STB_Visr_hidden",false];
+    };
+};
+// Bounded client diagnostics. No names, radio IDs or frequencies.
+if ((missionNamespace getVariable ["STB_Visr_radioLogs",0]) < 60) then {
+    private _state = [_allow,_show,count _controls,count _keyed,!isNull _box,_length,count _lines,_slots,_hide];
+    if (_state isNotEqualTo (missionNamespace getVariable ["STB_Visr_radioState",[]])) then {
+        STB_Visr_radioState = _state;
+        STB_Visr_radioLogs = (missionNamespace getVariable ["STB_Visr_radioLogs",0]) + 1;
+        diag_log format ["62nd VISR TRE: allow/show/seats/keyed/box/chars/lines/litSlots/hide = %1",_state];
     };
 };

@@ -8,9 +8,11 @@ if (_now - (_shared select 0) < 6 && {((_shared select 1) findIf {!isNull _x && 
     _order = _shared select 1;
 };
 STB_Visr_currentOrder = _order;
+private _acting = !isNil "STB_Visr_orderView" && {call STB_Visr_orderView};
 private _role = STB_Visr_mode;
 if !(_role in [1,2,3]) then {
     _role = switch (true) do {
+        case (_acting): {1};
         case (player == (_order select 0)): {1};
         case (player == (_order select 4)): {2};
         case (player == (_order select 1) && {player getUnitTrait "Medic" || {(player getVariable ["ace_medical_medicClass",0]) > 0} || {player getVariable ["STB_Visr_slot",0] == 2}}): {3};

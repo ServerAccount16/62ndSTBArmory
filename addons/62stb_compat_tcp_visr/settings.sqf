@@ -16,6 +16,8 @@ private _category = "62nd STB - VISR";
 ["STB_Visr_lines","CHECKBOX","Fireteam lines",_category,true,0] call CBA_fnc_addSetting;
 
 private _damage = ["62nd STB - VISR","Helmet damage"];
+["STB_Visr_falseReturns","CHECKBOX",["Degraded tracker false contacts","Allow intermittent false readings on degraded motion trackers. Visual interference remains when disabled."],_damage,true,1] call CBA_fnc_addSetting;
+["STB_Visr_extendedFaults","CHECKBOX",["Lasting subsystem faults","Medium hits can interrupt advanced systems for 30 seconds. Severe hits can degrade them until a VISR reboot. Jamming persists through reboot."],_damage,true,1] call CBA_fnc_addSetting;
 ["STB_Visr_damageEnabled","CHECKBOX",["Enable helmet damage effects","Direct head impacts temporarily disrupt an active helmet display. Turning this off restores the display."],_damage,true,0] call CBA_fnc_addSetting;
 ["STB_Visr_damageMinimum","LIST",["Minimum impact severity","Ignore lighter hits, including during recovery."],_damage,
     [[1,2,3],["All direct head hits","Moderate and severe","Severe only"],0],0] call CBA_fnc_addSetting;
