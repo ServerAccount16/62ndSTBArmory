@@ -1,6 +1,8 @@
 # Project context
 
-Last updated: 2026-12-27. This repository is being reworked incrementally, with a new chat expected per task. Read AGENTS.md and inspect current files/status before editing. These notes are a handoff and do not authorize deferred work.
+Last updated: 2026-12-30. This repository is being reworked incrementally, with a new chat expected per task. Read AGENTS.md and inspect current files/status before editing. These notes are a handoff and do not authorize deferred work.
+
+Check the live [62nd S-4 Trello board](https://trello.com/b/BMGRQ8Ks/62nd-s-4) for every task, including priority recommendations. Follow AGENTS.md to update and verify relevant cards as work progresses. Keep build, solo and multiplayer validation distinct.
 
 ## Corpsman pneumothorax display
 
@@ -159,6 +161,10 @@ Use the [original 62nd Shock Troop Battalion logo](reference/62nd-stb-logo.png) 
 NCO keeps the Crimson IDs, center stripe, chest and shoulders. The chin recess uses the original TCP graphite finish. Both recessed helmet side panels are filled crimson. The single Enlisted set keeps Enlisted1 IDs and the Enlisted 1 chest. It uses the wide Enlisted 2 crown cut at the upper brow seam. Enlisted 2–4 items were removed. Reselect Enlisted in affected saves. All seven environmental camos remain. See [Eden checks](testing/equipment.md#eden) and the [texture lineup](../exports/Enlisted/lineup.png).
 
 Strict checks and all 74 main build PBO checksums passed. Only equipment and TCP ACEAX changed. Packed comparison confirmed the removals and renames, seven visors and 61 vest layouts per role. Only the NCO and Enlisted helmets changed among retained textures. The subsequent chin revision passed the main build. Only the NCO helmet and generated texture headers changed in the equipment PBO. Decoded pixel changes were confined to the chin. In-game review is pending.
+
+[Desert #82](https://trello.com/c/Who2jyic) uses the supplied 340 × 270 pattern across ten textures, retaining crimson markings and solid brown tops. Main build passed on 2026-12-30. All 12 packed Desert files and config references verified. Only equipment and TCP ACEAX changed among 77 PBOs. The user approved Desert and closed [environmental camo #76](https://trello.com/c/L59Ro4SQ) and #82 on 2026-12-30. Individual in-game checks for every variant were not reported.
+
+[Trello #83](https://trello.com/c/Oxa7y1Cr) restored TCP graphite on both Enlisted lower ODST shoulder plates while preserving crimson badge insets. Main build passed with 77 PBOs. The first in-game check still showed red. The RPT confirmed the right build loaded. Six ACEAX mappings still used the NCO texture. Corrected them and rebuilt all 77 PBOs. Verified the packaged texture hash, 3 base references and 51 ACEAX references across ODST, Breacher and Sharpshooter. User confirmed the fix in game on 2026-12-30. Trello #83 completed.
 
 ## Corpsman
 

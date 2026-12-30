@@ -13,7 +13,7 @@ Load TCP and the main Armory build once. Disable any old Woodland Preview mod.
 | Urban | Concrete, graphite and asphalt | Near-black |
 | Jungle | Deep green, olive and moss | Near-black green |
 | Lunar | Dust gray, taupe and charcoal | Warm charcoal |
-| Desert | Pale sand with tapered ochre and brown bands | Brown |
+| Desert | Cream, sand, tan and dark brown patches from [#82](https://trello.com/c/Who2jyic) | Brown |
 
 ## Eden
 
@@ -24,6 +24,8 @@ In a single-player preview, leave six meters clear ahead and run one command wit
     [true] execVM "\z\62stb\addons\62stb_equipment\lineup.sqf";
 
 The first command shows Woodland. The second command shows Corpsman. Substitute any finish name in the table. The last command clears the preview. Check armor and fabric contrast under sun and shade, mirrored crimson chest markings, shoulder inserts and knee plates.
+
+Check both Enlisted ODST shoulders from the sides. The lower plates should be graphite and both upper badge insets should remain crimson. Compare with the NCO crimson lower plates.
 
 For Corpsman, use the blue visor and ODST shoulders to check that helmet paint stops at the Enlisted brow seam, the chest emblem fits between rank and UNSC text, and only the badge inset is graphite on the bone-white shoulder. Check other layouts for obstruction by additional plates.
 

@@ -14,7 +14,7 @@
     }; \
     hiddenSelectionsTextures[] = { \
         "\TCP\characters\BLUFOR\UNSC\Army\Vests\M43A\data\camo\Black\vest_M43A_01_CO.paa", \
-        "\z\62stb\addons\62stb_equipment\data\shoulders_co.paa", \
+        "\z\62stb\addons\62stb_equipment\data\enlisted\shoulders_co.paa", \
         "\z\62stb\addons\62stb_equipment\data\enlisted\m43d_1_co.paa", \
         "\z\62stb\addons\62stb_equipment\data\thigh_co.paa", \
         "\TCP\characters\BLUFOR\UNSC\Army\Vests\M43A\data\camo\Black\vest_M43A_03_CO.paa", \

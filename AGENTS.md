@@ -1,6 +1,8 @@
 # Project conventions
 
 - At the start of a new task, read `docs/project-context.md` for the current state, tested behavior, deferred work, and build details. Use `docs/pbo-structure.md` for the addon inventory.
+- Check the live [62nd S-4 Trello board](https://trello.com/b/BMGRQ8Ks/62nd-s-4) at the start of every task, including planning and recommendations. Read relevant cards, comments, checklists and attachments. Use board priorities alongside the user's latest instructions and project notes.
+- Keep Trello current as work progresses. Before finishing each task, update the relevant cards with actual progress, blockers, testing and status changes, then verify the updates. Use Awaiting Testing for builds pending gameplay checks. Distinguish solo and multiplayer results. Do not mark work Completed on build validation alone or move cards merely discussed. If Trello is unavailable, report what could not be checked or synced.
 - Keep these context documents current when completing a task; distinguish build validation from user-confirmed in-game results.
 
 - Build with HEMTT. Keep one cohesive feature per direct child of `addons/`, with its own config and PBO prefix.
